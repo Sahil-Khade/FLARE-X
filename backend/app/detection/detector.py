@@ -46,7 +46,6 @@ class PoisonDetector:
 
     def __init__(
         self,
-        similarity_threshold: Optional[float] = None,
         mad_threshold: float = 2.50,
         warmup_rounds: int = 2,
         persistence_k: int = 2,
@@ -54,7 +53,6 @@ class PoisonDetector:
         head_param_fraction: float = HEAD_PARAM_FRACTION,
         head_weight: float = HEAD_WEIGHT,
     ):
-        self.similarity_threshold = similarity_threshold
         self.mad_threshold = mad_threshold
         self.warmup_rounds = warmup_rounds
         self.persistence_k = persistence_k

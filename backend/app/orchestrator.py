@@ -35,7 +35,6 @@ class FLOrchestrator:
     def __init__(self):
         self.blockchain = BlockchainLogger()
         self.detector = PoisonDetector(
-            similarity_threshold=config.DETECTION_THRESHOLD,
             mad_threshold=config.MAD_THRESHOLD,
             persistence_k=config.PERSISTENCE_K,
             persistence_m=config.PERSISTENCE_M,

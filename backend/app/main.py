@@ -257,7 +257,6 @@ async def get_config():
             "rounds": config.NUM_ROUNDS,
             "batch_size": config.BATCH_SIZE,
             "learning_rate": config.LEARNING_RATE,
-            "detection_threshold": config.DETECTION_THRESHOLD,
             "mad_threshold": config.MAD_THRESHOLD,
             "persistence_k": config.PERSISTENCE_K,
             "persistence_m": config.PERSISTENCE_M,

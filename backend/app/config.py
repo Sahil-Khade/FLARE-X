@@ -109,7 +109,6 @@ DEFAULT_MALICIOUS_CLIENTS: List[int] = [3, 7]  # 2 of 8 clients compromised by d
 SIGN_FLIP_SCALE: float = 5.0
 
 # Detection thresholds & persistence parameters
-DETECTION_THRESHOLD: float = 0.50   # Absolute cosine floor
 MAD_THRESHOLD: float = 4.50         # Relative outlier threshold (Tuned on real runs: clean has zero Excluded)
 PERSISTENCE_K: int = 2              # Must be flagged K times in last M rounds to exclude
 PERSISTENCE_M: int = 3              # Sliding window size M
@@ -119,7 +118,6 @@ WARMUP_ROUNDS: int = 2              # Warmup rounds before exclusion triggers
 # Inference & OOD Settings
 # ---------------------------------------------------------------------------
 CONFIDENCE_THRESHOLD: float = 0.70  # Min softmax probability required to accept diagnosis
-MIN_IMAGE_STD: float = 0.05         # Low contrast/blank image rejection
 MAX_COLOR_DIFF: float = 0.15        # Rejects color photos with high channel variance
 XAI_ENABLED: bool = True            # Enable PyTorch Grad-CAM explainability overlay
 
