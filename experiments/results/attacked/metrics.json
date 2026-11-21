@@ -27,7 +27,7 @@
       "f1": 0.8341,
       "trusted_clients": 8,
       "excluded_clients": 0,
-      "blockchain_ms": 50.62
+      "blockchain_ms": 7.06
     },
     {
       "round": 2,
@@ -38,7 +38,7 @@
       "f1": 0.4715,
       "trusted_clients": 8,
       "excluded_clients": 0,
-      "blockchain_ms": 60.13
+      "blockchain_ms": 10.86
     },
     {
       "round": 3,
@@ -49,7 +49,7 @@
       "f1": 0.5619,
       "trusted_clients": 8,
       "excluded_clients": 0,
-      "blockchain_ms": 59.94
+      "blockchain_ms": 24.37
     },
     {
       "round": 4,
@@ -60,7 +60,7 @@
       "f1": 0.5803,
       "trusted_clients": 8,
       "excluded_clients": 0,
-      "blockchain_ms": 316.23
+      "blockchain_ms": 47.38
     },
     {
       "round": 5,
@@ -71,7 +71,7 @@
       "f1": 0.6493,
       "trusted_clients": 8,
       "excluded_clients": 0,
-      "blockchain_ms": 83.68
+      "blockchain_ms": 19.61
     },
     {
       "round": 6,
@@ -82,7 +82,7 @@
       "f1": 0.6399,
       "trusted_clients": 8,
       "excluded_clients": 0,
-      "blockchain_ms": 123.37
+      "blockchain_ms": 25.16
     },
     {
       "round": 7,
@@ -93,7 +93,7 @@
       "f1": 0.7055,
       "trusted_clients": 8,
       "excluded_clients": 0,
-      "blockchain_ms": 47.49
+      "blockchain_ms": 27.49
     },
     {
       "round": 8,
@@ -104,7 +104,7 @@
       "f1": 0.6609,
       "trusted_clients": 8,
       "excluded_clients": 0,
-      "blockchain_ms": 128.95
+      "blockchain_ms": 30.39
     },
     {
       "round": 9,
@@ -115,7 +115,7 @@
       "f1": 0.6632,
       "trusted_clients": 8,
       "excluded_clients": 0,
-      "blockchain_ms": 45.88
+      "blockchain_ms": 33.82
     },
     {
       "round": 10,
@@ -126,10 +126,10 @@
       "f1": 0.7183,
       "trusted_clients": 8,
       "excluded_clients": 0,
-      "blockchain_ms": 69.32
+      "blockchain_ms": 91.5
     }
   ],
-  "elapsed_seconds": 119.3,
+  "elapsed_seconds": 92.63,
   "final_metrics": {
     "round": 10,
     "accuracy": 0.6737,
@@ -139,7 +139,7 @@
     "f1": 0.7183,
     "trusted_clients": 8,
     "excluded_clients": 0,
-    "blockchain_ms": 69.32
+    "blockchain_ms": 91.5
   },
   "final_test_metrics": {
     "loss": 0.4181,

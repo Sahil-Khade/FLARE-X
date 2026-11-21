@@ -27,60 +27,137 @@
       "f1": 0.9104,
       "trusted_clients": 6,
       "excluded_clients": 2,
-      "blockchain_ms": 45.74
+      "blockchain_ms": 7.06
     },
     {
       "round": 2,
-      "accuracy": 0.9294,
-      "loss": 0.2669,
-      "precision": 0.949,
-      "recall": 0.9563,
-      "f1": 0.9526,
+      "accuracy": 0.9179,
+      "loss": 0.2569,
+      "precision": 0.9601,
+      "recall": 0.928,
+      "f1": 0.9438,
       "trusted_clients": 6,
       "excluded_clients": 2,
-      "blockchain_ms": 66.53
+      "blockchain_ms": 27.54
     },
     {
       "round": 3,
-      "accuracy": 0.5687,
-      "loss": 0.6083,
-      "precision": 1.0,
-      "recall": 0.419,
-      "f1": 0.5906,
-      "trusted_clients": 7,
-      "excluded_clients": 1,
-      "blockchain_ms": 43.08
+      "accuracy": 0.8664,
+      "loss": 0.2339,
+      "precision": 0.9848,
+      "recall": 0.8329,
+      "f1": 0.9025,
+      "trusted_clients": 6,
+      "excluded_clients": 2,
+      "blockchain_ms": 36.57
+    },
+    {
+      "round": 4,
+      "accuracy": 0.9332,
+      "loss": 0.1832,
+      "precision": 0.9707,
+      "recall": 0.9383,
+      "f1": 0.9542,
+      "trusted_clients": 6,
+      "excluded_clients": 2,
+      "blockchain_ms": 17.54
+    },
+    {
+      "round": 5,
+      "accuracy": 0.9275,
+      "loss": 0.1821,
+      "precision": 0.973,
+      "recall": 0.928,
+      "f1": 0.95,
+      "trusted_clients": 6,
+      "excluded_clients": 2,
+      "blockchain_ms": 20.66
+    },
+    {
+      "round": 6,
+      "accuracy": 0.9122,
+      "loss": 0.1779,
+      "precision": 0.9804,
+      "recall": 0.8997,
+      "f1": 0.9383,
+      "trusted_clients": 6,
+      "excluded_clients": 2,
+      "blockchain_ms": 21.23
+    },
+    {
+      "round": 7,
+      "accuracy": 0.9389,
+      "loss": 0.1612,
+      "precision": 0.9735,
+      "recall": 0.9434,
+      "f1": 0.9582,
+      "trusted_clients": 6,
+      "excluded_clients": 2,
+      "blockchain_ms": 26.42
+    },
+    {
+      "round": 8,
+      "accuracy": 0.937,
+      "loss": 0.1653,
+      "precision": 0.9734,
+      "recall": 0.9409,
+      "f1": 0.9569,
+      "trusted_clients": 6,
+      "excluded_clients": 2,
+      "blockchain_ms": 30.73
+    },
+    {
+      "round": 9,
+      "accuracy": 0.9237,
+      "loss": 0.1617,
+      "precision": 0.9807,
+      "recall": 0.9152,
+      "f1": 0.9468,
+      "trusted_clients": 6,
+      "excluded_clients": 2,
+      "blockchain_ms": 69.92
+    },
+    {
+      "round": 10,
+      "accuracy": 0.9313,
+      "loss": 0.1554,
+      "precision": 0.9783,
+      "recall": 0.928,
+      "f1": 0.9525,
+      "trusted_clients": 6,
+      "excluded_clients": 2,
+      "blockchain_ms": 31.55
     }
   ],
-  "elapsed_seconds": 54.73,
+  "elapsed_seconds": 92.73,
   "final_metrics": {
-    "round": 3,
-    "accuracy": 0.5687,
-    "loss": 0.6083,
-    "precision": 1.0,
-    "recall": 0.419,
-    "f1": 0.5906,
-    "trusted_clients": 7,
-    "excluded_clients": 1,
-    "blockchain_ms": 43.08
+    "round": 10,
+    "accuracy": 0.9313,
+    "loss": 0.1554,
+    "precision": 0.9783,
+    "recall": 0.928,
+    "f1": 0.9525,
+    "trusted_clients": 6,
+    "excluded_clients": 2,
+    "blockchain_ms": 31.55
   },
   "final_test_metrics": {
-    "loss": 0.4898,
-    "accuracy": 0.6426,
-    "balanced_accuracy": 0.7081,
-    "precision": 0.9613,
-    "recall": 0.4462,
-    "specificity": 0.9701,
-    "auc": 0.9297,
-    "f1": 0.6095,
+    "loss": 0.5346,
+    "accuracy": 0.8654,
+    "balanced_accuracy": 0.8462,
+    "precision": 0.8696,
+    "recall": 0.9231,
+    "specificity": 0.7692,
+    "auc": 0.9238,
+    "f1": 0.8955,
     "confusion_matrix": [
       [
-        227,
-        7
+        180,
+        54
       ],
       [
-        216,
-        174
+        30,
+        360
       ]
     ]
   },

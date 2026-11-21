@@ -526,7 +526,7 @@
         "f1": 0.8341,
         "trusted_clients": 8,
         "excluded_clients": 0,
-        "blockchain_ms": 50.62
+        "blockchain_ms": 7.06
       }
     }
   },
@@ -1057,7 +1057,7 @@
         "f1": 0.4715,
         "trusted_clients": 8,
         "excluded_clients": 0,
-        "blockchain_ms": 60.13
+        "blockchain_ms": 10.86
       }
     }
   },
@@ -1588,7 +1588,7 @@
         "f1": 0.5619,
         "trusted_clients": 8,
         "excluded_clients": 0,
-        "blockchain_ms": 59.94
+        "blockchain_ms": 24.37
       }
     }
   },
@@ -2119,7 +2119,7 @@
         "f1": 0.5803,
         "trusted_clients": 8,
         "excluded_clients": 0,
-        "blockchain_ms": 316.23
+        "blockchain_ms": 47.38
       }
     }
   },
@@ -2650,7 +2650,7 @@
         "f1": 0.6493,
         "trusted_clients": 8,
         "excluded_clients": 0,
-        "blockchain_ms": 83.68
+        "blockchain_ms": 19.61
       }
     }
   },
@@ -3181,7 +3181,7 @@
         "f1": 0.6399,
         "trusted_clients": 8,
         "excluded_clients": 0,
-        "blockchain_ms": 123.37
+        "blockchain_ms": 25.16
       }
     }
   },
@@ -3712,7 +3712,7 @@
         "f1": 0.7055,
         "trusted_clients": 8,
         "excluded_clients": 0,
-        "blockchain_ms": 47.49
+        "blockchain_ms": 27.49
       }
     }
   },
@@ -4243,7 +4243,7 @@
         "f1": 0.6609,
         "trusted_clients": 8,
         "excluded_clients": 0,
-        "blockchain_ms": 128.95
+        "blockchain_ms": 30.39
       }
     }
   },
@@ -4774,7 +4774,7 @@
         "f1": 0.6632,
         "trusted_clients": 8,
         "excluded_clients": 0,
-        "blockchain_ms": 45.88
+        "blockchain_ms": 33.82
       }
     }
   },
@@ -5305,7 +5305,7 @@
         "f1": 0.7183,
         "trusted_clients": 8,
         "excluded_clients": 0,
-        "blockchain_ms": 69.32
+        "blockchain_ms": 91.5
       }
     }
   }
