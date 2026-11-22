@@ -64,9 +64,9 @@ def test_sign_flip_detection():
     assert verdicts[7]["trust_after"] == 70
     assert len(trusted) == 6
 
-def test_persistence_exclusion_and_reinstatement():
+def test_persistence_permanent_exclusion():
     """Tests that repeated rejections drop trust below 50, triggering Excluded status,
-    and 3 consecutive passing rounds reinstate with trust 60."""
+    and subsequent rounds permanently maintain Excluded status (zero-tolerance persistent quarantine)."""
     detector = PoisonDetector(warmup_rounds=0)
     rng = np.random.default_rng(42)
     base_grad = np.ones(100)
@@ -86,16 +86,14 @@ def test_persistence_exclusion_and_reinstatement():
     assert v2[7]["trust_after"] == 40
     assert 7 not in t2
 
-    # Rounds 3, 4, 5: Client 7 sends honest updates for 3 consecutive rounds
+    # Rounds 3, 4, 5: Client 7 remains permanently Excluded even if sending aligned updates
     for r in range(3, 6):
         updates = {i: base_grad + rng.normal(0, 0.05, 100) for i in range(8)}
         vr, tr = detector.evaluate_round(r, updates, detection_enabled=True)
-        if r < 5:
-            assert vr[7]["status"] == "Excluded"
-        else:
-            # Reinstated at end of 3rd consecutive pass
-            assert detector.is_excluded[7] is False
-            assert detector.trust_scores[7] == 60
+        assert vr[7]["status"] == "Excluded"
+        assert detector.is_excluded[7] is True
+        assert detector.trust_scores[7] == 40
+        assert 7 not in tr
 
 def test_quorum_rule():
     detector = PoisonDetector(warmup_rounds=2)

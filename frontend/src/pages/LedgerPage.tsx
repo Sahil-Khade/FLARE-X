@@ -183,7 +183,7 @@ export const LedgerPage: React.FC = () => {
                 color: '#ffffff',
               }}
             >
-              Immutable Blockchain Audit Ledger
+              Tamper-Evident Audit Ledger
             </h2>
             <span
               className={mode === 'ganache' ? 'badge badge-green' : 'badge badge-purple'}
