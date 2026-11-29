@@ -72,14 +72,14 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
     {
       id: 'attacked',
       label: 'Under attack, no protection',
-      sub: 'H4 & H8 poison updates with defense disabled',
+      sub: 'Poison updates injected with defense disabled',
       icon: ShieldAlert,
       color: '#ef4444',
     },
     {
       id: 'defended',
       label: 'Under attack, with protection',
-      sub: 'Cosine MAD detector & persistence exclusion active',
+      sub: 'Blended-cosine gate, MAD telemetry & 2-strike exclusion',
       icon: ShieldCheck,
       color: 'var(--cyan-bright)',
     },

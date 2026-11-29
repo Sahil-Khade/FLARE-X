@@ -97,3 +97,27 @@ def test_two_different_samples_give_different_probabilities():
         f"Both samples returned identical probabilities: {p1} — "
         "model appears to produce constant output."
     )
+
+
+def test_predict_503_on_resolution_architecture_mismatch(monkeypatch, tmp_path):
+    """Verify mismatched metadata resolution vs checkpoint state_dict returns 503."""
+    from app.fl.model import PneumoniaCNN
+    import torch
+
+    bad_ckpt = tmp_path / "mismatch.pth"
+    # Save a 2-conv (28x28) state_dict but claim resolution=128 in metadata
+    torch.save(PneumoniaCNN(resolution=28).state_dict(), bad_ckpt)
+    monkeypatch.setattr(
+        config,
+        "get_selected_final_model",
+        lambda: (bad_ckpt, {"resolution": 128}),
+    )
+    with pytest.raises(Exception) as exc_info:
+        reload_inference_model()
+    assert getattr(exc_info.value, "status_code", None) == 503
+
+    monkeypatch.undo()
+    try:
+        reload_inference_model()
+    except Exception:
+        pass

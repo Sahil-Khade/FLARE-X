@@ -803,7 +803,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({
                 </span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--purple-accent)' }}>
                   <ShieldAlert size={13} color="var(--purple-accent)" style={{ flexShrink: 0 }} />
-                  <span>Compromised (set by demo setup)</span>
+                  <span>Sim Ground Truth: Compromised (hidden from detector)</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#ef4444' }}>
                   <span style={{ width: '8px', height: '8px', minWidth: '8px', flexShrink: 0, borderRadius: '50%', background: '#ef4444' }} />

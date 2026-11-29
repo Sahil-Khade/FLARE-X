@@ -7,10 +7,10 @@ This document records the architectural assumptions, implementation interpretati
 ### 1. Dataset & Resolution
 - **Dataset**: MedMNIST v2 PneumoniaMNIST (pediatric chest radiographs, binary classification: Normal vs. Pneumonia).
 - **Demo Resolution**: 28x28 grayscale images are used for the 10-round interactive live simulation to ensure near-instantaneous client training in the browser.
-- **Production Models**: Higher-resolution models are fully trained and stored in `models/`:
-  - `final_model_64.pth` (validation accuracy 96.37%, test accuracy 85.10%, best round 30).
-  - `final_model_128.pth` (validation accuracy 96.56%, test accuracy 89.42%, sensitivity 97.44%, best round 9).
-  - The inference engine (`/api/predict`) dynamically selects the highest validation accuracy production model (defaulting to 128x128).
+- **Production Models**: Higher-resolution models trained via `scripts/train_final.py` (also enforcing the `>= 3` accepted-client quorum) and stored in `models/`:
+  - `final_model_64.pth` (64x64 2-conv CNN, 105,346 params, validation accuracy 96.37%, test accuracy 85.10%, best round 30).
+  - `final_model_128.pth` (128x128 3-conv CNN, 494,274 params, validation accuracy 96.56%, test accuracy 89.42%, sensitivity 97.44%, best round 9).
+  - The inference engine (`/api/predict`) dynamically selects the highest validation accuracy checkpoint and verifies architecture alignment (`conv3` presence for 128x128 vs 2-conv for 28x28/64x64) before loading.
 
 ---
 
@@ -25,7 +25,7 @@ This document records the architectural assumptions, implementation interpretati
 - **Attack Vector**: Label-flipping is the primary active attack mode; sign-flipping updates are supported in configuration.
 - **Detector Consensus**:
   - Distance metric: Coordinate-wise median delta vector across all clients as the honest consensus reference.
-  - Anomaly scoring: Head-Weighted Cosine Similarity combining the FC classification subnet and full parameter vector (`blended_cos = 0.70 * head_cos + 0.30 * full_cos`).
+  - Anomaly scoring: Head-Weighted Cosine Similarity combining the FC classification subnet and full parameter vector (`blended_cos = 0.70 * head_cos + 0.30 * full_cos`). The FC head slice is computed via absolute parameter count (`FC_HEAD_PARAM_COUNT = 100,546`), ensuring the slice strictly isolates `fc1+fc2` across all resolutions ($28\times 28$, $64\times 64$, and $128\times 128$) without bleeding into convolutional layers.
   - Robust Z-score: MAD-scaled Z-score computed on blended cosine for telemetry and UI visualization.
   - Rejection gating:
     - Warm-up (rounds 1 and 2): updates rejected if `blended_cos < -0.10`.
@@ -39,20 +39,21 @@ This document records the architectural assumptions, implementation interpretati
 ### 4. Persistence & Trust Scoring
 - **Trust Parameters**: Initialized at 100 points for all hospitals.
 - **Penalties & Rewards**: Rejection deducts 30 points; acceptance restores 10 points (capped at 100).
-- **Exclusion Threshold**: A hospital is excluded if its trust drops below 50 OR if it was rejected in 2 of the last 3 rounds.
-- **Permanent Quarantine (Zero-Tolerance Policy)**: Once excluded, a hospital remains permanently quarantined for the remainder of the session (`status = "Excluded"`). Its updates are evaluated for telemetry but are strictly excluded from FedAvg aggregation, and its trust score is frozen. Active reinstatement was evaluated and permanently deprecated to prevent stealth oscillation attacks.
+- **2-Strike Exclusion Condition**: A hospital is excluded if its trust drops below 50 OR if it was rejected in `K=2` of the last `M=3` rounds. Because initial trust is 100 and each rejection deducts 30, two consecutive rejections yield `100 -> 70 -> 40 (< 50)`, enforcing an intentional 2-strike quarantine before late-round model convergence masks label-flip updates.
+- **Permanent Quarantine (Zero-Tolerance Policy)**: Once excluded, a hospital remains permanently quarantined for the remainder of the session (`status = "Excluded"`). Its updates are evaluated for telemetry but are strictly excluded from FedAvg aggregation, and its trust score is frozen. Reinstatement is disabled.
 
 ---
 
-### 5. Blockchain & Ledger Verification
-- **Smart Contract**: AuditLog.sol deployed to a local Ganache instance (http://127.0.0.1:8545).
+### 5. Audit Ledger & Verification
+- **Smart Contract (Ganache Mode)**: `AuditLog.sol` (compiled with solc `0.8.19`, EVM target `paris`) deployed to a local Ganache EVM development node (`http://127.0.0.1:8545`). Note that this is a local development EVM chain for audit-trail prototyping rather than a decentralized public Ethereum network.
 - **On-Chain Data**: Only canonical SHA-256 record hashes, round numbers, hospital identifiers, and status codes are stored on-chain. Model weights and raw medical images are never placed on-chain.
-- **Fallback**: When Ganache is not running, the system automatically falls back to an internal cryptographic hash-chain ledger.
-- **Tampering Demonstration**: The tamper endpoint modifies only the local client copy, causing cryptographic verification against the chain to fail until restored.
+- **Fallback (Simulated Local Ledger)**: When Ganache is not running, the system automatically falls back to a locally persisted SHA-256 hash-chain JSON ledger (`mock_ledger.json`) — a simulated tamper-evident ledger, not Ethereum.
+- **Tampering Demonstration**: The tamper endpoint modifies only the local client copy, causing cryptographic verification against Ganache (or the local hash-chain fallback) to fail until restored.
 
 ---
 
-### 6. Clinical Inference & Guardrails
-- **Model Loading**: If the trained checkpoint is missing, /api/predict returns HTTP 503 ("Model not loaded"). It never predicts using uninitialized or random weights.
-- **OOD Guardrails**: Lightweight image sanity checks (minimum dimension >= 32px, aspect ratio 0.4 - 2.5, grayscale variance std >= 8, color divergence <= 20/255). Complex feature-space Mahalanobis checks are removed.
-- **Confidence Alerts**: Soft warning banner ("Uncertain, interpret with caution") is displayed for predictions where maximum probability < 0.70.
+### 6. Clinical Inference, Guardrails & XAI
+- **Model Loading**: If the trained checkpoint is missing or mismatched in architecture/resolution, `/api/predict` returns HTTP 503 (`"Model not loaded"`). It never predicts using uninitialized weights or mismatched architectures.
+- **OOD Guardrails**: Lightweight image sanity checks (minimum dimension >= 32px, aspect ratio 0.4 - 2.5, grayscale variance std >= 8, color divergence <= 20/255).
+- **Confidence Alerts**: Soft warning banner (`"Uncertain, interpret with caution"`) is displayed for predictions where maximum probability `< 0.70`.
+- **Grad-CAM Saliency**: Overlay heatmaps and `analyze_cam_zones` (a uniform 3x2 rectangular spatial grid summary) provide coarse visual saliency heuristics only and do not perform anatomical lung segmentation or clinical lesion localization.

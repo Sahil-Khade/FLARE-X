@@ -26,9 +26,13 @@ MODELS_DIR = BASE_DIR / "models"
 SAMPLES_DIR = BASE_DIR / "samples"
 SAMPLES_MANIFEST_PATH = SAMPLES_DIR / "manifest.json"
 
+VALID_RESOLUTIONS = (28, 64, 128)
+
+
 def get_selected_final_model():
-    """Selects whichever model has higher validation accuracy read from meta JSONs.
-    If only one exists, use it. If none exist, returns (None, None).
+    """Selects whichever production checkpoint has the highest validation accuracy.
+    Validates that meta JSON specifies a supported resolution (28, 64, or 128).
+    If only one valid checkpoint exists, use it. If none exist, returns (None, None).
     """
     import json
     candidates = []
@@ -38,6 +42,8 @@ def get_selected_final_model():
                 with open(meta_file, "r", encoding="utf-8") as f:
                     meta = json.load(f)
                 res = meta.get("resolution")
+                if res not in VALID_RESOLUTIONS:
+                    continue
                 pth_file = MODELS_DIR / f"final_model_{res}.pth"
                 if not pth_file.exists():
                     stem = meta_file.name.replace("_meta.json", ".pth")
@@ -92,6 +98,7 @@ LEARNING_RATE: float = 0.001
 SEED: int = 42
 STEP_DELAY_SECONDS: float = 1.2  # 1.2s pause between the 6 simulation phases (~8s per round)
 
+# Simulation / benchmark FL resolution (28x28) vs production CLI models (64x64 / 128x128 in MODELS_DIR).
 DATASET: str = "pneumoniamnist"
 NUM_CLASSES: int = 2
 IMAGE_SIZE: int = 28
@@ -105,14 +112,20 @@ MIN_CLASS_RATIO: float = 0.18  # Minimum class ratio floor (~18% vs dataset 25.8
 # Attack & Detection Settings
 # ---------------------------------------------------------------------------
 ATTACK_TYPE: Literal["label_flip", "sign_flip"] = "label_flip"
-DEFAULT_MALICIOUS_CLIENTS: List[int] = [3, 7]  # 2 of 8 clients compromised by default
+DEFAULT_MALICIOUS_CLIENTS: List[int] = [3, 7]  # 2 of 8 clients compromised in attack simulation setup
 SIGN_FLIP_SCALE: float = 5.0
 
 # Detection thresholds & persistence parameters
-MAD_THRESHOLD: float = 4.50         # Relative outlier threshold (Tuned on real runs: clean has zero Excluded)
-PERSISTENCE_K: int = 2              # Must be flagged K times in last M rounds to exclude
+# Active rejection gate uses blended cosine thresholds in PoisonDetector:
+#   - Warmup (rounds <= WARMUP_ROUNDS): blended_cos < -0.10
+#   - Operational (rounds > WARMUP_ROUNDS): blended_cos < 0.00
+# MAD_THRESHOLD is an advisory telemetry reference only; robust_z does not decide rejection.
+MAD_THRESHOLD: float = 4.50         # Advisory MAD robust-Z telemetry reference (non-gating)
+# Note: With initial trust=100 and rejection penalty=-30, 2 consecutive rejections yield trust=40 (< 50),
+# satisfying both the trust floor and K=2 of M=3 persistence rules (strict 2-strike permanent exclusion).
+PERSISTENCE_K: int = 2              # Exclude after K rejections in last M rounds (or trust < 50)
 PERSISTENCE_M: int = 3              # Sliding window size M
-WARMUP_ROUNDS: int = 2              # Warmup rounds before exclusion triggers
+WARMUP_ROUNDS: int = 2              # Warmup rounds using relaxed -0.10 cosine threshold
 
 # ---------------------------------------------------------------------------
 # Inference & OOD Settings

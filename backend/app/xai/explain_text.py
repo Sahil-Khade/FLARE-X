@@ -1,11 +1,19 @@
-"""Explainability analysis utilities for Grad-CAM activation maps."""
+"""Explainability analysis utilities for Grad-CAM saliency maps.
+
+Note: Spatial grid partitioning is a heuristic coarse summary and does not perform
+anatomical lung segmentation or establish clinical lesion localization.
+"""
 
 import numpy as np
 from typing import Dict
 
 
 def analyze_cam_zones(cam: np.ndarray, threshold: float = 0.35) -> Dict:
-    """Partitions CAM into anatomical lung zones and analyzes activation patterns."""
+    """Partitions a 2D Grad-CAM saliency map into a 3x2 uniform spatial grid
+    (top/middle/bottom x left/right) to summarize relative activation intensity.
+
+    Does not perform anatomical lung segmentation or clinical localization.
+    """
     h, w = cam.shape
     row_splits = [0, int(h * 0.33), int(h * 0.67), h]
     col_split = int(w * 0.5)

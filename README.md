@@ -2,17 +2,20 @@
 
 **Federated Learning with Poisoning Attack Detection and Blockchain Audit Logging for Healthcare.**
 
-AntiFLearning demonstrates a zero-trust federated learning system where 8 simulated hospital nodes collaboratively train a pneumonia classification CNN on pediatric chest radiographs (PneumoniaMNIST) without centralizing patient images. Compromised hospitals attempting data poisoning (label-flipping or sign-flipping) are dynamically detected via robust statistical consensus (median cosine similarity + MAD robust Z-score + persistent trust scoring) and excluded from aggregation. Every verification verdict and record fingerprint is committed to an immutable blockchain ledger (Ganache with automatic cryptographic fallback).
+AntiFLearning demonstrates a zero-trust federated learning prototype where 8 simulated hospital nodes collaboratively train a pneumonia classification CNN on pediatric chest radiographs (PneumoniaMNIST) without centralizing patient images. Compromised hospitals attempting data poisoning (label-flipping or sign-flipping) are detected via head-weighted blended cosine thresholding (`< -0.10` in warmup rounds 1–2, `< 0.00` from round 3+) with MAD robust Z-score telemetry and 2-strike permanent exclusion. Every verification verdict and canonical SHA-256 record fingerprint is sealed into a tamper-evident audit ledger backed by a local Ganache EVM smart contract (`AuditLog.sol`), or a locally persisted SHA-256 hash-chain fallback when Ganache is unavailable.
 
 ---
 
 ## Architecture Overview
 
-- **Federated Training Engine**: Plain PyTorch FedAvg (no Flower dependency).
+- **Federated Training Engine**: Plain PyTorch FedAvg (no Flower dependency), with a consistent minimum quorum of 3 accepted clients across both interactive simulations (`orchestrator.py`) and CLI model training (`scripts/train_final.py`).
+- **Model Resolutions & Checkpoints**:
+  - `28x28` (`PneumoniaCNN`, 2 conv blocks, 105,346 params): Interactive simulation and benchmark scenarios (`experiments/results/`).
+  - `64x64` (2 conv blocks, 105,346 params) & `128x128` (3 conv blocks, 494,274 params): Production CLI training (`scripts/train_final.py`), saved to `models/`. `/api/predict` selects the checkpoint with highest validation accuracy and enforces checkpoint/resolution architecture matching.
 - **Backend**: FastAPI with async WebSocket streaming (`/ws`) for live event dispatching.
-- **Poisoning Defense Engine**: Coordinate-wise median delta consensus, MAD-scaled robust Z-scores, and dynamic trust scoring (100 baseline, -30 on rejection, +10 on acceptance, exclusion below 50 or on 2 of 3 flags).
-- **Audit Logging**: Ethereum EVM smart contract (`AuditLog.sol`) deployed to Ganache, with an automated cryptographic hash-chain fallback.
-- **Clinical Inference & XAI**: PyTorch PneumoniaCNN inference with input sanity guardrails (size, format, blank/contrast, color deviation, soft confidence floor) and Grad-CAM visual heatmaps.
+- **Poisoning Defense Engine**: Coordinate-wise median delta consensus, active **head-weighted blended cosine rejection gate** (`0.70 * head_cos + 0.30 * full_cos`), **MAD robust Z-score telemetry** (non-gating), and strict 2-strike permanent exclusion (`100 -> 70 -> 40 < 50`, or `K=2` of `M=3` rejections; no reinstatement). Note that frontend ground-truth attacker badges reflect experiment setup only and are hidden by default so detector behavior stays visually distinct from known configuration.
+- **Audit Logging**: Dual-mode tamper-evident ledger — local Ganache EVM smart contract (`AuditLog.sol`) when connected, or a locally persisted SHA-256 hash-chain fallback (a simulated local audit ledger, not an Ethereum blockchain).
+- **Clinical Inference & XAI**: PyTorch PneumoniaCNN inference (`128x128` active model) with input sanity guardrails and coarse Grad-CAM visual saliency overlays (decision-support heuristic only — not anatomical lung segmentation or clinical diagnosis).
 - **Frontend**: React + Vite + TypeScript single-page application with responsive telemetry, network transmission graph, and audit log inspection.
 
 ---
@@ -21,7 +24,7 @@ AntiFLearning demonstrates a zero-trust federated learning system where 8 simula
 
 - **Python**: 3.10+ (tested on Python 3.12)
 - **Node.js**: v18+ and npm
-- **Ganache** (Optional for live Ethereum blockchain; automatic local cryptographic fallback included)
+- **Ganache** (Optional local EVM development node for `AuditLog.sol`; simulated local SHA-256 hash-chain fallback included)
 
 ---
 

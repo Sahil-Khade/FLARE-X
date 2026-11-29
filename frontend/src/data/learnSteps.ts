@@ -108,7 +108,7 @@ export const PART_3_STEPS: LearnStep[] = [
     part: 3,
     step: 2,
     shortLabel: 'Fingerprint',
-    caption: 'A fingerprint of each record is written to the blockchain, which cannot be edited.',
+    caption: 'A SHA-256 fingerprint of each record is sealed into a tamper-evident audit ledger (local Ganache EVM contract when running, or a simulated local hash-chain fallback).',
   },
   {
     part: 3,

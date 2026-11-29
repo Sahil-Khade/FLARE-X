@@ -188,12 +188,13 @@ export const LedgerPage: React.FC = () => {
             <span
               className={mode === 'ganache' ? 'badge badge-green' : 'badge badge-purple'}
             >
-              {mode === 'ganache' ? 'Ganache Blockchain' : 'Local Hash-Chain'}
+              {mode === 'ganache' ? 'Ganache EVM (Local)' : 'Local Hash-Chain (Simulated)'}
             </span>
           </div>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-            Cryptographically sealed audit trail — model-update hashes, cosine consensus
-            scores, and exclusion verdicts per hospital per round.
+            {mode === 'ganache'
+              ? 'Local Ganache EVM smart contract (AuditLog.sol) sealing SHA-256 record fingerprints, cosine scores, and verdicts.'
+              : 'Simulated local SHA-256 hash-chain fallback (not an Ethereum network) sealing record fingerprints and verdicts on disk.'}
           </p>
         </div>
 

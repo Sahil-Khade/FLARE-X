@@ -10,4 +10,5 @@ build/
 experiments/production/
 *.pth
 *.npz
+*.zip
 ganache-db/

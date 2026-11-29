@@ -179,8 +179,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             <Lock size={13} />
             <span>
               {blockchainMode === 'ganache'
-                ? 'Ganache Blockchain'
-                : 'Local Hash-Chain'}
+                ? 'Ganache EVM (Local)'
+                : 'Local Hash-Chain (Simulated)'}
             </span>
           </div>
 

@@ -1,5 +1,6 @@
-"""Poisoning attack detection engine using Head-Weighted Cosine Similarity,
-Robust Z-Score (MAD), Trust Scores, and Persistence Tracking.
+"""Poisoning attack detection engine using Head-Weighted Blended Cosine Thresholding
+(active rejection gate), MAD-scaled Robust Z-Score (statistical telemetry),
+Trust Scores, and Zero-Tolerance Permanent Quarantine.
 
 Key design decision:
   Label-flip attacks manifest STRONGEST in the classification head (fc1 + fc2 layers).
@@ -11,9 +12,15 @@ Key design decision:
     full_cos   = cosine(delta_full_i,  median_delta_full)   # entire parameter vector
     blended    = HEAD_WEIGHT * head_cos + (1 - HEAD_WEIGHT) * full_cos
 
-  An honest non-IID client has positive head_cos (correct label direction, just skewed data).
-  A label-flipping attacker has strongly negative head_cos (labels inverted).
-  Rejection gate: blended_cos < 0.0  (hard floor — never flag positive cosine clients).
+  The FC head is identified by an absolute parameter count (FC_HEAD_PARAM_COUNT = 100,546)
+  corresponding to fc1.weight + fc1.bias + fc2.weight + fc2.bias.  Using an absolute count
+  — rather than a fraction — ensures the slice targets only FC layers for every PneumoniaCNN
+  resolution (28, 64, 128); a fraction-based slice bleeds into conv3 for the 128-resolution model.
+  Active rejection gate:
+    - Warm-up (rounds 1-2): blended_cos < -0.10
+    - Round 3 onward:       blended_cos < 0.00
+  MAD Robust Z-score is computed alongside norm ratio as passive statistical telemetry
+  for UI and audit log inspection; it does not directly decide rejection.
 
 Imports NOTHING from blockchain/ or fl/ to enforce strict separation of concerns.
 The detector never receives ground-truth labels about which clients are malicious.
@@ -32,13 +39,18 @@ def compute_update_hash(update_vector: np.ndarray) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-# Fraction of flat update vector that belongs to the decision subnet (fc1 onward).
-# For PneumoniaCNN-28: conv params = 4800, total = 105346 → head starts at index 4800.
-# If the model architecture changes (different resolution / channels) the head offset
-# is recomputed at runtime from the actual vector length via HEAD_PARAM_FRACTION.
-# 100546 / 105346 ≈ 0.9545 — i.e. ~95.5% of parameters are in the FC subnet.
-HEAD_PARAM_FRACTION: float = 0.9545   # proportion of tail params that form the FC head
+# Absolute parameter count of the FC decision subnet (fc1.weight + fc1.bias + fc2.weight + fc2.bias).
+# PneumoniaCNN-28/64: 512*196 + 512 + 2*512 + 2 = 100,352 + 512 + 1,024 + 2 = 101,890? No —
+# actual from param count: total 28-model = 105,346; conv1+conv2 = 4,800 → FC = 100,546 params.
+# For the 128-resolution model (3 conv blocks, total 494,274): conv1+conv2+conv3 = 393,728
+# → FC layers are still the same (100,546 params).
+# Using an ABSOLUTE param count avoids the head slice bleeding into conv3 for the 128 model.
+# If the architecture changes again update this constant and the companion test.
+FC_HEAD_PARAM_COUNT: int = 100_546    # number of tail params belonging to fc1+fc2 (all resolutions)
 HEAD_WEIGHT: float = 0.70             # weight given to head cosine vs full cosine (0.30)
+
+# Kept for backward-compatibility with any external code that imports the old name.
+HEAD_PARAM_FRACTION: float = FC_HEAD_PARAM_COUNT / 105_346   # ≈ 0.9545 (28-model fraction)
 
 
 class PoisonDetector:
@@ -46,18 +58,18 @@ class PoisonDetector:
 
     def __init__(
         self,
-        mad_threshold: float = 2.50,
+        mad_threshold: float = 4.50,
         warmup_rounds: int = 2,
         persistence_k: int = 2,
         persistence_m: int = 3,
-        head_param_fraction: float = HEAD_PARAM_FRACTION,
+        head_param_count: int = FC_HEAD_PARAM_COUNT,
         head_weight: float = HEAD_WEIGHT,
     ):
-        self.mad_threshold = mad_threshold
+        self.mad_threshold = mad_threshold  # Advisory telemetry reference; rejection uses blended_cos thresholds
         self.warmup_rounds = warmup_rounds
         self.persistence_k = persistence_k
         self.persistence_m = persistence_m
-        self.head_param_fraction = head_param_fraction
+        self.head_param_count = head_param_count   # absolute param count — safe for all PneumoniaCNN resolutions
         self.head_weight = head_weight
 
         # Trust score: starts at 100
@@ -66,13 +78,10 @@ class PoisonDetector:
         # Exclusion state: client_id -> bool
         self.is_excluded: Dict[int, bool] = collections.defaultdict(lambda: False)
 
-        # Flag history over last 3 rounds: client_id -> deque of bools (maxlen 3)
+        # Flag history over last persistence_m rounds: client_id -> deque of bools (maxlen=persistence_m)
         self.rejection_history: Dict[int, collections.deque] = collections.defaultdict(
-            lambda: collections.deque(maxlen=3)
+            lambda: collections.deque(maxlen=self.persistence_m)
         )
-
-        # Consecutive passing rounds for excluded clients: client_id -> count
-        self.consecutive_pass_count: Dict[int, int] = collections.defaultdict(lambda: 0)
 
         self.verdicts_history: List[Dict[int, Dict]] = []
 
@@ -81,7 +90,6 @@ class PoisonDetector:
         self.trust_scores.clear()
         self.is_excluded.clear()
         self.rejection_history.clear()
-        self.consecutive_pass_count.clear()
         self.verdicts_history.clear()
 
     @staticmethod
@@ -95,12 +103,16 @@ class PoisonDetector:
     def _head_slice(self, vec: np.ndarray) -> np.ndarray:
         """Returns the tail slice of vec corresponding to the FC decision subnet.
 
-        The head_param_fraction controls what fraction of the flat parameter vector
-        is considered the FC subnet. For PneumoniaCNN-28 this is ~95.5% of parameters
-        (everything after the conv1/conv2 layers = fc1.weight + fc1.bias + fc2.weight + fc2.bias).
+        Uses an absolute parameter count (FC_HEAD_PARAM_COUNT) rather than a fraction
+        so that the slice always targets fc1+fc2 layers regardless of the model resolution.
+        For PneumoniaCNN-28/64 (105,346 params): head = last 100,546 params.
+        For PneumoniaCNN-128 (494,274 params):   head = last 100,546 params.
+        A fraction-based slice would bleed into conv3 for the 128-resolution model.
+        If vec is shorter than head_param_count (e.g. a custom tiny model), falls back to
+        the full vector rather than raising an error.
         """
         n = len(vec)
-        head_start = int(n * (1.0 - self.head_param_fraction))
+        head_start = max(0, n - self.head_param_count)
         return vec[head_start:]
 
     def _blended_cosine(
@@ -137,20 +149,20 @@ class PoisonDetector:
           blended_cos_i = 0.70 * head_cos_i + 0.30 * full_cos_i
           robust_z_i    = (blended_cos_i - median(blended_cos)) / (1.4826 * MAD + 1e-8)
 
-        Rejection rules (blended_cos is the primary signal):
+        Active rejection gate (blended_cos is the sole gating signal; robust_z is telemetry only):
           - Warm-up (rounds 1-2): reject only if blended_cos_i < -0.10
             (allows a little noise in early rounds before model converges)
           - Round 3 onward: reject if blended_cos_i < 0.0
-            (honest non-IID clients always have positive head cosine; only
+            (honest non-IID clients maintain positive head cosine; only
              label-flipping attackers invert the FC head direction)
           - Hard safety cap: reject at most 3 hospitals per round (lowest cos first)
 
-        Trust score & Exclusion:
+        Trust score & Permanent Exclusion (2-strike quarantine policy):
           - Starts at 100
           - Rejected: -30; Accepted: +10 (cap 100)
-          - Excluded when trust < 50 OR rejected in 2 of last 3 rounds
-          - Excluded still scored, but updates never aggregated
-          - Reinstated with trust 60 after 3 consecutive rounds that would pass
+          - Excluded when trust < 50 OR rejected in >= persistence_k (2) of last persistence_m (3) rounds
+            (note: two consecutive rejections give 100 -> 70 -> 40 < 50, triggering exclusion immediately)
+          - Once Excluded, updates remain permanently quarantined and trust is frozen for the session (no reinstatement)
           - Quorum: fewer than 3 accepted updates means skip aggregation (empty trusted_ids)
 
         Returns:
@@ -273,9 +285,9 @@ class PoisonDetector:
             # Check if this round's update was flagged/rejected by detector math
             is_round_rejected = (cid in round_rejected_set)
 
-            # Update 3-round rejection history
+            # Update sliding-window rejection history (last persistence_m rounds)
             self.rejection_history[cid].append(is_round_rejected)
-            rejections_in_last_3 = sum(self.rejection_history[cid])
+            rejections_in_window = sum(self.rejection_history[cid])
 
             if already_excluded:
                 # Hospital remains Excluded permanently for the rest of this run (zero-tolerance persistent quarantine)
@@ -287,8 +299,8 @@ class PoisonDetector:
                 trust_after = max(0, trust_before - 30)
                 self.trust_scores[cid] = trust_after
 
-                # Check if now becomes Excluded
-                if trust_after < 50 or rejections_in_last_3 >= 2:
+                # Check if now becomes Excluded (trust < 50 or >= persistence_k rejections in window)
+                if trust_after < 50 or rejections_in_window >= self.persistence_k:
                     self.is_excluded[cid] = True
                     status = "Excluded"
                     reason_text = f"Rejected repeatedly; trust score {trust_after} is below the limit. Updates are no longer used."

@@ -49,7 +49,7 @@ export const AboutPage: React.FC = () => {
             <div style={{ padding: '0.75rem', background: 'var(--bg-secondary)', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
               <strong style={{ color: '#34d399' }}>2. detection/ â€” Poisoning Defense</strong>
               <p style={{ color: 'var(--text-muted)', marginTop: '0.2rem' }}>
-                Looks only at the numerical weight updates and uses cosine similarity + MAD scoring to flag updates that look like attacks. No image data, no blockchain.
+                Inspects only anonymous parameter deltas via head-weighted blended cosine thresholding (active gate) with MAD robust Z-scores recorded as diagnostic telemetry. No image data, no ground-truth labels, no blockchain.
               </p>
             </div>
 
@@ -74,37 +74,37 @@ export const AboutPage: React.FC = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#10b981' }}>
             <Cpu size={20} />
             <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '1.1rem' }}>
-              Cosine-MAD Anomaly Defense
+              Blended-Cosine Defense &amp; MAD Telemetry
             </h3>
           </div>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: '1.6' }}>
-            Protects against both coarse sign-flip and subtle targeted label-flip attacks via multi-tiered statistical consensus:
+            Detects label-flip and sign-flip updates via head-weighted blended cosine thresholding, 2-strike permanent quarantine, and MAD-scaled Z-score telemetry:
           </p>
 
           <div style={{ background: 'rgba(11, 18, 32, 0.9)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: '#e2e8f0', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             <div>
-              <span style={{ color: 'var(--text-muted)' }}>// 1. Coordinate-wise Median:</span>
+              <span style={{ color: 'var(--text-muted)' }}>// 1. Coordinate-wise Median Reference:</span>
               <div style={{ color: '#67e8f9' }}>V_med = median(Delta_1, ..., Delta_N)</div>
             </div>
             <div>
-              <span style={{ color: 'var(--text-muted)' }}>// 2. Cosine Similarity vs Consensus:</span>
-              <div style={{ color: '#67e8f9' }}>S_i = (Delta_i · V_med) / (||Delta_i|| * ||V_med||)</div>
+              <span style={{ color: 'var(--text-muted)' }}>// 2. Active Rejection Gate (Blended Cosine):</span>
+              <div style={{ color: '#67e8f9' }}>S_blended = 0.70*cos_head + 0.30*cos_full</div>
+              <div style={{ color: '#67e8f9' }}>Reject iff S_blended &lt; -0.10 (R1-2) or &lt; 0.00 (R3+)</div>
             </div>
             <div>
-              <span style={{ color: 'var(--text-muted)' }}>// 3. Median Absolute Deviation (MAD):</span>
-              <div style={{ color: '#67e8f9' }}>MAD = median(|S_i - median(S)|)</div>
-              <div style={{ color: '#67e8f9' }}>Robust_Z = (median(S) - S_i) / (1.4826 * MAD)</div>
+              <span style={{ color: 'var(--text-muted)' }}>// 3. Statistical Telemetry Only (Non-Gating):</span>
+              <div style={{ color: '#94a3b8' }}>MAD = median(|S_i - median(S)|); Robust_Z logged for UI/audit</div>
             </div>
             <div>
-              <span style={{ color: 'var(--text-muted)' }}>// 4. Persistence Window:</span>
-              <div style={{ color: '#34d399' }}>Exclude client iff Flagged ≥ K=2 of last M=3 rounds</div>
+              <span style={{ color: 'var(--text-muted)' }}>// 4. 2-Strike Permanent Quarantine:</span>
+              <div style={{ color: '#34d399' }}>Trust 100 (-30 reject, +10 accept); Exclude iff Trust &lt; 50 or K=2 of M=3 (no reinstatement)</div>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
             <CheckCircle2 size={16} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
             <span>
-              <strong>Warmup Grace Period:</strong> Exclusions trigger only after round 2 to allow honest heterogeneous local gradients to stabilize without false exclusion.
+              <strong>Warm-up Thresholding (Rounds 1–2):</strong> Early rounds use a stricter negative cosine cutoff (&lt; -0.10 vs &lt; 0.00 later) before 2-strike permanent quarantine can lock in on round 2+.
             </span>
           </div>
         </div>
@@ -156,16 +156,16 @@ export const AboutPage: React.FC = () => {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.8rem' }}>
             <div style={{ padding: '0.75rem', background: 'var(--bg-secondary)', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
-              <strong style={{ color: '#c084fc' }}>Ganache EVM Smart Contract:</strong>
+              <strong style={{ color: '#c084fc' }}>Local Ganache EVM Smart Contract:</strong>
               <p style={{ color: 'var(--text-muted)', marginTop: '0.2rem' }}>
-                If a local Ethereum node (Ganache) is running, records are written to AuditLog.sol on-chain via JSON-RPC.
+                When a local Ganache development node is running (port 8545), record fingerprints are written to AuditLog.sol on-chain via JSON-RPC.
               </p>
             </div>
 
             <div style={{ padding: '0.75rem', background: 'var(--bg-secondary)', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
-              <strong style={{ color: '#67e8f9' }}>Cryptographic Hash-Chain (Fallback):</strong>
+              <strong style={{ color: '#67e8f9' }}>Simulated Local SHA-256 Hash-Chain (Fallback):</strong>
               <p style={{ color: 'var(--text-muted)', marginTop: '0.2rem' }}>
-                When no blockchain is available, a SHA-256 linked chain is saved to disk. Each block stores the previous block's hash, so a single edit breaks every block that follows â€” and the Ledger page shows the failure instantly.
+                When Ganache is unavailable, a locally persisted SHA-256 hash-chain ledger is saved to disk. This is a simulated tamper-evident audit log (not a decentralized Ethereum blockchain); any edit to local records mismatches the stored fingerprints on Verify.
               </p>
             </div>
           </div>

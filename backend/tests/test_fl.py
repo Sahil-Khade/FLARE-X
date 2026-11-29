@@ -62,3 +62,19 @@ def test_fedavg_aggregation():
     # Weighted avg delta should be (0.1 + 0.3) / 2 = 0.2
     assert np.allclose(flat_new - flat_init, 0.2, atol=1e-5)
 
+
+def test_model_resolution_architecture_alignment():
+    """Validates explicit resolution guards and conv2/conv3 alignment across 28/64/128."""
+    m28 = PneumoniaCNN(resolution=28)
+    m64 = PneumoniaCNN(resolution=64)
+    m128 = PneumoniaCNN(resolution=128)
+
+    assert sum(p.numel() for p in m28.parameters()) == 105346
+    assert sum(p.numel() for p in m64.parameters()) == 105346
+    assert sum(p.numel() for p in m128.parameters()) == 494274
+    assert m28.get_last_conv_layer() is m28.conv2
+    assert m128.get_last_conv_layer() is m128.conv3
+
+    with pytest.raises(ValueError, match="Unsupported PneumoniaCNN resolution"):
+        PneumoniaCNN(resolution=224)
+

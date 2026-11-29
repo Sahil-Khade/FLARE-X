@@ -112,3 +112,31 @@ def test_api_ledger_flow():
     assert verify_res.status_code == 200
     assert "valid" in verify_res.json()
 
+
+def test_api_start_and_reset_guards():
+    """Verify 409 Conflict on overlapping start and unsafe reset while running."""
+    from app.state import training_state
+
+    # Simulate running state
+    training_state.is_running = True
+    training_state.is_paused = False
+
+    try:
+        # Overlapping start should be rejected with 409
+        start_res = client.post("/api/start", json={"scenario": "defended", "rounds": 10})
+        assert start_res.status_code == 409, f"Expected 409 on overlapping start, got {start_res.status_code}"
+        assert "already in progress" in start_res.json().get("detail", "")
+
+        # Reset while actively running should be rejected with 409
+        reset_res = client.post("/api/reset")
+        assert reset_res.status_code == 409, f"Expected 409 on reset while running, got {reset_res.status_code}"
+        assert "actively running" in reset_res.json().get("detail", "")
+
+        # But if paused, reset is permitted
+        training_state.is_paused = True
+        reset_paused_res = client.post("/api/reset")
+        assert reset_paused_res.status_code == 200
+        assert reset_paused_res.json()["status"] == "reset"
+    finally:
+        training_state.reset()
+

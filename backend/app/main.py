@@ -40,7 +40,7 @@ from app import config
 from app.config import RunConfig, SCENARIOS
 from app.state import training_state
 from app.orchestrator import orchestrator
-from app.fl.model import PneumoniaCNN
+from app.fl.model import PneumoniaCNN, VALID_RESOLUTIONS
 from app.xai.ood import ood_detector
 from app.xai.gradcam import GradCAM
 
@@ -86,9 +86,19 @@ def get_inference_model() -> Tuple[PneumoniaCNN, Dict]:
 
     if _inference_model is None or _inference_model_path != model_path:
         try:
-            resolution = meta.get("resolution", 64) if meta else 64
-            model = PneumoniaCNN(num_classes=config.NUM_CLASSES, resolution=resolution)
+            resolution = meta.get("resolution") if meta else None
+            if resolution not in VALID_RESOLUTIONS:
+                raise ValueError(
+                    f"Checkpoint metadata resolution {resolution!r} is missing or unsupported; expected one of {VALID_RESOLUTIONS}"
+                )
             state_dict = torch.load(model_path, map_location="cpu")
+            has_conv3 = "conv3.weight" in state_dict
+            if has_conv3 != (resolution == 128):
+                raise ValueError(
+                    f"Checkpoint architecture mismatch for {model_path}: "
+                    f"meta resolution={resolution} vs conv3_present={has_conv3}"
+                )
+            model = PneumoniaCNN(num_classes=config.NUM_CLASSES, resolution=resolution)
             model.load_state_dict(state_dict)
             model.eval()
             _inference_model = model
@@ -160,11 +170,15 @@ async def websocket_endpoint(websocket: WebSocket):
 # ---------------------------------------------------------------------------
 @app.post("/api/start")
 async def start_training(run_cfg: RunConfig):
-    """Starts a federated training simulation in the background."""
+    """Starts a federated training simulation in the background.
+
+    Returns 409 Conflict if a simulation is already in progress (even if paused).
+    Stop or reset the current run before starting a new one.
+    """
     if training_state.is_running:
         raise HTTPException(
-            status_code=400,
-            detail="A simulation run is already in progress. Stop or reset it first.",
+            status_code=409,
+            detail="A simulation is already in progress. POST /api/stop first, then /api/reset.",
         )
 
     # Launch background simulation task
@@ -215,7 +229,16 @@ async def stop_training():
 
 @app.post("/api/reset")
 async def reset_training():
-    """Resets orchestrator state, detector history, and in-memory events."""
+    """Resets orchestrator state, detector history, and in-memory events.
+
+    Returns 409 Conflict when a simulation is actively running (not paused).
+    Use POST /api/stop first to terminate a running simulation safely.
+    """
+    if training_state.is_running and not training_state.is_paused:
+        raise HTTPException(
+            status_code=409,
+            detail="Cannot reset while a simulation is actively running. POST /api/stop first.",
+        )
     training_state.reset()
     orchestrator.detector.reset()
     return {"status": "reset"}
@@ -233,6 +256,8 @@ async def get_status():
         except Exception:
             pass
 
+    _, inference_meta = config.get_selected_final_model()
+
     return {
         "is_running": training_state.is_running,
         "is_paused": training_state.is_paused,
@@ -243,6 +268,8 @@ async def get_status():
         "active_ws_count": len(training_state.active_websockets),
         "blockchain_mode": orchestrator.blockchain.mode,
         "total_ledger_entries": len(orchestrator.blockchain.get_entries()),
+        "simulation_resolution": config.IMAGE_SIZE,
+        "inference_resolution": inference_meta.get("resolution") if inference_meta else None,
         "best_model": best_meta,
     }
 
@@ -255,23 +282,28 @@ async def get_config():
         "defaults": {
             "num_clients": config.NUM_CLIENTS,
             "rounds": config.NUM_ROUNDS,
+            "simulation_resolution": config.IMAGE_SIZE,
             "batch_size": config.BATCH_SIZE,
             "learning_rate": config.LEARNING_RATE,
+            "cosine_warmup_threshold": -0.10,
+            "cosine_operational_threshold": 0.0,
             "mad_threshold": config.MAD_THRESHOLD,
+            "mad_threshold_telemetry_only": True,
             "persistence_k": config.PERSISTENCE_K,
             "persistence_m": config.PERSISTENCE_M,
             "warmup_rounds": config.WARMUP_ROUNDS,
+            "quorum_min_clients": 3,
             "default_malicious_clients": config.DEFAULT_MALICIOUS_CLIENTS,
         },
     }
 
 
 # ---------------------------------------------------------------------------
-# Blockchain & Mock Ledger Endpoints
+# Audit Ledger Endpoints (Ganache Local EVM or Simulated SHA-256 Hash-Chain)
 # ---------------------------------------------------------------------------
 @app.get("/api/ledger")
 async def get_ledger(limit: Optional[int] = Query(None, ge=1, le=1000)):
-    """Returns audit log entries from the blockchain or cryptographic mock ledger."""
+    """Returns audit log entries from the local Ganache EVM node or simulated local SHA-256 hash-chain."""
     entries = orchestrator.blockchain.get_entries(limit=limit)
     return {
         "mode": orchestrator.blockchain.mode,
@@ -282,7 +314,7 @@ async def get_ledger(limit: Optional[int] = Query(None, ge=1, le=1000)):
 
 @app.get("/api/ledger/verify")
 async def verify_ledger():
-    """Cryptographically verifies the entire SHA-256 block hash chain."""
+    """Recomputes canonical record fingerprints and compares them against Ganache or the local hash-chain fallback."""
     return orchestrator.blockchain.verify_integrity()
 
 
@@ -476,9 +508,8 @@ def _process_prediction(image_bytes: bytes) -> Dict:
         except Exception as e:
             logger.warning(f"Grad-CAM generation failed: {e}")
 
-    # Static caption for explainability overlay. The response carries no per-image explanation text.
-    # The UI shows one static caption: "Highlighted areas show where the model focused most."
-    caption = "Highlighted areas show where the model focused most."
+    # Static caption for explainability overlay. Does not claim anatomical segmentation or localization.
+    caption = "Grad-CAM saliency overlay highlights regions of highest convolutional activation (visualization heuristic, not anatomical lung segmentation or clinical diagnosis)."
 
     return {
         "status": "accepted",

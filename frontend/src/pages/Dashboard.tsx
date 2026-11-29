@@ -54,6 +54,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
 }) => {
   const [selectedClient, setSelectedClient] = useState<number | null>(null);
   const [isEventStreamOpen, setIsEventStreamOpen] = useState(false);
+  // Keep simulation ground truth hidden by default so detector observations remain distinct from scenario setup
+  const [showGroundTruth, setShowGroundTruth] = useState(false);
 
   const isAttackScenario = config.scenario === 'attacked' || config.scenario === 'defended';
 
@@ -85,14 +87,27 @@ export const Dashboard: React.FC<DashboardProps> = ({
             color: '#fcd34d',
             display: 'flex',
             alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
             gap: '0.65rem',
             boxShadow: '0 0 15px -3px rgba(245, 158, 11, 0.15)',
           }}
         >
-          <ShieldAlert size={18} color="#f59e0b" style={{ flexShrink: 0 }} />
-          <span style={{ fontSize: '0.85rem', lineHeight: '1.4' }}>
-            2 hospitals are compromised (marked in purple). The system is not told which; it has to find them from their updates.
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+            <ShieldAlert size={18} color="#f59e0b" style={{ flexShrink: 0 }} />
+            <span style={{ fontSize: '0.85rem', lineHeight: '1.4' }}>
+              Simulation setup configures 2 poisoned hospital nodes (ground truth is hidden from the detector, which evaluates update vectors blindly).
+            </span>
+          </div>
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.775rem', color: '#ddd6fe', cursor: 'pointer', userSelect: 'none' }}>
+            <input
+              type="checkbox"
+              checked={showGroundTruth}
+              onChange={(e) => setShowGroundTruth(e.target.checked)}
+              style={{ accentColor: '#8b5cf6', cursor: 'pointer' }}
+            />
+            <span>Overlay Sim Ground Truth</span>
+          </label>
         </div>
       )}
 
@@ -111,6 +126,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           onSelectClient={(id) => setSelectedClient(selectedClient === id ? null : id)}
           onStep={onStep}
           onTogglePause={onTogglePause}
+          showGroundTruth={showGroundTruth}
         />
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -119,7 +135,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             currentRound={currentRound}
             totalRounds={totalRounds || 10}
           />
-          <SimilarityChart clients={clients} currentRound={currentRound} />
+          <SimilarityChart clients={clients} currentRound={currentRound} showGroundTruth={showGroundTruth} />
         </div>
       </div>
 
@@ -131,6 +147,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         clients={clients}
         currentStep={currentStep}
         verdicts={verdicts}
+        showGroundTruth={showGroundTruth}
       />
 
       {/* 7. Summary Card on run_completed */}

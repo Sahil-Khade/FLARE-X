@@ -142,7 +142,7 @@ export const PredictPage: React.FC = () => {
           Pneumonia Prediction &amp; Visual Heatmaps
         </h2>
         <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-          Run chest X-ray predictions using the trained global model with 4 image sanity checks and Grad-CAM visual heatmaps.
+          Run chest X-ray predictions using the trained 128x128 global model with 4 image sanity checks and Grad-CAM visual saliency overlays.
         </p>
       </div>
 
@@ -359,7 +359,7 @@ export const PredictPage: React.FC = () => {
             <div className="glass-panel" style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
               <Layers size={36} color="var(--text-muted)" style={{ margin: '0 auto 0.75rem', opacity: 0.5 }} />
               <h3 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-secondary)' }}>No Active Diagnosis</h3>
-              <p style={{ fontSize: '0.8rem' }}>Upload an image above or select a benchmark sample to view diagnostic predictions and localized Grad-CAM heatmaps.</p>
+              <p style={{ fontSize: '0.8rem' }}>Upload an image above or select a benchmark sample to view model predictions and Grad-CAM visual saliency overlays.</p>
             </div>
           ) : prediction.status === 'rejected' ? (
             /* OOD Rejection Panel */
@@ -407,7 +407,7 @@ export const PredictPage: React.FC = () => {
                       {prediction.prediction?.toUpperCase()}
                     </h3>
                     <span className={prediction.prediction === 'Pneumonia' ? 'badge badge-red' : 'badge badge-green'}>
-                      {prediction.prediction === 'Pneumonia' ? 'Infection Detected' : 'Clear Lung Fields'}
+                      {prediction.prediction === 'Pneumonia' ? 'Model Output: Pneumonia' : 'Model Output: Normal'}
                     </span>
                     {isUncertain && (
                       <span className="badge badge-amber" title="Posterior confidence < 70% — interpret with caution">

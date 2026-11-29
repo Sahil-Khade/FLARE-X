@@ -3,7 +3,7 @@
 Executes and logs all three core evaluation scenarios:
 1. Clean baseline (no attacks)
 2. Attacked baseline (unmitigated label-flip / sign-flip attack)
-3. Defended prototype (cosine MAD robust detection + persistence tracking)
+3. Defended prototype (blended-cosine threshold rejection + MAD telemetry + permanent exclusion)
 
 Outputs per-round CSVs, summary JSONs, and event logs for UI comparison.
 """

@@ -116,7 +116,7 @@ export const LiveMetricsCards: React.FC<LiveMetricsCardsProps> = ({ metrics, tot
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.7rem', color: excluded > 0 ? '#f87171' : 'var(--text-muted)' }}>
           {excluded > 0 && <XCircle size={12} color="#ef4444" />}
-          <span>{excluded} poisoned updates excluded</span>
+          <span>{excluded} rejected or excluded updates</span>
         </div>
       </div>
 
@@ -140,7 +140,7 @@ export const LiveMetricsCards: React.FC<LiveMetricsCardsProps> = ({ metrics, tot
           <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>ms / round</span>
         </div>
         <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
-          8 tamper-evident blocks/round
+          {totalClients} audit entries / round
         </span>
       </div>
     </div>

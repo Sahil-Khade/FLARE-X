@@ -1,5 +1,10 @@
 """Small CNN architecture for PneumoniaMNIST classification.
 
+Supports explicit resolution alignment:
+- 28x28: 2-conv CNN (105,346 params) — interactive simulation & benchmarks
+- 64x64: 2-conv CNN (105,346 params) — CLI medium-resolution training
+- 128x128: 3-conv CNN (494,274 params) — high-resolution clinical inference model
+
 Includes hookable penultimate feature extraction and explicit convolutional reference
 for PyTorch Grad-CAM explainability.
 """
@@ -7,6 +12,9 @@ for PyTorch Grad-CAM explainability.
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+
+VALID_RESOLUTIONS = (28, 64, 128)
+
 
 class PneumoniaCNN(nn.Module):
     def __init__(
@@ -18,6 +26,10 @@ class PneumoniaCNN(nn.Module):
         resolution: int = 28,
     ):
         super().__init__()
+        if resolution not in VALID_RESOLUTIONS:
+            raise ValueError(
+                f"Unsupported PneumoniaCNN resolution {resolution}. Expected one of {VALID_RESOLUTIONS}."
+            )
         self.resolution = resolution
         self.num_classes = num_classes
 

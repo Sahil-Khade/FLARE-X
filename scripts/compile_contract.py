@@ -63,12 +63,30 @@ out2.write_text(json.dumps(artifact, indent=2), encoding="utf-8")
 print(f"Written: {out1}")
 print(f"Written: {out2}")
 
-# Verify tail – should end with 64736f6c634300081300 for 0.8.19
-expected_tail = "64736f6c634300081300"
-bin_tail = iface["bin"][-20:]
-if bin_tail == expected_tail:
-    print(f"✓ Bytecode tail matches solc 0.8.19 marker: {expected_tail}")
+# Verify the CBOR-encoded compiler metadata appended by solc.
+# Solidity appends a CBOR-encoded metadata object to every compiled bytecode.
+# The last 2 bytes encode the length of that object; the CBOR object itself starts
+# with the magic prefix 0xa2 (map with 2 entries) and usually encodes the IPFS hash
+# followed by the solc version as "dsolc" + version bytes.
+# For solc 0.8.19 the version bytes encoded in the tail are:
+#   64736f6c6343  → 'd','s','o','l','c','C' (the literal tag)
+#   000813        → 0x00, 0x08, 0x13 = major 0, minor 8, patch 19
+#   00            → padding / end byte
+# This is the last 8 bytes (16 hex chars) before the 2-byte length trailer.
+SOLC_VERSION_TAG = "64736f6c63430008130033"  # 11 bytes: "dsolcC" + 0.8.19 + STOP opcode
+bin_hex = iface["bin"]
+
+if SOLC_VERSION_TAG in bin_hex[-40:]:
+    print(f"✓ Bytecode contains solc 0.8.19 CBOR version tag in tail.")
 else:
-    print(f"? Bytecode tail: {bin_tail} (expected {expected_tail} for 0.8.19)")
+    # Hard error — a mismatch here means the wrong compiler version was used
+    # or the metadata was stripped. Fail loudly so CI/CD catches it.
+    print(f"ERROR: Expected solc 0.8.19 CBOR tag ({SOLC_VERSION_TAG}) not found in bytecode tail.")
+    print(f"       Actual tail (last 40 hex chars): ...{bin_hex[-40:]}")
+    print("       This likely means the wrong solc version was used. Aborting.")
+    # Remove the partially-written artifacts before exiting
+    out1.unlink(missing_ok=True)
+    out2.unlink(missing_ok=True)
+    sys.exit(1)
 
 print("Compilation DONE.")

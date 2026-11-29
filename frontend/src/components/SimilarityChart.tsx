@@ -6,12 +6,13 @@ interface SimilarityChartProps {
   clients: ClientNodeState[];
   currentRound?: number;
   threshold?: number;
+  showGroundTruth?: boolean;
 }
 
-export const SimilarityChart: React.FC<SimilarityChartProps> = ({ clients, currentRound }) => {
+export const SimilarityChart: React.FC<SimilarityChartProps> = ({ clients, currentRound, showGroundTruth = false }) => {
   const isWarmup = !currentRound || currentRound <= 2;
   const realCutoff = isWarmup ? -0.10 : 0.00;
-  const cutoffLabel = isWarmup ? 'Cutoff: -0.10 (Warm-up)' : 'Cutoff: 0.00';
+  const cutoffLabel = isWarmup ? 'Gate: -0.10 (Warm-up)' : 'Gate: 0.00';
   const markerPct = Math.max(0, Math.min(100, ((realCutoff + 0.5) / 1.5) * 100));
 
   return (
@@ -19,16 +20,18 @@ export const SimilarityChart: React.FC<SimilarityChartProps> = ({ clients, curre
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
         <div>
           <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '1rem', color: 'var(--text-main)' }}>
-            Model Update Similarity
+            Model Update Similarity (Blended Cosine Gate)
           </h3>
           <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-            Compares each hospital's update direction against group consensus. Inverted updates are rejected.
+            Compares each hospital's update direction against group consensus. Updates below the cosine gate are rejected.
           </p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', fontSize: '0.75rem', color: 'var(--text-muted)', flexWrap: 'wrap' }}>
-          <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: 'var(--purple-accent)' }}>
-            <ShieldAlert size={12} color="var(--purple-accent)" /> Compromised (set by the demo setup)
-          </span>
+          {showGroundTruth && (
+            <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: 'var(--purple-accent)' }}>
+              <ShieldAlert size={12} color="var(--purple-accent)" /> GT: Attacker (hidden from detector)
+            </span>
+          )}
           <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
             <span style={{ width: '12px', height: '2px', background: '#ef4444' }} />
             <span>{cutoffLabel}</span>
@@ -59,14 +62,14 @@ export const SimilarityChart: React.FC<SimilarityChartProps> = ({ clients, curre
             <div key={c.id} style={{ display: 'grid', gridTemplateColumns: '150px 1fr 80px 75px', alignItems: 'center', gap: '0.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', minWidth: 0 }}>
                 <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#f1f5f9' }}>{c.name}</span>
-                {c.isMalicious && (
+                {showGroundTruth && c.isMalicious && (
                   <span
                     className="badge badge-purple"
-                    title="Compromised (set by the demo setup)"
+                    title="Simulation ground truth (configured attacker — hidden from detector)"
                     style={{ fontSize: '0.575rem', padding: '0.1rem 0.35rem', display: 'inline-flex', alignItems: 'center', gap: '2px' }}
                   >
                     <ShieldAlert size={9} color="var(--purple-accent)" />
-                    Compromised
+                    GT: Attacker
                   </span>
                 )}
               </div>

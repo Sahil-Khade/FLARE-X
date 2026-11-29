@@ -19,12 +19,14 @@ interface CheckTableProps {
   clients: ClientNodeState[];
   currentStep: number;
   verdicts: Record<number, VerdictRecord> | null;
+  showGroundTruth?: boolean;
 }
 
 export const CheckTable: React.FC<CheckTableProps> = ({
   clients,
   currentStep,
   verdicts,
+  showGroundTruth = false,
 }) => {
   const isChecked = currentStep >= 4 && verdicts !== null && Object.keys(verdicts).length > 0;
 
@@ -93,21 +95,21 @@ export const CheckTable: React.FC<CheckTableProps> = ({
                   key={c.id}
                   style={{
                     borderBottom: '1px solid rgba(255, 255, 255, 0.04)',
-                    background: c.isMalicious ? 'rgba(139, 92, 246, 0.03)' : 'transparent',
+                    background: showGroundTruth && c.isMalicious ? 'rgba(139, 92, 246, 0.03)' : 'transparent',
                   }}
                 >
-                  {/* Hospital Label + Purple Marker */}
+                  {/* Hospital Label + Optional Sim Ground-Truth Marker */}
                   <td style={{ padding: '0.65rem 0.75rem', fontWeight: 600, color: '#f1f5f9' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       <span>{c.name}</span>
-                      {c.isMalicious && (
+                      {showGroundTruth && c.isMalicious && (
                         <span
                           className="badge badge-purple"
-                          title="Compromised (set by the demo setup)"
+                          title="Simulation ground truth (configured attacker — hidden from detector)"
                           style={{ fontSize: '0.6rem', padding: '0.1rem 0.4rem', display: 'inline-flex', alignItems: 'center', gap: '3px' }}
                         >
                           <ShieldAlert size={10} color="var(--purple-accent)" />
-                          Compromised
+                          GT: Attacker
                         </span>
                       )}
                     </div>

@@ -2,18 +2,19 @@
 
 Validates:
 - Cosine similarity computation
-- Trust scores, persistence, and exact status strings: Accepted, Rejected, Excluded
-- Warmup grace period (rounds 1 and 2: reject only if cos < 0)
-- Outlier detection (round 3 onward: robust_z < -2.5 and cos < median - 0.15)
+- Trust scores, 2-strike exclusion, and exact status strings: Accepted, Rejected, Excluded
+- Blended-cosine active rejection gate (warmup R1-2: blended_cos < -0.10; R3+: < 0.0)
+- MAD robust Z-score recorded as passive telemetry (does not independently reject positive cosine updates)
 - Rejection cap (max 3 hospitals per round)
 - Quorum rule (fewer than 3 accepted updates means skip aggregation)
-- Reinstatement after 3 consecutive passing rounds
+- Zero-tolerance permanent exclusion (no reinstatement once Excluded)
 - Reason text templates with real numbers and no ground-truth leakage
+- Absolute FC head-slice: last FC_HEAD_PARAM_COUNT params regardless of model resolution
 """
 
 import numpy as np
 import pytest
-from app.detection.detector import PoisonDetector
+from app.detection.detector import PoisonDetector, FC_HEAD_PARAM_COUNT
 
 def test_cosine_similarity():
     v1 = np.array([1.0, 0.0, 0.0])
@@ -105,4 +106,73 @@ def test_quorum_rule():
     }
     verdicts, trusted = detector.evaluate_round(1, updates, detection_enabled=True)
     assert len(trusted) == 0  # Quorum not met (< 3 accepted updates), aggregation skipped
+
+
+def test_blended_cosine_gate_and_mad_telemetry():
+    """Verifies active rejection uses blended_cos (-0.10 warmup, 0.00 round 3+)
+    and MAD robust_z acts strictly as telemetry (never rejects positive blended_cos)."""
+    detector = PoisonDetector(mad_threshold=2.0, warmup_rounds=2)
+    # Build two orthonormal basis vectors inside the FC-head slice [10:] so head_cos == full_cos == c
+    e1 = np.zeros(100)
+    e1[10:] = 1.0
+    e1 /= np.linalg.norm(e1)
+
+    e_perp = np.zeros(100)
+    e_perp[10:55] = 1.0
+    e_perp[55:] = -1.0
+    e_perp /= np.linalg.norm(e_perp)
+
+    # Exact blended_cos = +0.05 (positive, but massive negative robust_z relative to tight cluster ~1.0)
+    c_pos = 0.05
+    weak_pos = c_pos * e1 + np.sqrt(1.0 - c_pos**2) * e_perp
+
+    # Exact blended_cos = -0.05 (accepted under -0.10 warmup gate, rejected under 0.00 operational gate)
+    c_neg = -0.05
+    slightly_neg = c_neg * e1 + np.sqrt(1.0 - c_neg**2) * e_perp
+
+    updates = {i: e1 + (i * 1e-4 * e_perp) for i in range(6)}
+    updates[6] = weak_pos
+    updates[7] = slightly_neg
+
+    # Round 1 (warmup): gate is < -0.10 -> slightly_neg (-0.05) AND weak_pos (+0.05) are accepted
+    v1, t1 = detector.evaluate_round(1, updates, detection_enabled=True)
+    assert v1[7]["status"] == "Accepted"
+    assert v1[6]["status"] == "Accepted"
+    assert v1[6]["robust_z"] < -4.5  # Extreme robust_z logged as telemetry, NOT gating!
+
+    # Round 3 (operational): gate tightens to < 0.00 -> slightly_neg rejected, weak_pos still accepted
+    v2, _ = detector.evaluate_round(2, updates, detection_enabled=True)
+    v3, t3 = detector.evaluate_round(3, updates, detection_enabled=True)
+    assert v3[6]["status"] == "Accepted"
+    assert v3[7]["status"] == "Rejected"
+    assert 7 not in t3
+
+
+def test_head_slice_absolute_count():
+    """Verifies that _head_slice always returns last FC_HEAD_PARAM_COUNT params.
+
+    For the 28-model (105,346 params) the head slice is the last 100,546 params.
+    For the 128-model (494,274 params) the head slice is STILL the last 100,546 params,
+    not a larger fraction that would bleed into conv3 layers.
+    A fraction-based slice (1 - 0.0455) * 494,274 ≈ 471,785 params would be wrong.
+    """
+    detector = PoisonDetector()
+
+    n_28  = 105_346   # PneumoniaCNN-28 total params
+    n_128 = 494_274   # PneumoniaCNN-128 total params
+
+    vec_28  = np.arange(float(n_28))
+    vec_128 = np.arange(float(n_128))
+
+    head_28  = detector._head_slice(vec_28)
+    head_128 = detector._head_slice(vec_128)
+
+    # Both models should return exactly FC_HEAD_PARAM_COUNT params in the head slice
+    assert len(head_28)  == FC_HEAD_PARAM_COUNT, (
+        f"28-model head slice wrong: got {len(head_28)}, expected {FC_HEAD_PARAM_COUNT}"
+    )
+    assert len(head_128) == FC_HEAD_PARAM_COUNT, (
+        f"128-model head slice wrong: got {len(head_128)}, expected {FC_HEAD_PARAM_COUNT}; "
+        f"a fraction-based slice would have returned ~471,785 (bleeding into conv3)."
+    )
 

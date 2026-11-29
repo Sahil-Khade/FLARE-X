@@ -156,10 +156,12 @@ def main():
             else:
                 honest_rejected += 1
 
-        # Server FedAvg aggregation
-        if len(accepted_ids) >= 1:
-            trusted_updates = [(client_updates[cid], client_samples[cid]) for cid in accepted_ids]
+        # Server FedAvg aggregation (uses detector's trusted_ids to enforce quorum >= 3 consistently with orchestrator)
+        if trusted_ids:
+            trusted_updates = [(client_updates[cid], client_samples[cid]) for cid in trusted_ids]
             server.aggregate(trusted_updates)
+        else:
+            print(f"round: {r:02d} | Quorum not met (<3 accepted updates). Skipping aggregation.")
 
         # Evaluate on official VALIDATION set
         val_eval = server.evaluate(val_loader)
@@ -209,7 +211,8 @@ def main():
             "attack_type": "label_flip",
             "malicious_clients": [3, 7] if attack_enabled else [],
             "protection_enabled": protection_enabled,
-            "detector": "cosine_mad",
+            "detector": "blended_cosine_with_mad_telemetry",
+            "quorum_min_clients": 3,
         },
         "detection_stats": {
             "total_checks": total_checks,

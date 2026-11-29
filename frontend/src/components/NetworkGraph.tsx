@@ -24,6 +24,7 @@ interface NetworkGraphProps {
   onSelectClient: (id: number) => void;
   onStep?: () => void;
   onTogglePause?: () => void;
+  showGroundTruth?: boolean;
 }
 
 const STEP_SENTENCES: Record<number, string> = {
@@ -45,6 +46,7 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({
   onSelectClient,
   onStep,
   onTogglePause,
+  showGroundTruth = false,
 }) => {
   const [dotProgress, setDotProgress] = useState(0);
 
@@ -175,9 +177,11 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({
         <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--orange-accent, #f97316)' }}>
           <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#f97316' }} /> Excluded
         </span>
-        <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--purple-accent)' }}>
-          <ShieldAlert size={13} color="var(--purple-accent)" /> Compromised (set by the demo setup)
-        </span>
+        {showGroundTruth && (
+          <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--purple-accent)' }}>
+            <ShieldAlert size={13} color="var(--purple-accent)" /> Sim Ground Truth: Attacker (hidden from detector)
+          </span>
+        )}
       </div>
 
       {/* ── Caption Bar: Round N - Step k of 6 & Step sentence ───────── */}
@@ -436,11 +440,11 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({
                   </div>
                 </foreignObject>
 
-                {/* Neutral Purple Compromised Marker (set by demo setup) */}
-                {client.isMalicious && (
-                  <g transform={`translate(${x - 32}, ${y - 42})`}>
+                {/* Neutral Purple Simulation Ground-Truth Marker (visible only when ground-truth overlay enabled) */}
+                {showGroundTruth && client.isMalicious && (
+                  <g transform={`translate(${x - 36}, ${y - 42})`}>
                     <rect
-                      width="64"
+                      width="72"
                       height="15"
                       rx="4"
                       fill="rgba(139, 92, 246, 0.3)"
@@ -448,7 +452,7 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({
                       strokeWidth="1"
                     />
                     <text
-                      x="32"
+                      x="36"
                       y="11"
                       textAnchor="middle"
                       fill="#ddd6fe"
@@ -456,7 +460,7 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({
                       fontFamily="var(--font-sans)"
                       fontWeight="700"
                     >
-                      Compromised
+                      GT: Attacker
                     </text>
                   </g>
                 )}
@@ -529,10 +533,10 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{sc.name} (Client #{sc.id})</span>
-                      {sc.isMalicious && (
+                      {showGroundTruth && sc.isMalicious && (
                         <span className="badge badge-purple" style={{ fontSize: '0.65rem' }}>
                           <ShieldAlert size={10} color="var(--purple-accent)" />
-                          Compromised
+                          GT: Attacker
                         </span>
                       )}
                     </div>

@@ -266,6 +266,30 @@ class BlockchainLogger:
         return self.local_store.restore_records()
 
     def reset(self):
+        """Clears local records and the simulated hash-chain ledger from memory and disk.
+
+        Note on Ganache mode: the on-chain AuditLog contract is append-only and cannot
+        be reset without redeploying the contract. After reset() in Ganache mode a new
+        deployment is triggered automatically on the next write by _init_connection().
+        Until then, verify_integrity() correctly flags a mismatch because index 0 of
+        the new local records does not match index 0 of the previous on-chain run.
+        To guarantee a clean Ganache slate call /api/ledger/reset before each new run.
+        """
         self.mock_ledger.reset()
         self.local_store.reset()
+        # In Ganache mode, force a fresh contract deployment on the next write
+        # by clearing the persisted contract address.
+        if self.mode == "ganache" and self.contract is not None:
+            try:
+                if config.CONTRACT_ADDRESS_FILE.exists():
+                    config.CONTRACT_ADDRESS_FILE.unlink()
+                self.contract = None
+                self.contract_address = None
+                self.mode = "mock"  # Revert to mock until redeployed
+                logger.info("Ganache reset: cleared persisted contract address; will redeploy on next run start.")
+            except Exception as e:
+                logger.warning(f"Could not clear contract address file on reset: {e}")
+        # Reinitialise the connection (redeploys contract if Ganache is available,
+        # or keeps mock mode if Ganache is not reachable).
+        self._init_connection()
 

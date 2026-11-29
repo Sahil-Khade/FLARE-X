@@ -7,6 +7,7 @@ interface ScenarioResult {
     actual_attackers?: number[];
     caught_attackers?: Record<string, number>;
     first_caught_round?: Record<string, number>;
+    honest_wrongly_flagged_or_excluded?: number[];
     clean_flagged?: number[];
   };
 }
@@ -118,29 +119,34 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.825rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.4rem 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                <span style={{ color: 'var(--text-muted)' }}>Configured Attackers:</span>
+                <span style={{ color: 'var(--text-muted)' }}>Configured Attackers (Ground Truth):</span>
                 <span style={{ color: 'var(--purple-accent)', fontWeight: 600 }}>
-                  {runReport?.actual_attackers?.map((id: number) => `H${id + 1}`).join(', ') || 'H4, H8'}
+                  {runReport?.actual_attackers && runReport.actual_attackers.length > 0
+                    ? runReport.actual_attackers.map((id: number) => `H${id + 1}`).join(', ')
+                    : 'None'}
                 </span>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.4rem 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                <span style={{ color: 'var(--text-muted)' }}>Adversaries Intercepted:</span>
+                <span style={{ color: 'var(--text-muted)' }}>Detector-Identified Adversaries:</span>
                 <span style={{ color: '#34d399', fontWeight: 600 }}>
                   {runReport?.caught_attackers && Object.keys(runReport.caught_attackers).length > 0
                     ? Object.entries(runReport.caught_attackers)
                         .map(([cid, r]) => `H${Number(cid) + 1} (caught R${r})`)
                         .join(', ')
-                    : currentScenario === 'defended' ? 'H4 (caught R1), H8 (caught R1)' : 'None (Defense disabled)'}
+                    : 'None'}
                 </span>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.4rem 0' }}>
                 <span style={{ color: 'var(--text-muted)' }}>Honest Hospitals Flagged:</span>
                 <span style={{ color: '#38bdf8', fontWeight: 600 }}>
-                  {runReport?.clean_flagged && runReport.clean_flagged.length > 0
-                    ? runReport.clean_flagged.map((id: number) => `H${id + 1}`).join(', ')
-                    : 'None (0 false positives)'}
+                  {(() => {
+                    const falsePositives = runReport?.honest_wrongly_flagged_or_excluded ?? runReport?.clean_flagged ?? [];
+                    return falsePositives.length > 0
+                      ? falsePositives.map((id: number) => `H${id + 1}`).join(', ')
+                      : 'None (0 false positives)';
+                  })()}
                 </span>
               </div>
             </div>

@@ -9,17 +9,6 @@ import { LearnPage } from './pages/LearnPage';
 import { RoundLogData } from './components/RoundLog';
 import { ClientNodeState, RoundMetrics, RunConfig, WSEvent } from './types';
 
-const INITIAL_CLIENTS: ClientNodeState[] = [
-  { id: 0, name: 'H1', isMalicious: false, status: 'Idle', similarity: 1.0, robustZ: 0.0, kFlags: 0 },
-  { id: 1, name: 'H2', isMalicious: false, status: 'Idle', similarity: 1.0, robustZ: 0.0, kFlags: 0 },
-  { id: 2, name: 'H3', isMalicious: false, status: 'Idle', similarity: 1.0, robustZ: 0.0, kFlags: 0 },
-  { id: 3, name: 'H4', isMalicious: true, status: 'Idle', similarity: 1.0, robustZ: 0.0, kFlags: 0 },
-  { id: 4, name: 'H5', isMalicious: false, status: 'Idle', similarity: 1.0, robustZ: 0.0, kFlags: 0 },
-  { id: 5, name: 'H6', isMalicious: false, status: 'Idle', similarity: 1.0, robustZ: 0.0, kFlags: 0 },
-  { id: 6, name: 'H7', isMalicious: false, status: 'Idle', similarity: 1.0, robustZ: 0.0, kFlags: 0 },
-  { id: 7, name: 'H8', isMalicious: true, status: 'Idle', similarity: 1.0, robustZ: 0.0, kFlags: 0 },
-];
-
 const DEFAULT_CONFIG: RunConfig = {
   scenario: 'defended',
   num_clients: 8,
@@ -34,11 +23,24 @@ const DEFAULT_CONFIG: RunConfig = {
   seed: 42,
 };
 
+// Initialize neutral hospital node state without hardcoding attacker ground truth.
+// Simulation ground truth (config.malicious_ids) is synced separately and never sent to the detector.
+const createInitialClients = (maliciousIds: number[] = []): ClientNodeState[] =>
+  Array.from({ length: 8 }, (_, idx) => ({
+    id: idx,
+    name: `H${idx + 1}`,
+    isMalicious: maliciousIds.includes(idx),
+    status: 'Idle',
+    similarity: 1.0,
+    robustZ: 0.0,
+    kFlags: 0,
+  }));
+
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState('learn');
   const [isConnected, setIsConnected] = useState(false);
   const [blockchainMode, setBlockchainMode] = useState<string>('mock');
-  const [clients, setClients] = useState<ClientNodeState[]>(INITIAL_CLIENTS);
+  const [clients, setClients] = useState<ClientNodeState[]>(() => createInitialClients(DEFAULT_CONFIG.malicious_ids));
   const [metrics, setMetrics] = useState<RoundMetrics | null>(null);
   const [config, setConfig] = useState<RunConfig>(DEFAULT_CONFIG);
   const [isRunning, setIsRunning] = useState(false);
@@ -403,10 +405,7 @@ export const App: React.FC = () => {
       setRoundLogs([]);
       setRunReport(null);
       setEvents([]);
-      setClients(INITIAL_CLIENTS.map((c) => ({
-        ...c,
-        isMalicious: config.malicious_ids.includes(c.id),
-      })));
+      setClients(createInitialClients(config.malicious_ids));
     } catch (e) {
       console.error('Failed to reset simulation', e);
     }
@@ -498,7 +497,7 @@ export const App: React.FC = () => {
           <span>Zero-Trust Poisoning Defense & Blockchain Audit Logger for Healthcare</span>
         </div>
         <div>
-          <span>MedMNIST Pneumonia (4,708 Train / 624 Test) · {blockchainMode === 'ganache' ? 'Ganache EVM' : 'SHA-256 Hash-Chain'} · PyTorch Grad-CAM</span>
+          <span>MedMNIST Pneumonia (4,708 Train / 624 Test) · {blockchainMode === 'ganache' ? 'Ganache Local EVM' : 'Simulated SHA-256 Hash-Chain'} · PyTorch Grad-CAM</span>
         </div>
       </footer>
     </div>

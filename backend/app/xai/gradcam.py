@@ -1,6 +1,8 @@
 """PyTorch Grad-CAM implementation for PneumoniaCNN.
 
-Generates localized class activation heatmaps overlayable on chest radiographs.
+Generates upsampled convolutional class activation saliency overlays for chest radiographs.
+Note: Grad-CAM highlights convolutional spatial saliency only; it does not perform
+anatomical lung segmentation or clinical lesion localization.
 """
 
 import base64
@@ -35,10 +37,10 @@ class GradCAM:
         input_tensor: torch.Tensor,
         target_class: int = 1,
     ) -> np.ndarray:
-        """Computes 28x28 normalized Grad-CAM activation map.
+        """Computes normalized Grad-CAM spatial saliency map upsampled to input_tensor resolution.
 
         Returns:
-            cam_28x28: 2D numpy array [0.0 .. 1.0] of shape (28, 28)
+            cam_np: 2D numpy array [0.0 .. 1.0] of shape (H, W) matching input_tensor.
         """
         self.model.eval()
         self.model.zero_grad()
