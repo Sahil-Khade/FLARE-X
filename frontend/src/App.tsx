@@ -452,6 +452,7 @@ export const App: React.FC = () => {
               onStart={handleStart}
               onTogglePause={handleTogglePause}
               onStep={handleStep}
+              onStop={handleStop}
               onReset={handleReset}
               events={events}
             />

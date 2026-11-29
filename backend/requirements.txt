@@ -22,3 +22,4 @@ medmnist>=3.0.0
 
 # Blockchain (optional - gracefully degrades to mock ledger)
 web3>=6.15.0
+py-solc-x>=2.0.2

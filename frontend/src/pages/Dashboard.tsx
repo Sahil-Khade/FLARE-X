@@ -28,6 +28,7 @@ interface DashboardProps {
   onStart: () => void;
   onTogglePause: () => void;
   onStep: () => void;
+  onStop?: () => void;
   onReset: () => void;
   events: any[];
 }
@@ -49,6 +50,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onStart,
   onTogglePause,
   onStep,
+  onStop,
   onReset,
   events,
 }) => {
@@ -70,6 +72,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         onStart={onStart}
         onTogglePause={onTogglePause}
         onStep={onStep}
+        onStop={onStop}
         onReset={onReset}
         currentRound={currentRound}
         totalRounds={totalRounds}

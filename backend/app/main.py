@@ -353,7 +353,7 @@ async def get_model_info():
 
 @app.get("/api/samples")
 async def get_sample_images():
-    """Returns the 16 test sample images from samples/manifest.json with image data URLs."""
+    """Returns the 15 test sample images from samples/manifest.json with image data URLs."""
     manifest_path = config.SAMPLES_MANIFEST_PATH
     if not manifest_path.exists():
         # Fallback to empty if not exported
@@ -392,7 +392,7 @@ async def get_sample_images():
 @app.get("/api/samples/download")
 @app.get("/api/samples/zip")
 async def download_samples_zip():
-    """Returns a ZIP archive of all 16 sample images and the manifest.json."""
+    """Returns a ZIP archive of all 15 sample images and the manifest.json."""
     if not config.SAMPLES_DIR.exists():
         raise HTTPException(status_code=404, detail="Samples directory not found")
 

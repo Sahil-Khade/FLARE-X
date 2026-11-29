@@ -4,6 +4,7 @@ import {
   Pause, 
   RotateCcw, 
   StepForward,
+  Square,
   ShieldCheck, 
   ShieldAlert, 
   Shield
@@ -18,6 +19,7 @@ interface ControlsPanelProps {
   onStart: () => void;
   onTogglePause: () => void;
   onStep: () => void;
+  onStop?: () => void;
   onReset: () => void;
   currentRound: number;
   totalRounds: number;
@@ -31,6 +33,7 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
   onStart,
   onTogglePause,
   onStep,
+  onStop,
   onReset,
   currentRound,
   totalRounds,
@@ -138,6 +141,18 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
             <StepForward size={15} />
             <span>Step</span>
           </button>
+
+          {onStop && (
+            <button
+              className="btn-secondary"
+              onClick={onStop}
+              disabled={!isRunning}
+              title={isRunning ? 'Stop active simulation' : 'No simulation running'}
+            >
+              <Square size={14} />
+              <span>Stop</span>
+            </button>
+          )}
 
           <button className="btn-secondary" onClick={onReset} disabled={isRunning && !isPaused}>
             <RotateCcw size={15} />
