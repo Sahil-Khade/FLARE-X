@@ -1,0 +1,8 @@
+{
+  "mock_records_count": 80,
+  "ganache_records_count": 80,
+  "compared_count": 80,
+  "differences_count": 0,
+  "differences": [],
+  "summary": "MATCH"
+}

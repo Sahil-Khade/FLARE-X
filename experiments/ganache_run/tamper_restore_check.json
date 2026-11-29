@@ -1,0 +1,22 @@
+{
+  "tamper": {
+    "success": true,
+    "tampered_index": 0,
+    "original_status": "Accepted",
+    "tampered_status": "Rejected",
+    "message": "Simulates someone editing stored records. Record #0 local status altered to 'Rejected'. The blockchain itself cannot be edited."
+  },
+  "verify_after_tamper": {
+    "valid": false,
+    "mismatch_at_index": 0,
+    "total_mismatches": 1
+  },
+  "restore": {
+    "success": true,
+    "message": "Local records successfully restored to match blockchain."
+  },
+  "verify_after_restore": {
+    "valid": true,
+    "total_entries": 80
+  }
+}

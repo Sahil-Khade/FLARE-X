@@ -60,6 +60,20 @@ npx ganache --database.dbPath ./ganache-db --wallet.deterministic --server.port 
 
 If Ganache is not running, AntiFLearning automatically falls back to its local cryptographic SHA-256 hash-chain ledger.
 
+### Smart Contract Compilation
+
+The `AuditLog.sol` contract is compiled with:
+
+- **Compiler**: solc **0.8.19**
+- **EVM target**: **paris** (no MCOPY opcode — compatible with Ganache v7)
+- **Artifact**: `backend/app/blockchain/contract_artifact.json`
+
+To recompile manually:
+
+```bash
+python scripts/compile_contract.py
+```
+
 ---
 
 ## Running Automated Scenarios

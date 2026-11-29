@@ -1,0 +1,66 @@
+2026-11-29 16:49:37,920 [INFO] ganache_experiment: ============================================================
+2026-11-29 16:49:37,920 [INFO] ganache_experiment: AntiFLearning Ganache Experiment
+2026-11-29 16:49:37,920 [INFO] ganache_experiment: ============================================================
+2026-11-29 16:49:39,396 [INFO] ganache_experiment: Ganache reachable at http://127.0.0.1:8545
+2026-11-29 16:49:39,404 [INFO] ganache_experiment: Accounts available: 10  first=0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1
+2026-11-29 16:49:39,413 [INFO] ganache_experiment: Removing stale contract address file: 0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab
+2026-11-29 16:49:39,414 [INFO] ganache_experiment: Cleared stale mock ledger.
+2026-11-29 16:50:02,939 [INFO] app.blockchain.logger: Deployed new AuditLog contract to Ganache at 0xd45A464a2412A2f83498d13635698a041b9dBe9b
+2026-11-29 16:50:03,023 [INFO] app.blockchain.logger: Connected to Ganache at http://127.0.0.1:8545, contract: 0xd45A464a2412A2f83498d13635698a041b9dBe9b
+2026-11-29 16:50:03,023 [INFO] ganache_experiment: BlockchainLogger mode after init: ganache
+2026-11-29 16:50:03,025 [INFO] ganache_experiment: Starting defended scenario (seed=42, 10 rounds, 8 clients, H4+H8 label-flip, detection=ON)...
+2026-11-29 16:50:21,198 [INFO] app.orchestrator: Final test accuracy evaluated at run end: 0.8654
+2026-11-29 16:50:21,223 [INFO] ganache_experiment: Simulation complete: {
+  "scenario": "defended",
+  "total_rounds": 10,
+  "final_accuracy": 0.8654,
+  "final_val_accuracy": 0.9313,
+  "best_val_accuracy": 0.9389,
+  "best_accuracy": 0.9389,
+  "detection_report": {
+    "actual_attackers": [
+      3,
+      7
+    ],
+    "caught_attackers": {
+      "3": 1,
+      "7": 1
+    },
+    "honest_wrongly_flagged_or_excluded": [],
+    "honest_wrongly_flagged_count": 0
+  },
+  "elapsed_seconds": 17.89
+}
+2026-11-29 16:50:21,240 [INFO] ganache_experiment: Event log ledger_written mode: ganache
+2026-11-29 16:50:21,241 [INFO] ganache_experiment: ✓ event_log confirms mode='ganache'
+2026-11-29 16:50:21,277 [INFO] ganache_experiment: Copied records.json to ganache_run/records.json
+2026-11-29 16:50:21,278 [INFO] ganache_experiment: Copied metrics.json to ganache_run/metrics.json
+2026-11-29 16:50:21,292 [INFO] ganache_experiment: Blockchain mode: ganache
+2026-11-29 16:50:21,292 [INFO] ganache_experiment: Contract entryCount: 80
+2026-11-29 16:50:21,292 [INFO] ganache_experiment: ✓ entryCount == 80
+2026-11-29 16:50:22,435 [INFO] ganache_experiment: Verify result: valid=True, total=80, mismatches=0
+2026-11-29 16:50:22,436 [INFO] ganache_experiment: ✓ Integrity verify passed
+2026-11-29 16:50:22,437 [INFO] ganache_experiment: Saved entrycount_check.json and verify_result.json
+2026-11-29 16:50:22,437 [INFO] ganache_experiment: Tamper result: {'success': True, 'tampered_index': 0, 'original_status': 'Accepted', 'tampered_status': 'Rejected', 'message': "Simulates someone editing stored records. Record #0 local status altered to 'Rejected'. The blockchain itself cannot be edited."}
+2026-11-29 16:50:23,746 [INFO] ganache_experiment: Post-tamper verify: valid=False, mismatches=1
+2026-11-29 16:50:23,746 [INFO] ganache_experiment: ✓ Verify correctly failed at index 0
+2026-11-29 16:50:23,761 [INFO] ganache_experiment: Restore result: {'success': True, 'message': 'Local records successfully restored to match blockchain.'}
+2026-11-29 16:50:25,328 [INFO] ganache_experiment: Post-restore verify: valid=True
+2026-11-29 16:50:25,328 [INFO] ganache_experiment: ✓ Verify passed after restore
+2026-11-29 16:50:25,329 [INFO] ganache_experiment: Saved tamper_restore_check.json
+2026-11-29 16:50:25,345 [INFO] ganache_experiment: Mock run records: 80, Ganache run records: 80
+2026-11-29 16:50:25,345 [INFO] ganache_experiment: Records compared: 80. Differences found: 0
+2026-11-29 16:50:25,345 [INFO] ganache_experiment: ✓ No differences in status/cosine/hospital_id/round between mock and Ganache runs
+2026-11-29 16:50:25,346 [INFO] ganache_experiment: Saved comparison_report.json
+2026-11-29 16:50:25,346 [INFO] ganache_experiment: 
+============================================================
+2026-11-29 16:50:25,346 [INFO] ganache_experiment: EXPERIMENT SUMMARY
+2026-11-29 16:50:25,346 [INFO] ganache_experiment: ============================================================
+2026-11-29 16:50:25,346 [INFO] ganache_experiment:   Blockchain mode      : ganache
+2026-11-29 16:50:25,346 [INFO] ganache_experiment:   Contract entryCount  : 80
+2026-11-29 16:50:25,346 [INFO] ganache_experiment:   entryCount == 80     : True
+2026-11-29 16:50:25,347 [INFO] ganache_experiment:   Integrity verify     : PASSED
+2026-11-29 16:50:25,347 [INFO] ganache_experiment:   Tamper/restore test  : PASSED
+2026-11-29 16:50:25,347 [INFO] ganache_experiment:   vs Mock run          : MATCH
+2026-11-29 16:50:25,347 [INFO] ganache_experiment:   Outputs saved to     : D:\AntiFLearning\experiments\ganache_run
+2026-11-29 16:50:25,347 [INFO] ganache_experiment: ============================================================

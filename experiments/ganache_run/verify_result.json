@@ -1,0 +1,9 @@
+{
+  "valid": true,
+  "message": "All 80 entries intact",
+  "total_entries": 80,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "mode": "ganache",
+  "mode_badge": "Ganache (local blockchain)"
+}
