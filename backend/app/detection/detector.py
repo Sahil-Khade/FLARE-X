@@ -39,18 +39,45 @@ def compute_update_hash(update_vector: np.ndarray) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-# Absolute parameter count of the FC decision subnet (fc1.weight + fc1.bias + fc2.weight + fc2.bias).
-# PneumoniaCNN-28/64: 512*196 + 512 + 2*512 + 2 = 100,352 + 512 + 1,024 + 2 = 101,890? No —
-# actual from param count: total 28-model = 105,346; conv1+conv2 = 4,800 → FC = 100,546 params.
-# For the 128-resolution model (3 conv blocks, total 494,274): conv1+conv2+conv3 = 393,728
-# → FC layers are still the same (100,546 params).
-# Using an ABSOLUTE param count avoids the head slice bleeding into conv3 for the 128 model.
-# If the architecture changes again update this constant and the companion test.
-FC_HEAD_PARAM_COUNT: int = 100_546    # number of tail params belonging to fc1+fc2 (all resolutions)
+# Absolute parameter counts of the FC decision subnet (fc1.weight + fc1.bias + fc2.weight + fc2.bias).
+# PneumoniaCNN-28 & 64: fc1 (100,352 weight + 64 bias) + fc2 (128 weight + 2 bias) = 100,546 params.
+# PneumoniaCNN-128:     fc1 (401,408 weight + 64 bias) + fc2 (128 weight + 2 bias) = 401,602 params.
+# Using layer-boundary parameter counts guarantees the slice isolates the full FC classification head
+# and prevents bleeding into convolutional layers across all model resolutions (28, 64, 128).
+FC_HEAD_PARAM_COUNTS: Dict[int, int] = {
+    28: 100_546,
+    64: 100_546,
+    128: 401_602,
+}
+TOTAL_PARAMS_TO_FC_HEAD: Dict[int, int] = {
+    105_346: 100_546,  # PneumoniaCNN-28 and PneumoniaCNN-64
+    494_274: 401_602,  # PneumoniaCNN-128
+}
+FC_HEAD_PARAM_COUNT: int = 100_546    # Default parameter count for 28/64 resolution
 HEAD_WEIGHT: float = 0.70             # weight given to head cosine vs full cosine (0.30)
 
 # Kept for backward-compatibility with any external code that imports the old name.
 HEAD_PARAM_FRACTION: float = FC_HEAD_PARAM_COUNT / 105_346   # ≈ 0.9545 (28-model fraction)
+
+
+def compute_head_slice_length(model_or_total_params) -> int:
+    """Computes exact FC head slice length from actual layer boundaries (fc1 + fc2)
+    or by matching total parameter length across supported resolutions (28/64/128)."""
+    if hasattr(model_or_total_params, "named_parameters"):
+        return sum(
+            param.numel()
+            for name, param in model_or_total_params.named_parameters()
+            if name.startswith("fc1.") or name.startswith("fc2.")
+        )
+    if hasattr(model_or_total_params, "state_dict"):
+        sd = model_or_total_params.state_dict()
+        return sum(
+            val.numel()
+            for name, val in sd.items()
+            if name.startswith("fc1.") or name.startswith("fc2.")
+        )
+    total_len = int(model_or_total_params)
+    return TOTAL_PARAMS_TO_FC_HEAD.get(total_len, FC_HEAD_PARAM_COUNT)
 
 
 class PoisonDetector:
@@ -62,15 +89,17 @@ class PoisonDetector:
         warmup_rounds: int = 2,
         persistence_k: int = 2,
         persistence_m: int = 3,
-        head_param_count: int = FC_HEAD_PARAM_COUNT,
+        head_param_count: Optional[int] = None,
         head_weight: float = HEAD_WEIGHT,
+        stateless_gate: bool = False,
     ):
         self.mad_threshold = mad_threshold  # Advisory telemetry reference; rejection uses blended_cos thresholds
         self.warmup_rounds = warmup_rounds
         self.persistence_k = persistence_k
         self.persistence_m = persistence_m
-        self.head_param_count = head_param_count   # absolute param count — safe for all PneumoniaCNN resolutions
+        self.head_param_count = head_param_count   # explicit override or dynamic layer boundary detection
         self.head_weight = head_weight
+        self.stateless_gate = stateless_gate       # If True, no persistent exclusion; evaluates purely per round
 
         # Trust score: starts at 100
         self.trust_scores: Dict[int, int] = collections.defaultdict(lambda: 100)
@@ -103,16 +132,16 @@ class PoisonDetector:
     def _head_slice(self, vec: np.ndarray) -> np.ndarray:
         """Returns the tail slice of vec corresponding to the FC decision subnet.
 
-        Uses an absolute parameter count (FC_HEAD_PARAM_COUNT) rather than a fraction
-        so that the slice always targets fc1+fc2 layers regardless of the model resolution.
-        For PneumoniaCNN-28/64 (105,346 params): head = last 100,546 params.
-        For PneumoniaCNN-128 (494,274 params):   head = last 100,546 params.
-        A fraction-based slice would bleed into conv3 for the 128-resolution model.
-        If vec is shorter than head_param_count (e.g. a custom tiny model), falls back to
-        the full vector rather than raising an error.
+        Uses exact layer-boundary parameter counts for PneumoniaCNN:
+        - 100,546 params for 28x28 and 64x64 models (total 105,346 params)
+        - 401,602 params for 128x128 model (total 494,274 params)
         """
         n = len(vec)
-        head_start = max(0, n - self.head_param_count)
+        if self.head_param_count is not None and self.head_param_count != FC_HEAD_PARAM_COUNT:
+            count = self.head_param_count
+        else:
+            count = compute_head_slice_length(n)
+        head_start = max(0, n - count)
         return vec[head_start:]
 
     def _blended_cosine(
@@ -289,7 +318,20 @@ class PoisonDetector:
             self.rejection_history[cid].append(is_round_rejected)
             rejections_in_window = sum(self.rejection_history[cid])
 
-            if already_excluded:
+            if self.stateless_gate:
+                # Stateless gate ablation: per-round threshold only, no persistent exclusion/quarantine
+                trust_after = trust_before
+                if is_round_rejected:
+                    status = "Rejected"
+                    if cos_i < 0.0:
+                        reason_text = f"Update pointed opposite to the group (similarity {cos_i:.2f})."
+                    else:
+                        reason_text = f"Update was far less similar to the group than other hospitals (similarity {cos_i:.2f} vs group median {median_cos:.2f})."
+                else:
+                    status = "Accepted"
+                    reason_text = "Update consistent with the group."
+                    accepted_candidates.append(cid)
+            elif already_excluded:
                 # Hospital remains Excluded permanently for the rest of this run (zero-tolerance persistent quarantine)
                 trust_after = trust_before
                 status = "Excluded"

@@ -1,0 +1,140 @@
+{
+  "all_scenarios_bit_identical": true,
+  "scenarios": {
+    "clean": {
+      "run1": {
+        "accuracy": 87.18,
+        "sensitivity": 91.28,
+        "specificity": 80.34,
+        "precision": 88.56,
+        "f1": 0.899,
+        "loss": 0.5022,
+        "confusion_matrix": [
+          [
+            188,
+            46
+          ],
+          [
+            34,
+            356
+          ]
+        ],
+        "init_weights_hash": "aa85581a922816e692e0141b115ea9198571cd8de3d46b9bce06cec568a853a1",
+        "final_weights_hash": "d6ec7e5fd2725e9337bc49139f16674b8fef9859f8134153fa1c834d0d3fbaed"
+      },
+      "run2": {
+        "accuracy": 87.18,
+        "sensitivity": 91.28,
+        "specificity": 80.34,
+        "precision": 88.56,
+        "f1": 0.899,
+        "loss": 0.5022,
+        "confusion_matrix": [
+          [
+            188,
+            46
+          ],
+          [
+            34,
+            356
+          ]
+        ],
+        "init_weights_hash": "aa85581a922816e692e0141b115ea9198571cd8de3d46b9bce06cec568a853a1",
+        "final_weights_hash": "d6ec7e5fd2725e9337bc49139f16674b8fef9859f8134153fa1c834d0d3fbaed"
+      },
+      "bit_identical": true,
+      "table_iv_expected_accuracy": 87.18,
+      "reproduces_table_iv": true
+    },
+    "attacked": {
+      "run1": {
+        "accuracy": 73.08,
+        "sensitivity": 59.74,
+        "specificity": 95.3,
+        "precision": 95.49,
+        "f1": 0.735,
+        "loss": 0.4181,
+        "confusion_matrix": [
+          [
+            223,
+            11
+          ],
+          [
+            157,
+            233
+          ]
+        ],
+        "init_weights_hash": "aa85581a922816e692e0141b115ea9198571cd8de3d46b9bce06cec568a853a1",
+        "final_weights_hash": "4a2658e853f66db10a0114f585fc481e02265fed1c874d7de22200f7b963b764"
+      },
+      "run2": {
+        "accuracy": 73.08,
+        "sensitivity": 59.74,
+        "specificity": 95.3,
+        "precision": 95.49,
+        "f1": 0.735,
+        "loss": 0.4181,
+        "confusion_matrix": [
+          [
+            223,
+            11
+          ],
+          [
+            157,
+            233
+          ]
+        ],
+        "init_weights_hash": "aa85581a922816e692e0141b115ea9198571cd8de3d46b9bce06cec568a853a1",
+        "final_weights_hash": "4a2658e853f66db10a0114f585fc481e02265fed1c874d7de22200f7b963b764"
+      },
+      "bit_identical": true,
+      "table_iv_expected_accuracy": 73.08,
+      "reproduces_table_iv": true
+    },
+    "defended": {
+      "run1": {
+        "accuracy": 86.54,
+        "sensitivity": 92.31,
+        "specificity": 76.92,
+        "precision": 86.96,
+        "f1": 0.8955,
+        "loss": 0.5346,
+        "confusion_matrix": [
+          [
+            180,
+            54
+          ],
+          [
+            30,
+            360
+          ]
+        ],
+        "init_weights_hash": "aa85581a922816e692e0141b115ea9198571cd8de3d46b9bce06cec568a853a1",
+        "final_weights_hash": "0fe392c1fc4c6f4b5a79ddebd418d92fb4294a8b29ac97eb8d4ff95902c80dc7"
+      },
+      "run2": {
+        "accuracy": 86.54,
+        "sensitivity": 92.31,
+        "specificity": 76.92,
+        "precision": 86.96,
+        "f1": 0.8955,
+        "loss": 0.5346,
+        "confusion_matrix": [
+          [
+            180,
+            54
+          ],
+          [
+            30,
+            360
+          ]
+        ],
+        "init_weights_hash": "aa85581a922816e692e0141b115ea9198571cd8de3d46b9bce06cec568a853a1",
+        "final_weights_hash": "0fe392c1fc4c6f4b5a79ddebd418d92fb4294a8b29ac97eb8d4ff95902c80dc7"
+      },
+      "bit_identical": true,
+      "table_iv_expected_accuracy": 86.54,
+      "reproduces_table_iv": true
+    }
+  }
+}

@@ -148,31 +148,45 @@ def test_blended_cosine_gate_and_mad_telemetry():
     assert 7 not in t3
 
 
-def test_head_slice_absolute_count():
-    """Verifies that _head_slice always returns last FC_HEAD_PARAM_COUNT params.
-
-    For the 28-model (105,346 params) the head slice is the last 100,546 params.
-    For the 128-model (494,274 params) the head slice is STILL the last 100,546 params,
-    not a larger fraction that would bleed into conv3 layers.
-    A fraction-based slice (1 - 0.0455) * 494,274 ≈ 471,785 params would be wrong.
+def test_head_slice_resolutions_and_layer_boundaries():
+    """Verifies that _head_slice computes exact FC head slice length from layer boundaries:
+    - 28x28 and 64x64 models (105,346 params): slice length == 100,546 (fc1 + fc2)
+    - 128x128 model (494,274 params): slice length == 401,602 (fc1 + fc2)
     """
+    from app.fl.model import PneumoniaCNN
+    from app.detection.detector import compute_head_slice_length
+
     detector = PoisonDetector()
 
     n_28  = 105_346   # PneumoniaCNN-28 total params
+    n_64  = 105_346   # PneumoniaCNN-64 total params
     n_128 = 494_274   # PneumoniaCNN-128 total params
 
     vec_28  = np.arange(float(n_28))
+    vec_64  = np.arange(float(n_64))
     vec_128 = np.arange(float(n_128))
 
     head_28  = detector._head_slice(vec_28)
+    head_64  = detector._head_slice(vec_64)
     head_128 = detector._head_slice(vec_128)
 
-    # Both models should return exactly FC_HEAD_PARAM_COUNT params in the head slice
-    assert len(head_28)  == FC_HEAD_PARAM_COUNT, (
-        f"28-model head slice wrong: got {len(head_28)}, expected {FC_HEAD_PARAM_COUNT}"
-    )
-    assert len(head_128) == FC_HEAD_PARAM_COUNT, (
-        f"128-model head slice wrong: got {len(head_128)}, expected {FC_HEAD_PARAM_COUNT}; "
-        f"a fraction-based slice would have returned ~471,785 (bleeding into conv3)."
-    )
+    assert len(head_28)  == 100_546, f"28-model head slice wrong: got {len(head_28)}, expected 100546"
+    assert len(head_64)  == 100_546, f"64-model head slice wrong: got {len(head_64)}, expected 100546"
+    assert len(head_128) == 401_602, f"128-model head slice wrong: got {len(head_128)}, expected 401602"
+
+    # Cross-verify with actual PneumoniaCNN model state dicts
+    m28 = PneumoniaCNN(resolution=28)
+    fc_params_28 = sum(p.numel() for n, p in m28.named_parameters() if n.startswith("fc1.") or n.startswith("fc2."))
+    assert fc_params_28 == 100_546
+    assert compute_head_slice_length(m28) == 100_546
+
+    m64 = PneumoniaCNN(resolution=64)
+    fc_params_64 = sum(p.numel() for n, p in m64.named_parameters() if n.startswith("fc1.") or n.startswith("fc2."))
+    assert fc_params_64 == 100_546
+    assert compute_head_slice_length(m64) == 100_546
+
+    m128 = PneumoniaCNN(resolution=128)
+    fc_params_128 = sum(p.numel() for n, p in m128.named_parameters() if n.startswith("fc1.") or n.startswith("fc2."))
+    assert fc_params_128 == 401_602
+    assert compute_head_slice_length(m128) == 401_602
 
