@@ -1,0 +1,191 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "rounds": 10,
+  "per_seed_results": {
+    "clean": [
+      {
+        "seed": 42,
+        "scenario": "clean",
+        "accuracy": 86.86,
+        "sensitivity": 92.56,
+        "specificity": 77.35,
+        "precision": 87.2,
+        "f1": 0.898
+      },
+      {
+        "seed": 43,
+        "scenario": "clean",
+        "accuracy": 86.7,
+        "sensitivity": 93.59,
+        "specificity": 75.21,
+        "precision": 86.29,
+        "f1": 0.8979
+      },
+      {
+        "seed": 44,
+        "scenario": "clean",
+        "accuracy": 87.02,
+        "sensitivity": 93.85,
+        "specificity": 75.64,
+        "precision": 86.52,
+        "f1": 0.9004
+      },
+      {
+        "seed": 45,
+        "scenario": "clean",
+        "accuracy": 87.66,
+        "sensitivity": 94.1,
+        "specificity": 76.92,
+        "precision": 87.17,
+        "f1": 0.9051
+      },
+      {
+        "seed": 46,
+        "scenario": "clean",
+        "accuracy": 87.34,
+        "sensitivity": 91.79,
+        "specificity": 79.91,
+        "precision": 88.4,
+        "f1": 0.9006
+      }
+    ],
+    "attacked": [
+      {
+        "seed": 42,
+        "scenario": "attacked",
+        "accuracy": 72.76,
+        "sensitivity": 59.23,
+        "specificity": 95.3,
+        "precision": 95.45,
+        "f1": 0.731
+      },
+      {
+        "seed": 43,
+        "scenario": "attacked",
+        "accuracy": 75.48,
+        "sensitivity": 63.59,
+        "specificity": 95.3,
+        "precision": 95.75,
+        "f1": 0.7643
+      },
+      {
+        "seed": 44,
+        "scenario": "attacked",
+        "accuracy": 73.4,
+        "sensitivity": 60.0,
+        "specificity": 95.73,
+        "precision": 95.9,
+        "f1": 0.7382
+      },
+      {
+        "seed": 45,
+        "scenario": "attacked",
+        "accuracy": 69.39,
+        "sensitivity": 53.33,
+        "specificity": 96.15,
+        "precision": 95.85,
+        "f1": 0.6853
+      },
+      {
+        "seed": 46,
+        "scenario": "attacked",
+        "accuracy": 75.32,
+        "sensitivity": 63.59,
+        "specificity": 94.87,
+        "precision": 95.38,
+        "f1": 0.7631
+      }
+    ],
+    "defended": [
+      {
+        "seed": 42,
+        "scenario": "defended",
+        "accuracy": 87.5,
+        "sensitivity": 94.1,
+        "specificity": 76.5,
+        "precision": 86.97,
+        "f1": 0.9039
+      },
+      {
+        "seed": 43,
+        "scenario": "defended",
+        "accuracy": 85.42,
+        "sensitivity": 96.15,
+        "specificity": 67.52,
+        "precision": 83.15,
+        "f1": 0.8918
+      },
+      {
+        "seed": 44,
+        "scenario": "defended",
+        "accuracy": 86.54,
+        "sensitivity": 93.59,
+        "specificity": 74.79,
+        "precision": 86.08,
+        "f1": 0.8968
+      },
+      {
+        "seed": 45,
+        "scenario": "defended",
+        "accuracy": 87.5,
+        "sensitivity": 94.1,
+        "specificity": 76.5,
+        "precision": 86.97,
+        "f1": 0.9039
+      },
+      {
+        "seed": 46,
+        "scenario": "defended",
+        "accuracy": 87.02,
+        "sensitivity": 94.36,
+        "specificity": 74.79,
+        "precision": 86.18,
+        "f1": 0.9009
+      }
+    ]
+  },
+  "summary": {
+    "clean": {
+      "accuracy_mean": 87.12,
+      "accuracy_std": 0.34,
+      "sensitivity_mean": 93.18,
+      "sensitivity_std": 0.87,
+      "specificity_mean": 77.01,
+      "specificity_std": 1.65,
+      "precision_mean": 87.12,
+      "precision_std": 0.73,
+      "f1_mean": 0.9004,
+      "f1_std": 0.0026
+    },
+    "attacked": {
+      "accuracy_mean": 73.27,
+      "accuracy_std": 2.21,
+      "sensitivity_mean": 59.95,
+      "sensitivity_std": 3.76,
+      "specificity_mean": 95.47,
+      "specificity_std": 0.44,
+      "precision_mean": 95.67,
+      "precision_std": 0.21,
+      "f1_mean": 0.7364,
+      "f1_std": 0.0288
+    },
+    "defended": {
+      "accuracy_mean": 86.8,
+      "accuracy_std": 0.77,
+      "sensitivity_mean": 94.46,
+      "sensitivity_std": 0.88,
+      "specificity_mean": 74.02,
+      "specificity_std": 3.34,
+      "precision_mean": 85.87,
+      "precision_std": 1.41,
+      "f1_mean": 0.8995,
+      "f1_std": 0.0046
+    }
+  }
+}
