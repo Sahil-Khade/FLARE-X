@@ -12,3 +12,7 @@ experiments/production/
 *.npz
 *.zip
 ganache-db/
+temp_folder/
+.coverage
+*.log
+

@@ -45,7 +45,7 @@ class BlockchainLogger:
         """Attempt to connect to Ganache; fallback to mock chain if unavailable."""
         try:
             from web3 import Web3
-            self.web3 = Web3(Web3.HTTPProvider(self.ganache_url))
+            self.web3 = Web3(Web3.HTTPProvider(self.ganache_url, request_kwargs={"timeout": 1.0}))
             if self.web3.is_connected():
                 accounts = self.web3.eth.accounts
                 if accounts:
