@@ -78,3 +78,19 @@ def test_model_resolution_architecture_alignment():
     with pytest.raises(ValueError, match="Unsupported PneumoniaCNN resolution"):
         PneumoniaCNN(resolution=224)
 
+
+def test_runner_determinism_and_table_iv_reproduction():
+    """Validates that run_fl_experiment(seed=42, scenario='defended') reproduces 86.54%
+    and that two consecutive runs produce bit-identical final_weights_hash.
+    """
+    from app.fl.runner import run_fl_experiment
+
+    run1 = run_fl_experiment(seed=42, scenario="defended", rounds=10)
+    assert run1["accuracy"] == 86.54, f"Expected 86.54% accuracy, got {run1['accuracy']}%"
+
+    run2 = run_fl_experiment(seed=42, scenario="defended", rounds=10)
+    assert run2["accuracy"] == 86.54
+    assert run1["final_weights_hash"] == run2["final_weights_hash"]
+    assert run1["confusion_matrix"] == run2["confusion_matrix"]
+
+

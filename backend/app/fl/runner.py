@@ -128,7 +128,10 @@ def run_fl_experiment(
     resolution: int = 28,
     stateless_gate: bool = False,
     aggregation_method: str = "fedavg",
+    krum_f: int = 2,
+    head_param_count: Optional[int] = None,
     record_diagnostics: bool = False,
+    trim_count: int = 2,
 ) -> Dict[str, Any]:
     """Single shared FL experiment execution path.
 
@@ -167,6 +170,7 @@ def run_fl_experiment(
         persistence_k=config.PERSISTENCE_K,
         persistence_m=config.PERSISTENCE_M,
         warmup_rounds=config.WARMUP_ROUNDS,
+        head_param_count=head_param_count,
         stateless_gate=stateless_gate,
     )
 
@@ -253,12 +257,12 @@ def run_fl_experiment(
             new_w = aggregate_coordinate_median(client_updates, server.get_global_weights())
             server.set_global_weights(new_w)
         elif aggregation_method == "trimmed_mean":
-            # Baseline: Trimmed mean (trim 2 each side)
-            new_w = aggregate_trimmed_mean(client_updates, server.get_global_weights(), trim_count=2)
+            # Baseline: Trimmed mean (configurable trim_count)
+            new_w = aggregate_trimmed_mean(client_updates, server.get_global_weights(), trim_count=trim_count)
             server.set_global_weights(new_w)
         elif aggregation_method == "krum":
-            # Baseline: Krum (f=2)
-            new_w = aggregate_krum(client_updates, server.get_global_weights(), f=2)
+            # Baseline: Krum (f=krum_f)
+            new_w = aggregate_krum(client_updates, server.get_global_weights(), f=krum_f)
             server.set_global_weights(new_w)
         else:
             raise ValueError(f"Unknown aggregation method: {aggregation_method}")
@@ -279,11 +283,17 @@ def run_fl_experiment(
     final_weights = server.get_global_weights()
     final_weights_hash = compute_weights_hash(final_weights)
 
+    honest_cids = set(cid for cid in range(num_clients) if cid not in malicious_ids)
+    wrongly_excluded = sorted(list(set(
+        cid for log in per_round_logs for cid in log.get("excluded_clients", []) if cid in honest_cids
+    )))
+
     return {
         "seed": seed,
         "scenario": scenario,
         "rounds": rounds,
         "aggregation_method": aggregation_method,
+        "krum_f": krum_f if aggregation_method == "krum" else None,
         "stateless_gate": stateless_gate,
         "init_weights_hash": init_weights_hash,
         "final_weights_hash": final_weights_hash,
@@ -295,7 +305,10 @@ def run_fl_experiment(
         "auc": round(float(final_test_metrics["auc"]), 4),
         "loss": round(float(final_test_metrics["loss"]), 4),
         "confusion_matrix": final_test_metrics["confusion_matrix"],
+        "honest_clients_wrongly_excluded": wrongly_excluded,
+        "honest_clients_wrongly_excluded_count": len(wrongly_excluded),
         "per_round_logs": per_round_logs,
         "diagnostics": diagnostics_log if record_diagnostics else None,
         "partition_stats": partition_stats,
     }
+

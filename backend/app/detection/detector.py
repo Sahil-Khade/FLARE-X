@@ -137,7 +137,7 @@ class PoisonDetector:
         - 401,602 params for 128x128 model (total 494,274 params)
         """
         n = len(vec)
-        if self.head_param_count is not None and self.head_param_count != FC_HEAD_PARAM_COUNT:
+        if self.head_param_count is not None:
             count = self.head_param_count
         else:
             count = compute_head_slice_length(n)

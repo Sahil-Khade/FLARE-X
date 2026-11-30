@@ -1,107 +1,257 @@
 {
+  "description": "Attacker-ratio sweep: defended performance with 1, 2, 3, 4 malicious clients out of 8 across seeds 42-51 (n=10)",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "rounds": 10,
   "summary": {
     "1_attacker_12.5pct": {
       "accuracy": {
-        "mean": 86.32,
-        "std": 0.93,
+        "mean": 86.54,
+        "sample_std": 0.8018,
         "min": 84.78,
-        "max": 87.18
+        "max": 87.5
       },
       "sensitivity": {
-        "mean": 93.79,
-        "std": 2.48,
-        "min": 90.51,
+        "mean": 93.538,
+        "sample_std": 2.2436,
+        "min": 90.26,
         "max": 96.92
       },
       "specificity": {
-        "mean": 73.85,
-        "std": 6.28,
+        "mean": 74.871,
+        "sample_std": 5.0745,
         "min": 64.53,
         "max": 81.62
       },
+      "precision": {
+        "mean": 86.207,
+        "sample_std": 2.0928,
+        "min": 82.0,
+        "max": 89.14
+      },
       "f1": {
-        "mean": 0.9,
-        "std": 0.0,
-        "min": 0.89,
-        "max": 0.9
+        "mean": 0.8968,
+        "sample_std": 0.0049,
+        "min": 0.8884,
+        "max": 0.9027
+      },
+      "auc": {
+        "mean": 0.923,
+        "sample_std": 0.0036,
+        "min": 0.9174,
+        "max": 0.9278
+      },
+      "loss": {
+        "mean": 0.5431,
+        "sample_std": 0.0558,
+        "min": 0.4526,
+        "max": 0.6461
+      },
+      "honest_clients_wrongly_excluded_count": {
+        "total": 0,
+        "mean": 0.0,
+        "per_seed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       }
     },
     "2_attackers_25.0pct": {
       "accuracy": {
-        "mean": 86.09,
-        "std": 1.24,
+        "mean": 86.411,
+        "sample_std": 1.0819,
         "min": 83.97,
-        "max": 87.18
+        "max": 87.66
       },
       "sensitivity": {
-        "mean": 93.74,
-        "std": 2.92,
+        "mean": 93.796,
+        "sample_std": 2.3582,
         "min": 89.49,
         "max": 96.92
       },
       "specificity": {
-        "mean": 73.33,
-        "std": 7.75,
+        "mean": 74.101,
+        "sample_std": 5.977,
         "min": 62.39,
         "max": 83.33
       },
+      "precision": {
+        "mean": 85.905,
+        "sample_std": 2.4939,
+        "min": 81.12,
+        "max": 89.95
+      },
       "f1": {
-        "mean": 0.89,
-        "std": 0.01,
-        "min": 0.88,
-        "max": 0.9
+        "mean": 0.8962,
+        "sample_std": 0.0064,
+        "min": 0.8832,
+        "max": 0.9041
+      },
+      "auc": {
+        "mean": 0.9226,
+        "sample_std": 0.004,
+        "min": 0.9165,
+        "max": 0.9275
+      },
+      "loss": {
+        "mean": 0.5704,
+        "sample_std": 0.0591,
+        "min": 0.4635,
+        "max": 0.6807
+      },
+      "honest_clients_wrongly_excluded_count": {
+        "total": 0,
+        "mean": 0.0,
+        "per_seed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       }
     },
     "3_attackers_37.5pct": {
       "accuracy": {
-        "mean": 86.28,
-        "std": 1.4,
-        "min": 84.13,
-        "max": 87.34
+        "mean": 86.636,
+        "sample_std": 0.7398,
+        "min": 85.74,
+        "max": 87.66
       },
       "sensitivity": {
-        "mean": 93.69,
-        "std": 3.77,
-        "min": 88.97,
-        "max": 98.46
+        "mean": 93.794,
+        "sample_std": 2.1709,
+        "min": 88.72,
+        "max": 96.15
       },
       "specificity": {
-        "mean": 73.93,
-        "std": 9.76,
-        "min": 60.26,
-        "max": 84.19
+        "mean": 74.702,
+        "sample_std": 4.7493,
+        "min": 68.38,
+        "max": 84.62
+      },
+      "precision": {
+        "mean": 86.152,
+        "sample_std": 2.0613,
+        "min": 83.52,
+        "max": 90.58
       },
       "f1": {
-        "mean": 0.9,
-        "std": 0.01,
-        "min": 0.89,
-        "max": 0.9
+        "mean": 0.8977,
+        "sample_std": 0.0047,
+        "min": 0.8914,
+        "max": 0.9055
+      },
+      "auc": {
+        "mean": 0.9239,
+        "sample_std": 0.0046,
+        "min": 0.9169,
+        "max": 0.9327
+      },
+      "loss": {
+        "mean": 0.5801,
+        "sample_std": 0.0602,
+        "min": 0.4467,
+        "max": 0.6707
+      },
+      "honest_clients_wrongly_excluded_count": {
+        "total": 1,
+        "mean": 0.1,
+        "per_seed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
       }
     },
     "4_attackers_50.0pct": {
       "accuracy": {
-        "mean": 57.82,
-        "std": 20.94,
-        "min": 37.5,
-        "max": 85.1
+        "mean": 46.603,
+        "sample_std": 16.7595,
+        "min": 16.99,
+        "max": 75.32
       },
       "sensitivity": {
-        "mean": 37.18,
-        "std": 40.55,
+        "mean": 19.077,
+        "sample_std": 22.5233,
         "min": 0.0,
-        "max": 95.13
+        "max": 63.33
       },
       "specificity": {
-        "mean": 92.22,
-        "std": 13.55,
-        "min": 68.38,
+        "mean": 92.479,
+        "sample_std": 19.0434,
+        "min": 38.46,
         "max": 100.0
       },
-      "f1": {
-        "mean": 0.42,
-        "std": 0.39,
+      "precision": {
+        "mean": 66.735,
+        "sample_std": 44.1283,
         "min": 0.0,
-        "max": 0.89
+        "max": 97.37
+      },
+      "f1": {
+        "mean": 0.2672,
+        "sample_std": 0.282,
+        "min": 0.0,
+        "max": 0.7623
+      },
+      "auc": {
+        "mean": 0.7539,
+        "sample_std": 0.2611,
+        "min": 0.0802,
+        "max": 0.936
+      },
+      "loss": {
+        "mean": 0.6566,
+        "sample_std": 0.1777,
+        "min": 0.4511,
+        "max": 1.0894
+      },
+      "honest_clients_wrongly_excluded_count": {
+        "total": 24,
+        "mean": 2.4,
+        "per_seed": [
+          3,
+          0,
+          4,
+          1,
+          3,
+          0,
+          4,
+          3,
+          3,
+          3
+        ]
       }
     }
   },
@@ -112,6 +262,7 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "aa85581a922816e692e0141b115ea9198571cd8de3d46b9bce06cec568a853a1",
         "final_weights_hash": "2afd3f968b582f91f01cbb2bfa212a8f7276db3b2fb0d0fc0a12cd5d2184f528",
@@ -132,6 +283,8 @@
             360
           ]
         ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
         "per_round_logs": [
           {
             "round": 1,
@@ -371,6 +524,7 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "8bceeb8cef358bd9db838fc7fdb9ba83df740e9863ca8a643eb2add515ed4632",
         "final_weights_hash": "39b7c90f983e9730cbccbc192e713a01df67ab46cee1e62d36bf2d628387b79b",
@@ -391,6 +545,8 @@
             378
           ]
         ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
         "per_round_logs": [
           {
             "round": 1,
@@ -629,6 +785,7 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "02eed6b5a6996bd6b526a950263f0ea0d88a63568ca66bdd1cb658ce4b053a06",
         "final_weights_hash": "392f91a9a66a5ae13d0ac977f3550be62b46abd20bac599e49cab161842eac03",
@@ -649,6 +806,8 @@
             367
           ]
         ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
         "per_round_logs": [
           {
             "round": 1,
@@ -888,6 +1047,7 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "3fb79c3f376fec0bb3692b18c90edead62cfe7a6b52479e6902bae1f2b86b429",
         "final_weights_hash": "3ce7c5a423fec529ac0f73d93217e733c96a0f7b29d7f113c8aebb520cce8574",
@@ -908,6 +1068,8 @@
             353
           ]
         ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
         "per_round_logs": [
           {
             "round": 1,
@@ -1146,6 +1308,7 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "db94b080619c1b5bf925ce393c654cc42b5c85c7b19d72dc535afe084452cc33",
         "final_weights_hash": "ec405e55b2346fb84f01a5a744ea020765dd4254a292cfe81c1289154ef1dc55",
@@ -1166,6 +1329,8 @@
             371
           ]
         ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
         "per_round_logs": [
           {
             "round": 1,
@@ -1398,6 +1563,1315 @@
             "prevalence": 0.3231
           }
         }
+      },
+      {
+        "seed": 47,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "db2bf5d0028ec088cc6fb62abd9a0267bbdce492d9da359858f3d2c9f77ab1d5",
+        "final_weights_hash": "4aa14f1551f24c92fee96b356fd1b590f2a18f046390f3c6f61e83d7fbf348e5",
+        "accuracy": 86.22,
+        "sensitivity": 96.41,
+        "specificity": 69.23,
+        "precision": 83.93,
+        "f1": 0.8974,
+        "auc": 0.9278,
+        "loss": 0.5837,
+        "confusion_matrix": [
+          [
+            162,
+            72
+          ],
+          [
+            14,
+            376
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 59.54,
+            "val_loss": 0.6442
+          },
+          {
+            "round": 2,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 86.07,
+            "val_loss": 0.3919
+          },
+          {
+            "round": 3,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 93.7,
+            "val_loss": 0.2649
+          },
+          {
+            "round": 4,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 90.84,
+            "val_loss": 0.2217
+          },
+          {
+            "round": 5,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 91.41,
+            "val_loss": 0.194
+          },
+          {
+            "round": 6,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 94.66,
+            "val_loss": 0.177
+          },
+          {
+            "round": 7,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 94.47,
+            "val_loss": 0.1621
+          },
+          {
+            "round": 8,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 92.37,
+            "val_loss": 0.168
+          },
+          {
+            "round": 9,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 94.08,
+            "val_loss": 0.1562
+          },
+          {
+            "round": 10,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 94.66,
+            "val_loss": 0.1511
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 48,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "9da516aa69c246dec9e7f07babfaa386f177e461f703aebb19cad4e3370b5090",
+        "final_weights_hash": "9ece715a170a43b9074431369964cb571d6d23fb8e131ad16ce3081862556b46",
+        "accuracy": 87.18,
+        "sensitivity": 92.82,
+        "specificity": 77.78,
+        "precision": 87.44,
+        "f1": 0.9005,
+        "auc": 0.9257,
+        "loss": 0.51,
+        "confusion_matrix": [
+          [
+            182,
+            52
+          ],
+          [
+            28,
+            362
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 85.88,
+            "val_loss": 0.5867
+          },
+          {
+            "round": 2,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 88.36,
+            "val_loss": 0.29
+          },
+          {
+            "round": 3,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 92.37,
+            "val_loss": 0.2031
+          },
+          {
+            "round": 4,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 91.79,
+            "val_loss": 0.1905
+          },
+          {
+            "round": 5,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 93.13,
+            "val_loss": 0.1647
+          },
+          {
+            "round": 6,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 88.74,
+            "val_loss": 0.1857
+          },
+          {
+            "round": 7,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 95.04,
+            "val_loss": 0.157
+          },
+          {
+            "round": 8,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 92.94,
+            "val_loss": 0.1577
+          },
+          {
+            "round": 9,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 94.66,
+            "val_loss": 0.1523
+          },
+          {
+            "round": 10,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 92.75,
+            "val_loss": 0.1523
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 49,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "b54edd609143b2a69474726be00658e8906c50b63807f5a3e60b8ac16ef7b005",
+        "final_weights_hash": "4b0ed15c5e197cb372b2a989f85f239d351e4fdd5f5d1dc670c10a8dc3f59493",
+        "accuracy": 85.9,
+        "sensitivity": 90.26,
+        "specificity": 78.63,
+        "precision": 87.56,
+        "f1": 0.8889,
+        "auc": 0.9189,
+        "loss": 0.4973,
+        "confusion_matrix": [
+          [
+            184,
+            50
+          ],
+          [
+            38,
+            352
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 28.82,
+            "val_loss": 0.6532
+          },
+          {
+            "round": 2,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 88.55,
+            "val_loss": 0.4883
+          },
+          {
+            "round": 3,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 87.21,
+            "val_loss": 0.2777
+          },
+          {
+            "round": 4,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 92.18,
+            "val_loss": 0.2
+          },
+          {
+            "round": 5,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 92.18,
+            "val_loss": 0.1832
+          },
+          {
+            "round": 6,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 93.7,
+            "val_loss": 0.1758
+          },
+          {
+            "round": 7,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 89.31,
+            "val_loss": 0.1934
+          },
+          {
+            "round": 8,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 93.51,
+            "val_loss": 0.1638
+          },
+          {
+            "round": 9,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 92.56,
+            "val_loss": 0.1684
+          },
+          {
+            "round": 10,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 90.84,
+            "val_loss": 0.1743
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 50,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "a56daea59bd12be56581527937d9a23f7b7bde5ca11fc5f9e366020bdd0d7c30",
+        "final_weights_hash": "f3e6e0c4847acc574e35ea23ab830719904169dae4c31de79b1eb4f78d58851a",
+        "accuracy": 87.02,
+        "sensitivity": 94.1,
+        "specificity": 75.21,
+        "precision": 86.35,
+        "f1": 0.9006,
+        "auc": 0.9252,
+        "loss": 0.5938,
+        "confusion_matrix": [
+          [
+            176,
+            58
+          ],
+          [
+            23,
+            367
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 88.93,
+            "val_loss": 0.5997
+          },
+          {
+            "round": 2,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 86.45,
+            "val_loss": 0.3373
+          },
+          {
+            "round": 3,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 90.46,
+            "val_loss": 0.2248
+          },
+          {
+            "round": 4,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 91.6,
+            "val_loss": 0.1964
+          },
+          {
+            "round": 5,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 91.6,
+            "val_loss": 0.1846
+          },
+          {
+            "round": 6,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 88.55,
+            "val_loss": 0.2025
+          },
+          {
+            "round": 7,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 92.56,
+            "val_loss": 0.1672
+          },
+          {
+            "round": 8,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 93.32,
+            "val_loss": 0.1621
+          },
+          {
+            "round": 9,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 92.75,
+            "val_loss": 0.1582
+          },
+          {
+            "round": 10,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 92.94,
+            "val_loss": 0.1579
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 51,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "2562e6f86c95bac732f8bcddbc4a20566f5ba4a96819f028a8865339c63acdaf",
+        "final_weights_hash": "e6a12907e660c4687c4c7ea97f72eb20c4efdbd1e583e350d2b17f266df213b0",
+        "accuracy": 87.5,
+        "sensitivity": 92.82,
+        "specificity": 78.63,
+        "precision": 87.86,
+        "f1": 0.9027,
+        "auc": 0.9235,
+        "loss": 0.5143,
+        "confusion_matrix": [
+          [
+            184,
+            50
+          ],
+          [
+            28,
+            362
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 85.5,
+            "val_loss": 0.5368
+          },
+          {
+            "round": 2,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 83.97,
+            "val_loss": 0.3124
+          },
+          {
+            "round": 3,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 93.32,
+            "val_loss": 0.1973
+          },
+          {
+            "round": 4,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 92.18,
+            "val_loss": 0.1779
+          },
+          {
+            "round": 5,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 91.98,
+            "val_loss": 0.17
+          },
+          {
+            "round": 6,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 92.37,
+            "val_loss": 0.1615
+          },
+          {
+            "round": 7,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 88.17,
+            "val_loss": 0.1933
+          },
+          {
+            "round": 8,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 92.18,
+            "val_loss": 0.1568
+          },
+          {
+            "round": 9,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 90.65,
+            "val_loss": 0.1709
+          },
+          {
+            "round": 10,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              3
+            ],
+            "val_accuracy": 92.56,
+            "val_loss": 0.1546
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
       }
     ],
     "2_attackers_25.0pct": [
@@ -1406,6 +2880,7 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "aa85581a922816e692e0141b115ea9198571cd8de3d46b9bce06cec568a853a1",
         "final_weights_hash": "0fe392c1fc4c6f4b5a79ddebd418d92fb4294a8b29ac97eb8d4ff95902c80dc7",
@@ -1426,6 +2901,8 @@
             360
           ]
         ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
         "per_round_logs": [
           {
             "round": 1,
@@ -1665,6 +3142,7 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "8bceeb8cef358bd9db838fc7fdb9ba83df740e9863ca8a643eb2add515ed4632",
         "final_weights_hash": "319a293ed7eebf0e6f0bf3501db35214b70744cc978ad2a79f6006e1b02c5e96",
@@ -1685,6 +3163,8 @@
             378
           ]
         ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
         "per_round_logs": [
           {
             "round": 1,
@@ -1923,6 +3403,7 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "02eed6b5a6996bd6b526a950263f0ea0d88a63568ca66bdd1cb658ce4b053a06",
         "final_weights_hash": "7e7073ef9bb8d5bcfa6e5b0d7a0f6cef39375dac7308a42caca23227dc4a272b",
@@ -1943,6 +3424,8 @@
             368
           ]
         ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
         "per_round_logs": [
           {
             "round": 1,
@@ -2182,6 +3665,7 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "3fb79c3f376fec0bb3692b18c90edead62cfe7a6b52479e6902bae1f2b86b429",
         "final_weights_hash": "3c708a3f0d62eb27cb2974a21eba64f9b1e4e857677845af2dd30334c5bf0689",
@@ -2202,6 +3686,8 @@
             349
           ]
         ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
         "per_round_logs": [
           {
             "round": 1,
@@ -2441,6 +3927,7 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "db94b080619c1b5bf925ce393c654cc42b5c85c7b19d72dc535afe084452cc33",
         "final_weights_hash": "d8fa99c9e83aed9704e684bc1ff5e9fde2403752515eba6ab09ceff832c59f54",
@@ -2461,6 +3948,8 @@
             373
           ]
         ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
         "per_round_logs": [
           {
             "round": 1,
@@ -2694,34 +4183,559 @@
             "prevalence": 0.3231
           }
         }
-      }
-    ],
-    "3_attackers_37.5pct": [
+      },
       {
-        "seed": 42,
+        "seed": 47,
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
-        "init_weights_hash": "aa85581a922816e692e0141b115ea9198571cd8de3d46b9bce06cec568a853a1",
-        "final_weights_hash": "ebc9b163c5d03632f513681c26fd4d2a47915a2d63e992fccb2507143379cf48",
-        "accuracy": 87.18,
-        "sensitivity": 93.59,
-        "specificity": 76.5,
-        "precision": 86.9,
-        "f1": 0.9012,
-        "auc": 0.9233,
-        "loss": 0.5386,
+        "init_weights_hash": "db2bf5d0028ec088cc6fb62abd9a0267bbdce492d9da359858f3d2c9f77ab1d5",
+        "final_weights_hash": "1842016be648905e1f1cb62d343161d29a04c539038c62838478e209ce60d59d",
+        "accuracy": 85.74,
+        "sensitivity": 96.67,
+        "specificity": 67.52,
+        "precision": 83.22,
+        "f1": 0.8944,
+        "auc": 0.9275,
+        "loss": 0.6223,
         "confusion_matrix": [
           [
-            179,
-            55
+            158,
+            76
+          ],
+          [
+            13,
+            377
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 80.73,
+            "val_loss": 0.6447
+          },
+          {
+            "round": 2,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 89.5,
+            "val_loss": 0.3759
+          },
+          {
+            "round": 3,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 93.89,
+            "val_loss": 0.2571
+          },
+          {
+            "round": 4,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 91.03,
+            "val_loss": 0.2141
+          },
+          {
+            "round": 5,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 92.37,
+            "val_loss": 0.1874
+          },
+          {
+            "round": 6,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 95.42,
+            "val_loss": 0.1811
+          },
+          {
+            "round": 7,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 94.27,
+            "val_loss": 0.1605
+          },
+          {
+            "round": 8,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 91.98,
+            "val_loss": 0.1698
+          },
+          {
+            "round": 9,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 93.89,
+            "val_loss": 0.1548
+          },
+          {
+            "round": 10,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 95.23,
+            "val_loss": 0.1536
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 48,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "9da516aa69c246dec9e7f07babfaa386f177e461f703aebb19cad4e3370b5090",
+        "final_weights_hash": "94dacd0556704e361573cf8d01970f6291c7813aa67394e427f81e8efb5ce5ad",
+        "accuracy": 87.34,
+        "sensitivity": 93.59,
+        "specificity": 76.92,
+        "precision": 87.11,
+        "f1": 0.9023,
+        "auc": 0.9257,
+        "loss": 0.5549,
+        "confusion_matrix": [
+          [
+            180,
+            54
           ],
           [
             25,
             365
           ]
         ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 84.73,
+            "val_loss": 0.5877
+          },
+          {
+            "round": 2,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 92.94,
+            "val_loss": 0.2938
+          },
+          {
+            "round": 3,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 92.37,
+            "val_loss": 0.1963
+          },
+          {
+            "round": 4,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 93.13,
+            "val_loss": 0.1886
+          },
+          {
+            "round": 5,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 91.98,
+            "val_loss": 0.1699
+          },
+          {
+            "round": 6,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 89.69,
+            "val_loss": 0.1804
+          },
+          {
+            "round": 7,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 94.66,
+            "val_loss": 0.1586
+          },
+          {
+            "round": 8,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 93.7,
+            "val_loss": 0.1568
+          },
+          {
+            "round": 9,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 94.27,
+            "val_loss": 0.1538
+          },
+          {
+            "round": 10,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 93.7,
+            "val_loss": 0.1487
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 49,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "b54edd609143b2a69474726be00658e8906c50b63807f5a3e60b8ac16ef7b005",
+        "final_weights_hash": "930f15fc08a907e45112a22ea8aa20dc388305bd3d319626a95fecf89984cb26",
+        "accuracy": 85.74,
+        "sensitivity": 91.28,
+        "specificity": 76.5,
+        "precision": 86.62,
+        "f1": 0.8889,
+        "auc": 0.9165,
+        "loss": 0.5451,
+        "confusion_matrix": [
+          [
+            179,
+            55
+          ],
+          [
+            34,
+            356
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
         "per_round_logs": [
           {
             "round": 1,
@@ -2738,26 +4752,26 @@
             "excluded_clients": [
               7
             ],
-            "val_accuracy": 55.92,
-            "val_loss": 0.6166
+            "val_accuracy": 58.4,
+            "val_loss": 0.6483
           },
           {
             "round": 2,
-            "trusted_count": 5,
+            "trusted_count": 6,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
               5,
               6
             ],
             "excluded_clients": [
-              1,
               3,
               7
             ],
-            "val_accuracy": 92.37,
-            "val_loss": 0.3488
+            "val_accuracy": 86.26,
+            "val_loss": 0.5015
           },
           {
             "round": 3,
@@ -2774,134 +4788,922 @@
             "excluded_clients": [
               7
             ],
-            "val_accuracy": 33.21,
-            "val_loss": 0.9174
+            "val_accuracy": 46.56,
+            "val_loss": 0.6497
+          },
+          {
+            "round": 4,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 93.89,
+            "val_loss": 0.2503
+          },
+          {
+            "round": 5,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 93.32,
+            "val_loss": 0.192
+          },
+          {
+            "round": 6,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 94.08,
+            "val_loss": 0.187
+          },
+          {
+            "round": 7,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 91.03,
+            "val_loss": 0.1838
+          },
+          {
+            "round": 8,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 93.7,
+            "val_loss": 0.1692
+          },
+          {
+            "round": 9,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 93.13,
+            "val_loss": 0.1713
+          },
+          {
+            "round": 10,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 91.6,
+            "val_loss": 0.1691
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 50,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "a56daea59bd12be56581527937d9a23f7b7bde5ca11fc5f9e366020bdd0d7c30",
+        "final_weights_hash": "7cea3bfc90dc79568dcc673345f8e09447e438bf5f92b7a07639636bdbc20382",
+        "accuracy": 87.18,
+        "sensitivity": 94.62,
+        "specificity": 74.79,
+        "precision": 86.21,
+        "f1": 0.9022,
+        "auc": 0.9241,
+        "loss": 0.6121,
+        "confusion_matrix": [
+          [
+            175,
+            59
+          ],
+          [
+            21,
+            369
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 85.88,
+            "val_loss": 0.596
+          },
+          {
+            "round": 2,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              7
+            ],
+            "val_accuracy": 48.47,
+            "val_loss": 0.5758
+          },
+          {
+            "round": 3,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 93.32,
+            "val_loss": 0.2631
+          },
+          {
+            "round": 4,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 90.46,
+            "val_loss": 0.2014
+          },
+          {
+            "round": 5,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 92.18,
+            "val_loss": 0.1871
+          },
+          {
+            "round": 6,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 88.55,
+            "val_loss": 0.2044
+          },
+          {
+            "round": 7,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 92.56,
+            "val_loss": 0.169
+          },
+          {
+            "round": 8,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 93.32,
+            "val_loss": 0.1654
+          },
+          {
+            "round": 9,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 92.56,
+            "val_loss": 0.1602
+          },
+          {
+            "round": 10,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 93.51,
+            "val_loss": 0.1629
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 51,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "2562e6f86c95bac732f8bcddbc4a20566f5ba4a96819f028a8865339c63acdaf",
+        "final_weights_hash": "f79f72ec0aae95097691d3ac2280ac077d05ef162431a5e9c3efa0315c16b016",
+        "accuracy": 87.66,
+        "sensitivity": 93.08,
+        "specificity": 78.63,
+        "precision": 87.89,
+        "f1": 0.9041,
+        "auc": 0.9232,
+        "loss": 0.536,
+        "confusion_matrix": [
+          [
+            184,
+            50
+          ],
+          [
+            27,
+            363
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 83.59,
+            "val_loss": 0.5415
+          },
+          {
+            "round": 2,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 88.74,
+            "val_loss": 0.2641
+          },
+          {
+            "round": 3,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 92.56,
+            "val_loss": 0.1901
+          },
+          {
+            "round": 4,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 91.98,
+            "val_loss": 0.175
+          },
+          {
+            "round": 5,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 91.79,
+            "val_loss": 0.1693
+          },
+          {
+            "round": 6,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 93.13,
+            "val_loss": 0.16
+          },
+          {
+            "round": 7,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 89.89,
+            "val_loss": 0.1797
+          },
+          {
+            "round": 8,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 93.13,
+            "val_loss": 0.1554
+          },
+          {
+            "round": 9,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 91.22,
+            "val_loss": 0.163
+          },
+          {
+            "round": 10,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              3,
+              7
+            ],
+            "val_accuracy": 92.94,
+            "val_loss": 0.1532
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      }
+    ],
+    "3_attackers_37.5pct": [
+      {
+        "seed": 42,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "aa85581a922816e692e0141b115ea9198571cd8de3d46b9bce06cec568a853a1",
+        "final_weights_hash": "2a163ecfea0c69a98c4b4bb02897b33d5c2c86bf34c51498bcd1f8c0e8ff2e05",
+        "accuracy": 86.86,
+        "sensitivity": 92.82,
+        "specificity": 76.92,
+        "precision": 87.02,
+        "f1": 0.8983,
+        "auc": 0.9227,
+        "loss": 0.5723,
+        "confusion_matrix": [
+          [
+            180,
+            54
+          ],
+          [
+            28,
+            362
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              7
+            ],
+            "val_accuracy": 25.76,
+            "val_loss": 0.6817
+          },
+          {
+            "round": 2,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 89.5,
+            "val_loss": 0.4626
+          },
+          {
+            "round": 3,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              7
+            ],
+            "val_accuracy": 25.76,
+            "val_loss": 1.0735
           },
           {
             "round": 4,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 90.84,
-            "val_loss": 0.2417
+            "val_accuracy": 89.12,
+            "val_loss": 0.3518
           },
           {
             "round": 5,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 92.94,
-            "val_loss": 0.1874
+            "val_accuracy": 91.79,
+            "val_loss": 0.2059
           },
           {
             "round": 6,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 91.03,
-            "val_loss": 0.1819
+            "val_accuracy": 91.98,
+            "val_loss": 0.1867
           },
           {
             "round": 7,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
             "val_accuracy": 94.08,
-            "val_loss": 0.1695
+            "val_loss": 0.1812
           },
           {
             "round": 8,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 93.13,
-            "val_loss": 0.1678
+            "val_accuracy": 93.32,
+            "val_loss": 0.1782
           },
           {
             "round": 9,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 91.6,
-            "val_loss": 0.1663
+            "val_accuracy": 90.27,
+            "val_loss": 0.1811
           },
           {
             "round": 10,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 92.94,
-            "val_loss": 0.1565
+            "val_accuracy": 92.75,
+            "val_loss": 0.1617
           }
         ],
         "diagnostics": null,
@@ -2961,26 +5763,29 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "8bceeb8cef358bd9db838fc7fdb9ba83df740e9863ca8a643eb2add515ed4632",
-        "final_weights_hash": "e763ade7bbde25c92cb4e6d1514d51f24a37cbfc3fb39a4377c75f2412337580",
-        "accuracy": 84.13,
-        "sensitivity": 98.46,
-        "specificity": 60.26,
-        "precision": 80.5,
-        "f1": 0.8858,
-        "auc": 0.9153,
-        "loss": 0.7203,
+        "final_weights_hash": "7f40820d56beaffc488cb89f305e444cabe2dfe72fbead68a1c985d966f09ca1",
+        "accuracy": 85.9,
+        "sensitivity": 94.36,
+        "specificity": 71.79,
+        "precision": 84.79,
+        "f1": 0.8932,
+        "auc": 0.9219,
+        "loss": 0.5892,
         "confusion_matrix": [
           [
-            141,
-            93
+            168,
+            66
           ],
           [
-            6,
-            384
+            22,
+            368
           ]
         ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
         "per_round_logs": [
           {
             "round": 1,
@@ -2997,169 +5802,169 @@
             ],
             "excluded_clients": [],
             "val_accuracy": 25.76,
-            "val_loss": 0.6724
+            "val_loss": 0.6917
           },
           {
             "round": 2,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 84.92,
-            "val_loss": 0.5699
+            "val_accuracy": 74.24,
+            "val_loss": 0.6642
           },
           {
             "round": 3,
-            "trusted_count": 5,
+            "trusted_count": 7,
             "admitted_clients": [
               0,
+              1,
               2,
+              3,
               4,
               5,
               6
             ],
             "excluded_clients": [
-              1,
-              3,
               7
             ],
-            "val_accuracy": 91.98,
-            "val_loss": 0.2907
+            "val_accuracy": 25.76,
+            "val_loss": 0.7115
           },
           {
             "round": 4,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 93.51,
-            "val_loss": 0.2199
+            "val_accuracy": 92.75,
+            "val_loss": 0.3831
           },
           {
             "round": 5,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 92.37,
-            "val_loss": 0.1846
+            "val_accuracy": 91.6,
+            "val_loss": 0.2259
           },
           {
             "round": 6,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 93.7,
-            "val_loss": 0.1696
+            "val_accuracy": 94.66,
+            "val_loss": 0.2041
           },
           {
             "round": 7,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
             "val_accuracy": 94.27,
-            "val_loss": 0.1791
+            "val_loss": 0.2007
           },
           {
             "round": 8,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 94.27,
-            "val_loss": 0.1631
+            "val_accuracy": 93.32,
+            "val_loss": 0.1724
           },
           {
             "round": 9,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 94.85,
-            "val_loss": 0.1602
+            "val_accuracy": 94.27,
+            "val_loss": 0.1686
           },
           {
             "round": 10,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 95.8,
-            "val_loss": 0.172
+            "val_accuracy": 94.66,
+            "val_loss": 0.1529
           }
         ],
         "diagnostics": null,
@@ -3219,26 +6024,29 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "02eed6b5a6996bd6b526a950263f0ea0d88a63568ca66bdd1cb658ce4b053a06",
-        "final_weights_hash": "9f7d3f5be8b117401e97a9279acf4944e120aceaf76db979b5ea9ee1febcb159",
-        "accuracy": 87.34,
-        "sensitivity": 91.28,
-        "specificity": 80.77,
-        "precision": 88.78,
-        "f1": 0.9001,
-        "auc": 0.9258,
-        "loss": 0.4451,
+        "final_weights_hash": "1dde2430db908208a87a5ff048490ce366cd16d423198e1d301fdbe96436a857",
+        "accuracy": 85.74,
+        "sensitivity": 96.15,
+        "specificity": 68.38,
+        "precision": 83.52,
+        "f1": 0.8939,
+        "auc": 0.9218,
+        "loss": 0.6707,
         "confusion_matrix": [
           [
-            189,
-            45
+            160,
+            74
           ],
           [
-            34,
-            356
+            15,
+            375
           ]
         ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
         "per_round_logs": [
           {
             "round": 1,
@@ -3256,169 +6064,169 @@
               7
             ],
             "val_accuracy": 25.76,
-            "val_loss": 0.652
+            "val_loss": 0.6738
           },
           {
             "round": 2,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 89.69,
-            "val_loss": 0.3977
+            "val_accuracy": 87.98,
+            "val_loss": 0.5015
           },
           {
             "round": 3,
-            "trusted_count": 6,
+            "trusted_count": 7,
             "admitted_clients": [
               0,
               1,
               2,
+              3,
               4,
               5,
               6
             ],
             "excluded_clients": [
-              3,
               7
             ],
-            "val_accuracy": 81.68,
-            "val_loss": 0.3119
+            "val_accuracy": 25.76,
+            "val_loss": 0.7716
           },
           {
             "round": 4,
-            "trusted_count": 6,
+            "trusted_count": 5,
             "admitted_clients": [
               0,
               1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
               3,
-              7
-            ],
-            "val_accuracy": 87.6,
-            "val_loss": 0.2374
-          },
-          {
-            "round": 5,
-            "trusted_count": 6,
-            "admitted_clients": [
-              0,
-              1,
-              2,
-              4,
-              5,
-              6
-            ],
-            "excluded_clients": [
-              3,
-              7
-            ],
-            "val_accuracy": 88.36,
-            "val_loss": 0.2189
-          },
-          {
-            "round": 6,
-            "trusted_count": 6,
-            "admitted_clients": [
-              0,
-              1,
-              2,
-              4,
-              5,
-              6
-            ],
-            "excluded_clients": [
-              3,
+              6,
               7
             ],
             "val_accuracy": 91.41,
-            "val_loss": 0.1781
+            "val_loss": 0.296
+          },
+          {
+            "round": 5,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 91.6,
+            "val_loss": 0.2099
+          },
+          {
+            "round": 6,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 95.04,
+            "val_loss": 0.2037
           },
           {
             "round": 7,
-            "trusted_count": 6,
+            "trusted_count": 5,
             "admitted_clients": [
               0,
               1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
               3,
+              6,
               7
             ],
-            "val_accuracy": 85.11,
-            "val_loss": 0.2458
+            "val_accuracy": 91.03,
+            "val_loss": 0.1871
           },
           {
             "round": 8,
-            "trusted_count": 6,
+            "trusted_count": 5,
             "admitted_clients": [
               0,
               1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
               3,
+              6,
               7
             ],
-            "val_accuracy": 90.46,
-            "val_loss": 0.1854
+            "val_accuracy": 94.27,
+            "val_loss": 0.1701
           },
           {
             "round": 9,
-            "trusted_count": 6,
+            "trusted_count": 5,
             "admitted_clients": [
               0,
               1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
               3,
+              6,
               7
             ],
-            "val_accuracy": 90.65,
-            "val_loss": 0.1817
+            "val_accuracy": 92.75,
+            "val_loss": 0.1647
           },
           {
             "round": 10,
-            "trusted_count": 6,
+            "trusted_count": 5,
             "admitted_clients": [
               0,
               1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
               3,
+              6,
               7
             ],
-            "val_accuracy": 90.65,
-            "val_loss": 0.1702
+            "val_accuracy": 95.23,
+            "val_loss": 0.1647
           }
         ],
         "diagnostics": null,
@@ -3478,26 +6286,29 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "3fb79c3f376fec0bb3692b18c90edead62cfe7a6b52479e6902bae1f2b86b429",
-        "final_weights_hash": "e4af8adac3bb5978edb387c2ebeb650bbb0099a04903f2009f3cf08826dcb3f7",
+        "final_weights_hash": "fa4b5afb996c67e46102590f4ac8d40d5feb8834a677ffc25518e6049d649ab3",
         "accuracy": 87.18,
-        "sensitivity": 88.97,
-        "specificity": 84.19,
-        "precision": 90.36,
-        "f1": 0.8966,
-        "auc": 0.9271,
-        "loss": 0.4427,
+        "sensitivity": 88.72,
+        "specificity": 84.62,
+        "precision": 90.58,
+        "f1": 0.8964,
+        "auc": 0.9283,
+        "loss": 0.4467,
         "confusion_matrix": [
           [
-            197,
-            37
+            198,
+            36
           ],
           [
-            43,
-            347
+            44,
+            346
           ]
         ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
         "per_round_logs": [
           {
             "round": 1,
@@ -3515,25 +6326,25 @@
               7
             ],
             "val_accuracy": 25.76,
-            "val_loss": 0.6813
+            "val_loss": 0.702
           },
           {
             "round": 2,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 88.36,
-            "val_loss": 0.4838
+            "val_accuracy": 87.6,
+            "val_loss": 0.534
           },
           {
             "round": 3,
@@ -3550,134 +6361,134 @@
             "excluded_clients": [
               7
             ],
-            "val_accuracy": 33.21,
-            "val_loss": 0.7542
+            "val_accuracy": 25.76,
+            "val_loss": 0.9672
           },
           {
             "round": 4,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 92.94,
-            "val_loss": 0.2473
+            "val_accuracy": 92.18,
+            "val_loss": 0.3721
           },
           {
             "round": 5,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 93.51,
-            "val_loss": 0.1905
+            "val_accuracy": 92.56,
+            "val_loss": 0.2145
           },
           {
             "round": 6,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 93.51,
-            "val_loss": 0.179
+            "val_accuracy": 92.37,
+            "val_loss": 0.1956
           },
           {
             "round": 7,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 94.47,
-            "val_loss": 0.1818
+            "val_accuracy": 94.08,
+            "val_loss": 0.1947
           },
           {
             "round": 8,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 91.03,
-            "val_loss": 0.1741
+            "val_accuracy": 92.56,
+            "val_loss": 0.1744
           },
           {
             "round": 9,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 94.08,
-            "val_loss": 0.1639
+            "val_accuracy": 93.51,
+            "val_loss": 0.179
           },
           {
             "round": 10,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 89.31,
-            "val_loss": 0.1886
+            "val_accuracy": 88.93,
+            "val_loss": 0.1938
           }
         ],
         "diagnostics": null,
@@ -3737,26 +6548,551 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "db94b080619c1b5bf925ce393c654cc42b5c85c7b19d72dc535afe084452cc33",
-        "final_weights_hash": "4e098e3ffa031e53c1281f24829588ba770f6ae995cf56759e35b30c0de23c71",
-        "accuracy": 85.58,
-        "sensitivity": 96.15,
-        "specificity": 67.95,
-        "precision": 83.33,
-        "f1": 0.8929,
-        "auc": 0.9171,
-        "loss": 0.6286,
+        "final_weights_hash": "ac8b2b1f25dc26b2ab3f0e4064068f917f9827b8a05dd0325890a097ac4c5398",
+        "accuracy": 87.66,
+        "sensitivity": 94.62,
+        "specificity": 76.07,
+        "precision": 86.82,
+        "f1": 0.9055,
+        "auc": 0.9193,
+        "loss": 0.5811,
         "confusion_matrix": [
           [
-            159,
-            75
+            178,
+            56
+          ],
+          [
+            21,
+            369
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.6818
+          },
+          {
+            "round": 2,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 85.69,
+            "val_loss": 0.5328
+          },
+          {
+            "round": 3,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              6,
+              7
+            ],
+            "val_accuracy": 41.41,
+            "val_loss": 0.6444
+          },
+          {
+            "round": 4,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 91.6,
+            "val_loss": 0.26
+          },
+          {
+            "round": 5,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 92.18,
+            "val_loss": 0.1901
+          },
+          {
+            "round": 6,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 95.04,
+            "val_loss": 0.1979
+          },
+          {
+            "round": 7,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 93.13,
+            "val_loss": 0.1696
+          },
+          {
+            "round": 8,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 93.7,
+            "val_loss": 0.161
+          },
+          {
+            "round": 9,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 94.85,
+            "val_loss": 0.1744
+          },
+          {
+            "round": 10,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 93.51,
+            "val_loss": 0.1561
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 47,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "db2bf5d0028ec088cc6fb62abd9a0267bbdce492d9da359858f3d2c9f77ab1d5",
+        "final_weights_hash": "3e09eb3e70add6260d2914a02e90de823cc9c71c7acb1068e10e949fad77e029",
+        "accuracy": 85.74,
+        "sensitivity": 96.15,
+        "specificity": 68.38,
+        "precision": 83.52,
+        "f1": 0.8939,
+        "auc": 0.9327,
+        "loss": 0.5995,
+        "confusion_matrix": [
+          [
+            160,
+            74
           ],
           [
             15,
             375
           ]
         ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.6971
+          },
+          {
+            "round": 2,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 78.63,
+            "val_loss": 0.6239
+          },
+          {
+            "round": 3,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              7
+            ],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7935
+          },
+          {
+            "round": 4,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 89.5,
+            "val_loss": 0.4189
+          },
+          {
+            "round": 5,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 93.7,
+            "val_loss": 0.2608
+          },
+          {
+            "round": 6,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 94.47,
+            "val_loss": 0.2202
+          },
+          {
+            "round": 7,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 94.85,
+            "val_loss": 0.197
+          },
+          {
+            "round": 8,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 93.13,
+            "val_loss": 0.1743
+          },
+          {
+            "round": 9,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 94.47,
+            "val_loss": 0.1663
+          },
+          {
+            "round": 10,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 95.23,
+            "val_loss": 0.171
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 48,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "9da516aa69c246dec9e7f07babfaa386f177e461f703aebb19cad4e3370b5090",
+        "final_weights_hash": "63a738d646f3774799b5bf0010dedf17435ca612006860c98566d0c2f3736361",
+        "accuracy": 87.34,
+        "sensitivity": 94.1,
+        "specificity": 76.07,
+        "precision": 86.76,
+        "f1": 0.9028,
+        "auc": 0.9269,
+        "loss": 0.5556,
+        "confusion_matrix": [
+          [
+            178,
+            56
+          ],
+          [
+            23,
+            367
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
         "per_round_logs": [
           {
             "round": 1,
@@ -3773,170 +7109,956 @@
             "excluded_clients": [
               7
             ],
-            "val_accuracy": 32.25,
-            "val_loss": 0.6383
+            "val_accuracy": 25.76,
+            "val_loss": 0.6756
           },
           {
             "round": 2,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 91.22,
-            "val_loss": 0.3454
+            "val_accuracy": 89.69,
+            "val_loss": 0.4125
           },
           {
             "round": 3,
-            "trusted_count": 5,
+            "trusted_count": 7,
             "admitted_clients": [
               0,
+              1,
               2,
+              3,
               4,
               5,
               6
             ],
             "excluded_clients": [
-              1,
-              3,
               7
             ],
-            "val_accuracy": 90.46,
-            "val_loss": 0.2082
+            "val_accuracy": 26.15,
+            "val_loss": 0.9873
           },
           {
             "round": 4,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 93.51,
-            "val_loss": 0.1782
+            "val_accuracy": 91.41,
+            "val_loss": 0.2983
           },
           {
             "round": 5,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 93.51,
-            "val_loss": 0.1697
+            "val_accuracy": 92.94,
+            "val_loss": 0.1862
           },
           {
             "round": 6,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 95.42,
-            "val_loss": 0.1806
+            "val_accuracy": 91.98,
+            "val_loss": 0.1755
           },
           {
             "round": 7,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 93.13,
-            "val_loss": 0.162
+            "val_accuracy": 95.23,
+            "val_loss": 0.1744
           },
           {
             "round": 8,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
-            "val_accuracy": 93.89,
-            "val_loss": 0.1534
+            "val_accuracy": 93.13,
+            "val_loss": 0.1636
           },
           {
             "round": 9,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
               4,
-              5,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
               3,
+              6,
               7
             ],
             "val_accuracy": 94.85,
-            "val_loss": 0.1617
+            "val_loss": 0.1653
           },
           {
             "round": 10,
             "trusted_count": 5,
             "admitted_clients": [
               0,
+              1,
               2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 93.7,
+            "val_loss": 0.1523
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 49,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "b54edd609143b2a69474726be00658e8906c50b63807f5a3e60b8ac16ef7b005",
+        "final_weights_hash": "b0a0a6326a6f2a832122d32045ce4a8106ba2a87a8cf51b38c452aadd56c0707",
+        "accuracy": 85.9,
+        "sensitivity": 92.56,
+        "specificity": 74.79,
+        "precision": 85.95,
+        "f1": 0.8914,
+        "auc": 0.9169,
+        "loss": 0.5863,
+        "confusion_matrix": [
+          [
+            175,
+            59
+          ],
+          [
+            29,
+            361
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [
+          1
+        ],
+        "honest_clients_wrongly_excluded_count": 1,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.6948
+          },
+          {
+            "round": 2,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 74.62,
+            "val_loss": 0.646
+          },
+          {
+            "round": 3,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
               4,
               5,
               6
             ],
             "excluded_clients": [
-              1,
-              3,
               7
             ],
-            "val_accuracy": 95.04,
-            "val_loss": 0.1557
+            "val_accuracy": 25.76,
+            "val_loss": 0.7485
+          },
+          {
+            "round": 4,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 91.41,
+            "val_loss": 0.372
+          },
+          {
+            "round": 5,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 93.7,
+            "val_loss": 0.2405
+          },
+          {
+            "round": 6,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 93.13,
+            "val_loss": 0.2045
+          },
+          {
+            "round": 7,
+            "trusted_count": 4,
+            "admitted_clients": [
+              0,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              1,
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 89.69,
+            "val_loss": 0.2031
+          },
+          {
+            "round": 8,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 94.27,
+            "val_loss": 0.1887
+          },
+          {
+            "round": 9,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 93.51,
+            "val_loss": 0.1813
+          },
+          {
+            "round": 10,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 93.32,
+            "val_loss": 0.1688
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 50,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "a56daea59bd12be56581527937d9a23f7b7bde5ca11fc5f9e366020bdd0d7c30",
+        "final_weights_hash": "168c4d09c214ba14315cde42e39ceebcb424507456f1666cb7ea8838148a0569",
+        "accuracy": 86.86,
+        "sensitivity": 95.13,
+        "specificity": 73.08,
+        "precision": 85.48,
+        "f1": 0.9005,
+        "auc": 0.9242,
+        "loss": 0.6481,
+        "confusion_matrix": [
+          [
+            171,
+            63
+          ],
+          [
+            19,
+            371
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 76.53,
+            "val_loss": 0.6107
+          },
+          {
+            "round": 2,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7679
+          },
+          {
+            "round": 3,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 91.98,
+            "val_loss": 0.3352
+          },
+          {
+            "round": 4,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 90.65,
+            "val_loss": 0.2114
+          },
+          {
+            "round": 5,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 92.56,
+            "val_loss": 0.1914
+          },
+          {
+            "round": 6,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 88.55,
+            "val_loss": 0.2056
+          },
+          {
+            "round": 7,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 94.27,
+            "val_loss": 0.1707
+          },
+          {
+            "round": 8,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 94.47,
+            "val_loss": 0.1736
+          },
+          {
+            "round": 9,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 91.22,
+            "val_loss": 0.1677
+          },
+          {
+            "round": 10,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 94.47,
+            "val_loss": 0.1709
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 51,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "2562e6f86c95bac732f8bcddbc4a20566f5ba4a96819f028a8865339c63acdaf",
+        "final_weights_hash": "27217d561da52d6e1e3b91928e45e20fa74fc2ca87f135233c7e3554642c0e81",
+        "accuracy": 87.18,
+        "sensitivity": 93.33,
+        "specificity": 76.92,
+        "precision": 87.08,
+        "f1": 0.901,
+        "auc": 0.9248,
+        "loss": 0.5516,
+        "confusion_matrix": [
+          [
+            180,
+            54
+          ],
+          [
+            26,
+            364
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 82.44,
+            "val_loss": 0.5531
+          },
+          {
+            "round": 2,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              7
+            ],
+            "val_accuracy": 25.76,
+            "val_loss": 0.884
+          },
+          {
+            "round": 3,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 93.32,
+            "val_loss": 0.3384
+          },
+          {
+            "round": 4,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 94.27,
+            "val_loss": 0.2143
+          },
+          {
+            "round": 5,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 92.75,
+            "val_loss": 0.1767
+          },
+          {
+            "round": 6,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 94.08,
+            "val_loss": 0.173
+          },
+          {
+            "round": 7,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 88.93,
+            "val_loss": 0.198
+          },
+          {
+            "round": 8,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 94.27,
+            "val_loss": 0.1625
+          },
+          {
+            "round": 9,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 92.18,
+            "val_loss": 0.1585
+          },
+          {
+            "round": 10,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              3,
+              6,
+              7
+            ],
+            "val_accuracy": 93.32,
+            "val_loss": 0.1569
           }
         ],
         "diagnostics": null,
@@ -3998,26 +8120,33 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "aa85581a922816e692e0141b115ea9198571cd8de3d46b9bce06cec568a853a1",
-        "final_weights_hash": "318086e826c636ba6cb8fac6c1cda072eadcf4e90ea124c986c54660a0f3d330",
-        "accuracy": 74.36,
-        "sensitivity": 62.56,
-        "specificity": 94.02,
-        "precision": 94.57,
-        "f1": 0.7531,
-        "auc": 0.9008,
-        "loss": 0.4865,
+        "final_weights_hash": "cb3bb08ba7e390ae398364a3bd7861b145d8206a3cef381bdab640fd5c040b79",
+        "accuracy": 47.6,
+        "sensitivity": 16.67,
+        "specificity": 99.15,
+        "precision": 97.01,
+        "f1": 0.2845,
+        "auc": 0.8756,
+        "loss": 0.5913,
         "confusion_matrix": [
           [
-            220,
-            14
+            232,
+            2
           ],
           [
-            146,
-            244
+            325,
+            65
           ]
         ],
+        "honest_clients_wrongly_excluded": [
+          0,
+          1,
+          5
+        ],
+        "honest_clients_wrongly_excluded_count": 3,
         "per_round_logs": [
           {
             "round": 1,
@@ -4034,7 +8163,7 @@
             ],
             "excluded_clients": [],
             "val_accuracy": 25.76,
-            "val_loss": 0.7008
+            "val_loss": 0.7553
           },
           {
             "round": 2,
@@ -4050,8 +8179,8 @@
               7
             ],
             "excluded_clients": [],
-            "val_accuracy": 30.15,
-            "val_loss": 0.6793
+            "val_accuracy": 25.76,
+            "val_loss": 0.6941
           },
           {
             "round": 3,
@@ -4067,25 +8196,26 @@
               7
             ],
             "excluded_clients": [],
-            "val_accuracy": 26.34,
-            "val_loss": 0.6952
+            "val_accuracy": 25.76,
+            "val_loss": 0.7272
           },
           {
             "round": 4,
-            "trusted_count": 8,
+            "trusted_count": 7,
             "admitted_clients": [
               0,
               1,
-              2,
               3,
               4,
               5,
               6,
               7
             ],
-            "excluded_clients": [],
-            "val_accuracy": 27.86,
-            "val_loss": 0.721
+            "excluded_clients": [
+              2
+            ],
+            "val_accuracy": 46.37,
+            "val_loss": 0.658
           },
           {
             "round": 5,
@@ -4101,68 +8231,69 @@
               7
             ],
             "excluded_clients": [],
-            "val_accuracy": 30.92,
-            "val_loss": 0.713
+            "val_accuracy": 25.76,
+            "val_loss": 0.7138
           },
           {
             "round": 6,
-            "trusted_count": 8,
+            "trusted_count": 6,
             "admitted_clients": [
               0,
               1,
-              2,
               3,
               4,
               5,
-              6,
+              6
+            ],
+            "excluded_clients": [
+              2,
               7
             ],
-            "excluded_clients": [],
-            "val_accuracy": 30.73,
-            "val_loss": 0.7258
+            "val_accuracy": 48.85,
+            "val_loss": 0.6255
           },
           {
             "round": 7,
-            "trusted_count": 7,
+            "trusted_count": 4,
             "admitted_clients": [
-              0,
-              1,
-              2,
               3,
               4,
-              5,
+              6,
               7
             ],
             "excluded_clients": [
-              6
+              0,
+              1,
+              2,
+              5
             ],
-            "val_accuracy": 25.95,
-            "val_loss": 0.7846
+            "val_accuracy": 25.76,
+            "val_loss": 1.081
           },
           {
             "round": 8,
             "trusted_count": 5,
             "admitted_clients": [
               0,
-              2,
+              1,
               4,
-              6,
+              5,
               7
             ],
             "excluded_clients": [
-              1,
+              2,
               3,
-              5
+              6
             ],
-            "val_accuracy": 86.26,
-            "val_loss": 0.3483
+            "val_accuracy": 92.94,
+            "val_loss": 0.5325
           },
           {
             "round": 9,
             "trusted_count": 7,
             "admitted_clients": [
+              0,
               1,
-              2,
               3,
               4,
               5,
@@ -4170,28 +8301,28 @@
               7
             ],
             "excluded_clients": [
-              0
+              2
             ],
-            "val_accuracy": 26.15,
-            "val_loss": 1.0211
+            "val_accuracy": 26.34,
+            "val_loss": 0.7481
           },
           {
             "round": 10,
-            "trusted_count": 6,
+            "trusted_count": 7,
             "admitted_clients": [
               0,
-              2,
+              1,
+              3,
               4,
               5,
               6,
               7
             ],
             "excluded_clients": [
-              1,
-              3
+              2
             ],
-            "val_accuracy": 70.42,
-            "val_loss": 0.468
+            "val_accuracy": 38.93,
+            "val_loss": 0.6687
           }
         ],
         "diagnostics": null,
@@ -4251,26 +8382,29 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "8bceeb8cef358bd9db838fc7fdb9ba83df740e9863ca8a643eb2add515ed4632",
-        "final_weights_hash": "ea8822e9da90121ba1576089daf78b646409bce17b82cdb6eb15e332d3569146",
-        "accuracy": 50.96,
-        "sensitivity": 22.05,
-        "specificity": 99.15,
-        "precision": 97.73,
-        "f1": 0.3598,
-        "auc": 0.8231,
-        "loss": 0.5646,
+        "final_weights_hash": "d311730e48190eef8801e8a627f348e335bdd71e2d479c6e599973698057cc27",
+        "accuracy": 43.27,
+        "sensitivity": 9.49,
+        "specificity": 99.57,
+        "precision": 97.37,
+        "f1": 0.1729,
+        "auc": 0.8472,
+        "loss": 0.6048,
         "confusion_matrix": [
           [
-            232,
-            2
+            233,
+            1
           ],
           [
-            304,
-            86
+            353,
+            37
           ]
         ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
         "per_round_logs": [
           {
             "round": 1,
@@ -4287,7 +8421,7 @@
             ],
             "excluded_clients": [],
             "val_accuracy": 25.76,
-            "val_loss": 0.6993
+            "val_loss": 0.7271
           },
           {
             "round": 2,
@@ -4304,7 +8438,7 @@
             ],
             "excluded_clients": [],
             "val_accuracy": 25.76,
-            "val_loss": 0.679
+            "val_loss": 0.6998
           },
           {
             "round": 3,
@@ -4321,7 +8455,7 @@
             ],
             "excluded_clients": [],
             "val_accuracy": 25.76,
-            "val_loss": 0.6633
+            "val_loss": 0.7325
           },
           {
             "round": 4,
@@ -4338,14 +8472,14 @@
             ],
             "excluded_clients": [],
             "val_accuracy": 25.76,
-            "val_loss": 0.6908
+            "val_loss": 0.7241
           },
           {
             "round": 5,
             "trusted_count": 7,
             "admitted_clients": [
               0,
-              2,
+              1,
               3,
               4,
               5,
@@ -4353,10 +8487,10 @@
               7
             ],
             "excluded_clients": [
-              1
+              2
             ],
-            "val_accuracy": 38.93,
-            "val_loss": 0.6231
+            "val_accuracy": 74.24,
+            "val_loss": 0.6727
           },
           {
             "round": 6,
@@ -4373,14 +8507,14 @@
             ],
             "excluded_clients": [],
             "val_accuracy": 25.76,
-            "val_loss": 0.7623
+            "val_loss": 0.7766
           },
           {
             "round": 7,
             "trusted_count": 7,
             "admitted_clients": [
               0,
-              2,
+              1,
               3,
               4,
               5,
@@ -4388,17 +8522,17 @@
               7
             ],
             "excluded_clients": [
-              1
+              2
             ],
-            "val_accuracy": 41.6,
-            "val_loss": 0.6302
+            "val_accuracy": 47.9,
+            "val_loss": 0.6592
           },
           {
             "round": 8,
             "trusted_count": 7,
             "admitted_clients": [
               0,
-              2,
+              1,
               3,
               4,
               5,
@@ -4406,17 +8540,17 @@
               7
             ],
             "excluded_clients": [
-              1
+              2
             ],
-            "val_accuracy": 30.73,
-            "val_loss": 0.6989
+            "val_accuracy": 26.15,
+            "val_loss": 0.6864
           },
           {
             "round": 9,
             "trusted_count": 7,
             "admitted_clients": [
               0,
-              2,
+              1,
               3,
               4,
               5,
@@ -4424,17 +8558,17 @@
               7
             ],
             "excluded_clients": [
-              1
+              2
             ],
-            "val_accuracy": 30.53,
-            "val_loss": 0.7309
+            "val_accuracy": 26.91,
+            "val_loss": 0.677
           },
           {
             "round": 10,
             "trusted_count": 7,
             "admitted_clients": [
               0,
-              2,
+              1,
               3,
               4,
               5,
@@ -4442,10 +8576,10 @@
               7
             ],
             "excluded_clients": [
-              1
+              2
             ],
-            "val_accuracy": 38.74,
-            "val_loss": 0.667
+            "val_accuracy": 31.3,
+            "val_loss": 0.6644
           }
         ],
         "diagnostics": null,
@@ -4505,26 +8639,34 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "02eed6b5a6996bd6b526a950263f0ea0d88a63568ca66bdd1cb658ce4b053a06",
-        "final_weights_hash": "2425f1b773da38185cc297afde56c7b836ba4327b6cd1f39e3aca816401c9257",
-        "accuracy": 85.1,
-        "sensitivity": 95.13,
-        "specificity": 68.38,
-        "precision": 83.37,
-        "f1": 0.8886,
-        "auc": 0.9251,
-        "loss": 0.5364,
+        "final_weights_hash": "5ee354c44bb43dd7e6b82f850f47dc95907913f655809c072939a1ee1bb27f20",
+        "accuracy": 67.31,
+        "sensitivity": 49.23,
+        "specificity": 97.44,
+        "precision": 96.97,
+        "f1": 0.6531,
+        "auc": 0.9197,
+        "loss": 0.4511,
         "confusion_matrix": [
           [
-            160,
-            74
+            228,
+            6
           ],
           [
-            19,
-            371
+            198,
+            192
           ]
         ],
+        "honest_clients_wrongly_excluded": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "honest_clients_wrongly_excluded_count": 4,
         "per_round_logs": [
           {
             "round": 1,
@@ -4542,14 +8684,14 @@
               7
             ],
             "val_accuracy": 25.76,
-            "val_loss": 0.6948
+            "val_loss": 0.7302
           },
           {
             "round": 2,
             "trusted_count": 7,
             "admitted_clients": [
               0,
-              2,
+              1,
               3,
               4,
               5,
@@ -4557,14 +8699,14 @@
               7
             ],
             "excluded_clients": [
-              1
+              2
             ],
-            "val_accuracy": 48.85,
-            "val_loss": 0.6191
+            "val_accuracy": 67.56,
+            "val_loss": 0.6476
           },
           {
             "round": 3,
-            "trusted_count": 7,
+            "trusted_count": 8,
             "admitted_clients": [
               0,
               1,
@@ -4572,31 +8714,30 @@
               3,
               4,
               5,
-              6
-            ],
-            "excluded_clients": [
+              6,
               7
             ],
+            "excluded_clients": [],
             "val_accuracy": 25.76,
-            "val_loss": 0.7002
+            "val_loss": 0.7395
           },
           {
             "round": 4,
-            "trusted_count": 7,
+            "trusted_count": 6,
             "admitted_clients": [
               0,
               1,
-              2,
-              3,
               4,
               5,
-              6
-            ],
-            "excluded_clients": [
+              6,
               7
             ],
-            "val_accuracy": 25.76,
-            "val_loss": 0.6881
+            "excluded_clients": [
+              2,
+              3
+            ],
+            "val_accuracy": 87.6,
+            "val_loss": 0.5342
           },
           {
             "round": 5,
@@ -4604,17 +8745,17 @@
             "admitted_clients": [
               0,
               1,
-              2,
               3,
               4,
               5,
-              6
-            ],
-            "excluded_clients": [
+              6,
               7
             ],
+            "excluded_clients": [
+              2
+            ],
             "val_accuracy": 25.76,
-            "val_loss": 0.7606
+            "val_loss": 0.8788
           },
           {
             "round": 6,
@@ -4622,89 +8763,89 @@
             "admitted_clients": [
               0,
               1,
-              2,
-              3,
               4,
-              6
-            ],
-            "excluded_clients": [
               5,
+              6,
               7
             ],
-            "val_accuracy": 62.6,
-            "val_loss": 0.5304
+            "excluded_clients": [
+              2,
+              3
+            ],
+            "val_accuracy": 78.05,
+            "val_loss": 0.5044
           },
           {
             "round": 7,
-            "trusted_count": 7,
+            "trusted_count": 5,
             "admitted_clients": [
-              0,
               1,
-              2,
-              3,
               4,
               5,
-              6
-            ],
-            "excluded_clients": [
+              6,
               7
             ],
-            "val_accuracy": 25.76,
-            "val_loss": 0.9382
+            "excluded_clients": [
+              0,
+              2,
+              3
+            ],
+            "val_accuracy": 36.83,
+            "val_loss": 0.7019
           },
           {
             "round": 8,
-            "trusted_count": 6,
+            "trusted_count": 3,
             "admitted_clients": [
               0,
-              2,
-              3,
-              4,
-              5,
-              6
+              6,
+              7
             ],
             "excluded_clients": [
               1,
-              7
+              2,
+              3,
+              4,
+              5
             ],
-            "val_accuracy": 47.52,
-            "val_loss": 0.6135
+            "val_accuracy": 25.76,
+            "val_loss": 0.7345
           },
           {
             "round": 9,
             "trusted_count": 5,
             "admitted_clients": [
+              0,
               1,
-              3,
               4,
               5,
-              6
-            ],
-            "excluded_clients": [
-              0,
-              2,
               7
             ],
-            "val_accuracy": 25.76,
-            "val_loss": 1.0907
+            "excluded_clients": [
+              2,
+              3,
+              6
+            ],
+            "val_accuracy": 93.89,
+            "val_loss": 0.379
           },
           {
             "round": 10,
-            "trusted_count": 4,
+            "trusted_count": 6,
             "admitted_clients": [
               0,
-              2,
-              4,
-              6
-            ],
-            "excluded_clients": [
               1,
-              3,
+              4,
               5,
+              6,
               7
             ],
-            "val_accuracy": 94.85,
-            "val_loss": 0.3168
+            "excluded_clients": [
+              2,
+              3
+            ],
+            "val_accuracy": 61.45,
+            "val_loss": 0.5175
           }
         ],
         "diagnostics": null,
@@ -4764,26 +8905,31 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "3fb79c3f376fec0bb3692b18c90edead62cfe7a6b52479e6902bae1f2b86b429",
-        "final_weights_hash": "f79079d34cd46f397690213c70a928f54a84ee4ebc7d6617649517b94682f613",
-        "accuracy": 41.19,
-        "sensitivity": 6.15,
-        "specificity": 99.57,
-        "precision": 96.0,
-        "f1": 0.1157,
-        "auc": 0.9088,
-        "loss": 0.6672,
+        "final_weights_hash": "791ff15a1f4eaedf9ef516a9423d54ae7f1c72b3891bc5dce240cdc5487c324d",
+        "accuracy": 44.39,
+        "sensitivity": 11.54,
+        "specificity": 99.15,
+        "precision": 95.74,
+        "f1": 0.2059,
+        "auc": 0.9036,
+        "loss": 0.5919,
         "confusion_matrix": [
           [
-            233,
-            1
+            232,
+            2
           ],
           [
-            366,
-            24
+            345,
+            45
           ]
         ],
+        "honest_clients_wrongly_excluded": [
+          0
+        ],
+        "honest_clients_wrongly_excluded_count": 1,
         "per_round_logs": [
           {
             "round": 1,
@@ -4800,14 +8946,14 @@
             ],
             "excluded_clients": [],
             "val_accuracy": 25.76,
-            "val_loss": 0.7143
+            "val_loss": 0.7577
           },
           {
             "round": 2,
             "trusted_count": 7,
             "admitted_clients": [
               0,
-              2,
+              1,
               3,
               4,
               5,
@@ -4815,10 +8961,10 @@
               7
             ],
             "excluded_clients": [
-              1
+              2
             ],
-            "val_accuracy": 44.47,
-            "val_loss": 0.6583
+            "val_accuracy": 77.67,
+            "val_loss": 0.6687
           },
           {
             "round": 3,
@@ -4835,48 +8981,49 @@
             ],
             "excluded_clients": [],
             "val_accuracy": 25.76,
-            "val_loss": 0.7144
+            "val_loss": 0.7767
           },
           {
             "round": 4,
-            "trusted_count": 8,
+            "trusted_count": 6,
             "admitted_clients": [
               0,
               1,
-              2,
-              3,
               4,
               5,
               6,
               7
             ],
-            "excluded_clients": [],
-            "val_accuracy": 26.15,
-            "val_loss": 0.6689
+            "excluded_clients": [
+              2,
+              3
+            ],
+            "val_accuracy": 53.44,
+            "val_loss": 0.6815
           },
           {
             "round": 5,
-            "trusted_count": 8,
+            "trusted_count": 7,
             "admitted_clients": [
               0,
               1,
-              2,
               3,
               4,
               5,
               6,
               7
             ],
-            "excluded_clients": [],
+            "excluded_clients": [
+              2
+            ],
             "val_accuracy": 25.76,
-            "val_loss": 0.724
+            "val_loss": 0.6923
           },
           {
             "round": 6,
-            "trusted_count": 7,
+            "trusted_count": 6,
             "admitted_clients": [
-              0,
-              2,
+              1,
               3,
               4,
               5,
@@ -4884,80 +9031,83 @@
               7
             ],
             "excluded_clients": [
-              1
+              0,
+              2
             ],
-            "val_accuracy": 35.88,
-            "val_loss": 0.6481
+            "val_accuracy": 25.76,
+            "val_loss": 0.7505
           },
           {
             "round": 7,
-            "trusted_count": 8,
+            "trusted_count": 6,
             "admitted_clients": [
               0,
               1,
-              2,
-              3,
               4,
               5,
               6,
               7
             ],
-            "excluded_clients": [],
-            "val_accuracy": 29.2,
-            "val_loss": 0.7444
+            "excluded_clients": [
+              2,
+              3
+            ],
+            "val_accuracy": 66.41,
+            "val_loss": 0.5924
           },
           {
             "round": 8,
-            "trusted_count": 7,
+            "trusted_count": 6,
             "admitted_clients": [
-              0,
               1,
-              2,
               3,
               4,
               5,
+              6,
               7
             ],
             "excluded_clients": [
-              6
+              0,
+              2
             ],
-            "val_accuracy": 26.15,
-            "val_loss": 0.7504
+            "val_accuracy": 25.76,
+            "val_loss": 0.8146
           },
           {
             "round": 9,
-            "trusted_count": 5,
+            "trusted_count": 4,
             "admitted_clients": [
-              0,
-              2,
+              1,
               4,
-              6,
+              5,
               7
             ],
             "excluded_clients": [
-              1,
+              0,
+              2,
               3,
-              5
+              6
             ],
-            "val_accuracy": 90.08,
-            "val_loss": 0.3758
+            "val_accuracy": 84.73,
+            "val_loss": 0.4718
           },
           {
             "round": 10,
-            "trusted_count": 8,
+            "trusted_count": 5,
             "admitted_clients": [
-              0,
               1,
-              2,
-              3,
               4,
               5,
               6,
               7
             ],
-            "excluded_clients": [],
-            "val_accuracy": 30.53,
-            "val_loss": 0.8771
+            "excluded_clients": [
+              0,
+              2,
+              3
+            ],
+            "val_accuracy": 32.82,
+            "val_loss": 0.6966
           }
         ],
         "diagnostics": null,
@@ -5017,26 +9167,33 @@
         "scenario": "defended",
         "rounds": 10,
         "aggregation_method": "fedavg",
+        "krum_f": null,
         "stateless_gate": false,
         "init_weights_hash": "db94b080619c1b5bf925ce393c654cc42b5c85c7b19d72dc535afe084452cc33",
-        "final_weights_hash": "119a5271eb6cd6e63d45901846a1fa86973211706857a1cf3ee58c15720219b3",
-        "accuracy": 37.5,
-        "sensitivity": 0.0,
-        "specificity": 100.0,
-        "precision": 0.0,
-        "f1": 0.0,
-        "auc": 0.3829,
-        "loss": 0.8493,
+        "final_weights_hash": "069ed9400f85d8c8142cd58ebe3a5cac140309afed371d2b18cdd78af627c846",
+        "accuracy": 37.98,
+        "sensitivity": 1.03,
+        "specificity": 99.57,
+        "precision": 80.0,
+        "f1": 0.0203,
+        "auc": 0.9261,
+        "loss": 0.5746,
         "confusion_matrix": [
           [
-            234,
-            0
+            233,
+            1
           ],
           [
-            390,
-            0
+            386,
+            4
           ]
         ],
+        "honest_clients_wrongly_excluded": [
+          0,
+          1,
+          5
+        ],
+        "honest_clients_wrongly_excluded_count": 3,
         "per_round_logs": [
           {
             "round": 1,
@@ -5053,7 +9210,7 @@
             ],
             "excluded_clients": [],
             "val_accuracy": 25.76,
-            "val_loss": 0.6929
+            "val_loss": 0.7415
           },
           {
             "round": 2,
@@ -5070,7 +9227,7 @@
             ],
             "excluded_clients": [],
             "val_accuracy": 25.76,
-            "val_loss": 0.6503
+            "val_loss": 0.6812
           },
           {
             "round": 3,
@@ -5087,7 +9244,7 @@
             ],
             "excluded_clients": [],
             "val_accuracy": 25.76,
-            "val_loss": 0.6983
+            "val_loss": 0.7282
           },
           {
             "round": 4,
@@ -5103,8 +9260,8 @@
               7
             ],
             "excluded_clients": [],
-            "val_accuracy": 35.11,
-            "val_loss": 0.6298
+            "val_accuracy": 25.76,
+            "val_loss": 0.6773
           },
           {
             "round": 5,
@@ -5120,8 +9277,8 @@
               7
             ],
             "excluded_clients": [],
-            "val_accuracy": 27.1,
-            "val_loss": 0.729
+            "val_accuracy": 25.76,
+            "val_loss": 0.6748
           },
           {
             "round": 6,
@@ -5137,8 +9294,1053 @@
               7
             ],
             "excluded_clients": [],
-            "val_accuracy": 46.95,
-            "val_loss": 0.598
+            "val_accuracy": 25.76,
+            "val_loss": 0.6622
+          },
+          {
+            "round": 7,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              2,
+              6,
+              7
+            ],
+            "val_accuracy": 63.17,
+            "val_loss": 0.5065
+          },
+          {
+            "round": 8,
+            "trusted_count": 5,
+            "admitted_clients": [
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              0,
+              1,
+              5
+            ],
+            "val_accuracy": 25.76,
+            "val_loss": 0.9828
+          },
+          {
+            "round": 9,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              2,
+              3
+            ],
+            "val_accuracy": 82.44,
+            "val_loss": 0.6641
+          },
+          {
+            "round": 10,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              2,
+              6,
+              7
+            ],
+            "val_accuracy": 26.72,
+            "val_loss": 0.6321
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 47,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "db2bf5d0028ec088cc6fb62abd9a0267bbdce492d9da359858f3d2c9f77ab1d5",
+        "final_weights_hash": "c4e7fc233adc37052926d6993e51dbe4890bd6b2213061ea335700e64c2a2174",
+        "accuracy": 75.32,
+        "sensitivity": 63.33,
+        "specificity": 95.3,
+        "precision": 95.74,
+        "f1": 0.7623,
+        "auc": 0.936,
+        "loss": 0.5084,
+        "confusion_matrix": [
+          [
+            223,
+            11
+          ],
+          [
+            143,
+            247
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [],
+        "honest_clients_wrongly_excluded_count": 0,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7338
+          },
+          {
+            "round": 2,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              2
+            ],
+            "val_accuracy": 25.76,
+            "val_loss": 0.6965
+          },
+          {
+            "round": 3,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              2
+            ],
+            "val_accuracy": 25.76,
+            "val_loss": 0.6855
+          },
+          {
+            "round": 4,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              2
+            ],
+            "val_accuracy": 58.21,
+            "val_loss": 0.6416
+          },
+          {
+            "round": 5,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              2
+            ],
+            "val_accuracy": 25.76,
+            "val_loss": 0.6655
+          },
+          {
+            "round": 6,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              2
+            ],
+            "val_accuracy": 63.17,
+            "val_loss": 0.582
+          },
+          {
+            "round": 7,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              2
+            ],
+            "val_accuracy": 63.36,
+            "val_loss": 0.5745
+          },
+          {
+            "round": 8,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              2
+            ],
+            "val_accuracy": 63.36,
+            "val_loss": 0.5363
+          },
+          {
+            "round": 9,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              2
+            ],
+            "val_accuracy": 69.47,
+            "val_loss": 0.5209
+          },
+          {
+            "round": 10,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              2
+            ],
+            "val_accuracy": 70.8,
+            "val_loss": 0.5013
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 48,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "9da516aa69c246dec9e7f07babfaa386f177e461f703aebb19cad4e3370b5090",
+        "final_weights_hash": "504f560dc54b6c47acee2cb1ba8548dda568cd0a1ceb9a25746416cf7533aff2",
+        "accuracy": 16.99,
+        "sensitivity": 4.1,
+        "specificity": 38.46,
+        "precision": 10.0,
+        "f1": 0.0582,
+        "auc": 0.0802,
+        "loss": 1.0894,
+        "confusion_matrix": [
+          [
+            90,
+            144
+          ],
+          [
+            374,
+            16
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "honest_clients_wrongly_excluded_count": 4,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7616
+          },
+          {
+            "round": 2,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.6942
+          },
+          {
+            "round": 3,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7743
+          },
+          {
+            "round": 4,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.6963
+          },
+          {
+            "round": 5,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7383
+          },
+          {
+            "round": 6,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7296
+          },
+          {
+            "round": 7,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6
+            ],
+            "excluded_clients": [
+              2,
+              7
+            ],
+            "val_accuracy": 44.47,
+            "val_loss": 0.6404
+          },
+          {
+            "round": 8,
+            "trusted_count": 5,
+            "admitted_clients": [
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              0,
+              1,
+              5
+            ],
+            "val_accuracy": 25.76,
+            "val_loss": 1.1812
+          },
+          {
+            "round": 9,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              2
+            ],
+            "val_accuracy": 70.42,
+            "val_loss": 0.6958
+          },
+          {
+            "round": 10,
+            "trusted_count": 4,
+            "admitted_clients": [
+              0,
+              3,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "val_accuracy": 8.78,
+            "val_loss": 1.2831
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 49,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "b54edd609143b2a69474726be00658e8906c50b63807f5a3e60b8ac16ef7b005",
+        "final_weights_hash": "a2334b374f5efa7e4aa02050ad7bae63d46647d64f038221f3445e462f9b9b20",
+        "accuracy": 37.34,
+        "sensitivity": 0.0,
+        "specificity": 99.57,
+        "precision": 0.0,
+        "f1": 0.0,
+        "auc": 0.7402,
+        "loss": 0.6982,
+        "confusion_matrix": [
+          [
+            233,
+            1
+          ],
+          [
+            390,
+            0
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [
+          0,
+          1,
+          4
+        ],
+        "honest_clients_wrongly_excluded_count": 3,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7272
+          },
+          {
+            "round": 2,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.6969
+          },
+          {
+            "round": 3,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7442
+          },
+          {
+            "round": 4,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              2
+            ],
+            "val_accuracy": 55.92,
+            "val_loss": 0.6756
+          },
+          {
+            "round": 5,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7625
+          },
+          {
+            "round": 6,
+            "trusted_count": 5,
+            "admitted_clients": [
+              0,
+              1,
+              4,
+              5,
+              7
+            ],
+            "excluded_clients": [
+              2,
+              3,
+              6
+            ],
+            "val_accuracy": 90.46,
+            "val_loss": 0.5073
+          },
+          {
+            "round": 7,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              2
+            ],
+            "val_accuracy": 25.76,
+            "val_loss": 0.8946
+          },
+          {
+            "round": 8,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              2,
+              3
+            ],
+            "val_accuracy": 70.23,
+            "val_loss": 0.5048
+          },
+          {
+            "round": 9,
+            "trusted_count": 5,
+            "admitted_clients": [
+              1,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              0,
+              2,
+              3
+            ],
+            "val_accuracy": 45.99,
+            "val_loss": 0.6517
+          },
+          {
+            "round": 10,
+            "trusted_count": 3,
+            "admitted_clients": [
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "val_accuracy": 25.76,
+            "val_loss": 0.873
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 50,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "a56daea59bd12be56581527937d9a23f7b7bde5ca11fc5f9e366020bdd0d7c30",
+        "final_weights_hash": "ec87897f4e9bb4e887da233dc7a9b8e7083470d68b753fa98a9028349ad07c93",
+        "accuracy": 37.5,
+        "sensitivity": 0.0,
+        "specificity": 100.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "auc": 0.6115,
+        "loss": 0.7657,
+        "confusion_matrix": [
+          [
+            234,
+            0
+          ],
+          [
+            390,
+            0
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [
+          0,
+          1,
+          5
+        ],
+        "honest_clients_wrongly_excluded_count": 3,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7279
+          },
+          {
+            "round": 2,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 28.63,
+            "val_loss": 0.6819
+          },
+          {
+            "round": 3,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7084
+          },
+          {
+            "round": 4,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              2
+            ],
+            "val_accuracy": 38.36,
+            "val_loss": 0.6568
+          },
+          {
+            "round": 5,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7548
+          },
+          {
+            "round": 6,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7077
           },
           {
             "round": 7,
@@ -5154,12 +10356,12 @@
               7
             ],
             "excluded_clients": [],
-            "val_accuracy": 33.4,
-            "val_loss": 0.6808
+            "val_accuracy": 25.76,
+            "val_loss": 0.6894
           },
           {
             "round": 8,
-            "trusted_count": 7,
+            "trusted_count": 8,
             "admitted_clients": [
               0,
               1,
@@ -5167,49 +10369,307 @@
               3,
               4,
               5,
+              6,
               7
             ],
-            "excluded_clients": [
-              6
-            ],
-            "val_accuracy": 26.15,
-            "val_loss": 0.7717
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.6904
           },
           {
             "round": 9,
             "trusted_count": 5,
             "admitted_clients": [
               0,
-              2,
+              1,
               3,
               4,
-              6
+              5
             ],
             "excluded_clients": [
-              1,
-              5,
+              2,
+              6,
               7
             ],
-            "val_accuracy": 70.8,
-            "val_loss": 0.4346
+            "val_accuracy": 62.02,
+            "val_loss": 0.5136
           },
           {
             "round": 10,
             "trusted_count": 5,
             "admitted_clients": [
-              1,
+              2,
               3,
-              5,
+              4,
               6,
               7
             ],
             "excluded_clients": [
               0,
-              2,
-              4
+              1,
+              5
             ],
             "val_accuracy": 25.76,
-            "val_loss": 1.1259
+            "val_loss": 0.9921
+          }
+        ],
+        "diagnostics": null,
+        "partition_stats": {
+          "0": {
+            "total": 559,
+            "normal": 74,
+            "pneumonia": 485,
+            "prevalence": 0.8676
+          },
+          "1": {
+            "total": 342,
+            "normal": 92,
+            "pneumonia": 250,
+            "prevalence": 0.731
+          },
+          "2": {
+            "total": 547,
+            "normal": 85,
+            "pneumonia": 462,
+            "prevalence": 0.8446
+          },
+          "3": {
+            "total": 921,
+            "normal": 192,
+            "pneumonia": 729,
+            "prevalence": 0.7915
+          },
+          "4": {
+            "total": 797,
+            "normal": 148,
+            "pneumonia": 649,
+            "prevalence": 0.8143
+          },
+          "5": {
+            "total": 590,
+            "normal": 176,
+            "pneumonia": 414,
+            "prevalence": 0.7017
+          },
+          "6": {
+            "total": 658,
+            "normal": 248,
+            "pneumonia": 410,
+            "prevalence": 0.6231
+          },
+          "7": {
+            "total": 294,
+            "normal": 199,
+            "pneumonia": 95,
+            "prevalence": 0.3231
+          }
+        }
+      },
+      {
+        "seed": 51,
+        "scenario": "defended",
+        "rounds": 10,
+        "aggregation_method": "fedavg",
+        "krum_f": null,
+        "stateless_gate": false,
+        "init_weights_hash": "2562e6f86c95bac732f8bcddbc4a20566f5ba4a96819f028a8865339c63acdaf",
+        "final_weights_hash": "ba95441bd3be96c33cfc3e5151811f60e162c4d4db4aaf338635bb7c1d98d9c8",
+        "accuracy": 58.33,
+        "sensitivity": 35.38,
+        "specificity": 96.58,
+        "precision": 94.52,
+        "f1": 0.5149,
+        "auc": 0.6993,
+        "loss": 0.6905,
+        "confusion_matrix": [
+          [
+            226,
+            8
+          ],
+          [
+            252,
+            138
+          ]
+        ],
+        "honest_clients_wrongly_excluded": [
+          0,
+          1,
+          5
+        ],
+        "honest_clients_wrongly_excluded_count": 3,
+        "per_round_logs": [
+          {
+            "round": 1,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7612
+          },
+          {
+            "round": 2,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7018
+          },
+          {
+            "round": 3,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7247
+          },
+          {
+            "round": 4,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7169
+          },
+          {
+            "round": 5,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.6981
+          },
+          {
+            "round": 6,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.705
+          },
+          {
+            "round": 7,
+            "trusted_count": 8,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [],
+            "val_accuracy": 25.76,
+            "val_loss": 0.7072
+          },
+          {
+            "round": 8,
+            "trusted_count": 6,
+            "admitted_clients": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "excluded_clients": [
+              6,
+              7
+            ],
+            "val_accuracy": 46.18,
+            "val_loss": 0.6246
+          },
+          {
+            "round": 9,
+            "trusted_count": 5,
+            "admitted_clients": [
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              0,
+              1,
+              5
+            ],
+            "val_accuracy": 25.76,
+            "val_loss": 1.4045
+          },
+          {
+            "round": 10,
+            "trusted_count": 7,
+            "admitted_clients": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "excluded_clients": [
+              2
+            ],
+            "val_accuracy": 47.71,
+            "val_loss": 0.6962
           }
         ],
         "diagnostics": null,
