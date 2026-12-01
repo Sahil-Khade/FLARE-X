@@ -1,4 +1,6 @@
 {
+  "description": "Bit-identical determinism verification across clean, attacked, and defended scenarios at seed 42 (10 rounds, attack_type: label_flip)",
+  "attack_type": "label_flip",
   "all_scenarios_bit_identical": true,
   "scenarios": {
     "clean": {

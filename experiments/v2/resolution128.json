@@ -1,5 +1,6 @@
 {
-  "description": "AntiFLearning 128x128 resolution experiments across Clean, Attacked, Defended (New vs Old head slice) for seeds 42-46 (n=5, 10 rounds)",
+  "description": "AntiFLearning 128x128 resolution experiments across Clean, Attacked, Defended (New vs Old head slice) for seeds 42-46 (n=5, 10 rounds) (attack_type: label_flip)",
+  "attack_type": "label_flip",
   "resolution": 128,
   "seeds": [
     42,

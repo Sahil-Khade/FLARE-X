@@ -1,8 +1,8 @@
 # AntiFLearning Reproducibility & Empirical Validation Report (v2)
 
 **Repository:** `AntiFLearning` (`D:\AntiFLearning`)  
-**Date:** November 30, 2026  
-**Execution Environment:** Python 3.12.10, PyTorch 2.x, Windows 11 AMD64 (CPU Only, 10 Threads)  
+**Date:** December 1, 2026  
+**Execution Environment:** Windows 11 (`Windows-11-10.0.26200-SP0`), Python `3.13.3`, PyTorch `2.14.0+cpu`, NumPy `2.2.5`, CPU Only (`torch.get_num_threads() = 4`) *(original v2 JSON benchmark artifacts generated on Windows 11 AMD64, Python 3.12.10, 10 CPU threads)*  
 **Status:** All P0 and P1 experimental requirements empirically verified and defensible.
 
 ---
@@ -43,7 +43,12 @@ Every metric, standard deviation, weights hash, parameter count, and p-value rep
 | 128 px Attacked Mean Acc ($n=5$) | `experiments/v2/resolution128.json` | `summary.attacked.accuracy.mean` | 70.68% $\pm$ 3.99% (Sens: 55.85% $\pm$ 6.80%) |
 | 128 px Defended: NEW (401,602) Mean Acc ($n=5$) | `experiments/v2/resolution128.json` | `summary.defended_new_head_slice_401602.accuracy.mean` | 87.79% $\pm$ 0.68% (Sens: 94.61% $\pm$ 1.43%) |
 | 128 px Defended: OLD (100,546) Mean Acc ($n=5$) | `experiments/v2/resolution128.json` | `summary.defended_old_head_slice_100546.accuracy.mean` | 87.72% $\pm$ 0.72% (Sens: 94.82% $\pm$ 1.38%) |
-| 128 px Honest Exclusion Invariance | `experiments/v2/resolution128.json` | `head_slice_behavior_comparison` | 0 honest exclusions across all 5 seeds |
+| 128 px Honest Exclusion Invariance | `experiments/v2/resolution128.json` | `raw_runs.defended_{new,old}[*].per_round_logs` | 0 honest exclusions across all 5 seeds |
+| 128 px Attacker Updates Admitted ($n=5$) | `experiments/v2/resolution128.json` | `raw_runs.defended_{new,old}[*].per_round_logs` | NEW: 18 of 100 all rounds (8 of 80 R3–10); OLD: 20 of 100 all rounds (8 of 80 R3–10) |
+| 28 px Defended Attacker Updates Admitted ($n=10$) | `experiments/v2/multiseed_v2.json` | `runs.defended[*].per_round_logs` | 6 of 200 all rounds (1 of 160 R3–10); 0 honest exclusions |
+| 128 px Attack Modality | `experiments/v2/resolution128.json` | `attack_type` / `description` | `label_flip` only |
+| Late-Round Attacker Cosine (R3–10, Seed 42) | `experiments/v2/drift_diagnostics.json` | `defended.diagnostics` | Client 3 positive in 7 of 8 rounds; Client 7 in 6 of 8; range `-0.25` to `+0.36` |
+| Holm-Bonferroni Families ($22$ tests) | `experiments/v2/stats_holm.json` | `tests[*]` | Per-table: 13 of 22 significant; Global: 9 of 22 significant |
 
 ---
 
@@ -79,13 +84,23 @@ Previously, running seed 42 in `orchestrator.py` gave 86.54% defended accuracy, 
 Output file: [`experiments/v2/determinism_check.json`](file:///experiments/v2/determinism_check.json).  
 Seed 42 was executed twice consecutively across all three scenarios (Clean, Attacked, Defended) with 10 communication rounds.
 
+**Recorded Verification Environment:**
+- **OS:** Windows 11 (`Windows-11-10.0.26200-SP0`)
+- **Python:** `3.13.3`
+- **PyTorch:** `2.14.0+cpu` (`torch.__version__`)
+- **NumPy:** `2.2.5`
+- **CPU Thread Count:** `4` (`torch.get_num_threads() = 4`)
+- *(Note: The original `determinism_check.json` artifacts below were produced on Windows 11 AMD64, Python 3.12.10, 10 CPU threads.)*
+
 | Scenario | Run 1 Accuracy | Run 2 Accuracy | Bit-Identical? | Initial Weights SHA-256 | Final Weights SHA-256 | Table IV Match |
 |---|---|---|---|---|---|---|
 | **Clean** | 87.18% | 87.18% | **Yes (True)** | `aa85581a92...` | `d6ec7e5fd2725e9337bc49139f16674b8fef9859f8134153fa1c834d0d3fbaed` | **87.18% (Exact)** |
 | **Attacked** | 73.08% | 73.08% | **Yes (True)** | `aa85581a92...` | `4a2658e853f66db10a0114f585fc481e02265fed1c874d7de22200f7b963b764` | **73.08% (Exact)** |
 | **Defended** | 86.54% | 86.54% | **Yes (True)** | `aa85581a92...` | `0fe392c1fc4c6f4b5a79ddebd418d92fb4294a8b29ac97eb8d4ff95902c80dc7` | **86.54% (Exact)** |
 
-An automated pytest test (`test_runner_determinism_and_table_iv_reproduction` in `backend/tests/test_fl.py`) permanently asserts this reproduction and verifies bit-identical final weights hashes.
+**Environment Dependence:** Table IV values (87.18 / 73.08 / 86.54) and the weight hashes above are reproducible on the recorded environment; bit-identical hashes are **not** guaranteed across OS, library versions, or CPU thread counts (for instance, on the current Windows host with PyTorch `2.14.0+cpu` and 4 threads, seed 42 defended reproduces 86.54% with hash `95da463d16ff7a9c...`, and a different environment—Linux, Python 3.13, PyTorch 2.15 CPU—gave **86.86%** for seed 42 defended).
+
+Accordingly, `test_runner_determinism_and_table_iv_reproduction` in `backend/tests/test_fl.py` keeps strict same-machine equality checks between `run1` and `run2` (accuracy, confusion matrix, and `final_weights_hash` must be identical between two runs on the same machine) while using a cross-platform tolerance (`abs(accuracy - 86.54) <= 0.5`) against the Table IV baseline.
 
 ---
 
@@ -167,7 +182,7 @@ In `backend/app/detection/detector.py`:
 
 ## 7. High-Resolution (128x128) Experiments
 
-Outputs: [`experiments/v2/resolution128.json`](file:///experiments/v2/resolution128.json) and [`experiments/v2/resolution128_ablation.json`](file:///experiments/v2/resolution128_ablation.json).
+Output: [`experiments/v2/resolution128.json`](file:///experiments/v2/resolution128.json).
 
 ### 7.1 Hyperparameter Specifications
 - Benchmark settings: `batch_size = 32`, `local_epochs = 1`, `lr = 0.001`, `rounds = 10`.
@@ -176,23 +191,26 @@ Outputs: [`experiments/v2/resolution128.json`](file:///experiments/v2/resolution
 ### 7.2 Head-Slice Empirical Comparison: NEW (401,602) vs. OLD (100,546)
 To determine whether the architectural fix alters detection outcomes or merely corrects parameter coverage:
 
-| Seed | NEW (401,602) Accuracy | OLD (100,546) Accuracy | $\Delta$ Acc | Exclusions Identical? | Weights Hash Identical? | Honest Exclusions | Attacker Exclusions |
+| Seed | NEW (401,602) Accuracy | OLD (100,546) Accuracy | $\Delta$ Acc | Exclusions Identical? | Weights Hash Identical? | Honest Exclusions | Permanent Exclusion Round & Prior Attacker Admissions (NEW / OLD) |
 |---|---|---|---|---|---|---|---|
-| **42** | 88.78% (Sens: 93.33%, Spec: 81.20%) | 88.78% (Sens: 93.33%, Spec: 81.20%) | 0.00% | **Yes (True)** | **Yes (True)** | 0 in all rounds | [3, 7] in all rounds |
-| **43** | 86.86% (Sens: 96.67%, Spec: 70.51%) | 86.86% (Sens: 96.67%, Spec: 70.51%) | 0.00% | **Yes (True)** | **Yes (True)** | 0 in all rounds | [3, 7] in all rounds |
-| **44** | 87.82% (Sens: 93.33%, Spec: 78.63%) | 87.98% (Sens: 93.59%, Spec: 78.63%) | -0.16% | No (R2/R3 timing) | No (1 sample $\Delta$) | 0 in all rounds | [3, 7] quarantined by R4 |
-| **45** | 87.82% (Sens: 94.36%, Spec: 76.92%) | 87.34% (Sens: 95.13%, Spec: 74.36%) | +0.48% | No (R1 timing) | No (3 samples $\Delta$) | 0 in all rounds | [3, 7] quarantined by R3 |
-| **46** | 87.66% (Sens: 95.38%, Spec: 74.79%) | 87.66% (Sens: 95.38%, Spec: 74.79%) | 0.00% | **Yes (True)** | **Yes (True)** | 0 in all rounds | [3, 7] in all rounds |
-| **Mean $\pm$ SD** | **$87.79 \pm 0.68\%$** | **$87.72 \pm 0.72\%$** | **$+0.06 \pm 0.25\%$** | 3 of 5 Identical | 3 of 5 Bit-Identical | **0 across all runs** | **100% quarantined** |
+| **42** | 88.78% (Sens: 93.33%, Spec: 81.20%) | 88.78% (Sens: 93.33%, Spec: 81.20%) | 0.00% | **Yes (True)** | **Yes (True)** | 0 | Perm from R5, 4 admitted (NEW & OLD; 1 in R3–10) |
+| **43** | 86.86% (Sens: 96.67%, Spec: 70.51%) | 86.86% (Sens: 96.67%, Spec: 70.51%) | 0.00% | **Yes (True)** | **Yes (True)** | 0 | Perm from R4, 4 admitted (NEW & OLD; 2 in R3–10) |
+| **44** | 87.82% (Sens: 93.33%, Spec: 78.63%) | 87.98% (Sens: 93.59%, Spec: 78.63%) | -0.16% | No (R2–R4 timing) | No (1 sample $\Delta$) | 0 | NEW: Perm from R4, 4 adm (2 in R3–10) / OLD: Perm from R5, 4 adm (1 in R3–10) |
+| **45** | 87.82% (Sens: 94.36%, Spec: 76.92%) | 87.34% (Sens: 95.13%, Spec: 74.36%) | +0.48% | No (R1/R3 timing) | No (3 samples $\Delta$) | 0 | NEW: Perm from R4, 2 adm (1 in R3–10) / OLD: Perm from R4, 4 adm (2 in R3–10) |
+| **46** | 87.66% (Sens: 95.38%, Spec: 74.79%) | 87.66% (Sens: 95.38%, Spec: 74.79%) | 0.00% | **Yes (True)** | **Yes (True)** | 0 | Perm from R4, 4 admitted (NEW & OLD; 2 in R3–10) |
+| **Mean $\pm$ SD / Total** | **$87.79 \pm 0.68\%$** | **$87.72 \pm 0.72\%$** | **$+0.06 \pm 0.25\%$** | 3 of 5 Identical | 3 of 5 Bit-Identical | **0 across all runs** | **NEW: 18 of 100 all rounds (8 of 80 R3–10); OLD: 20 of 100 all rounds (8 of 80 R3–10)** |
 
 **Empirical Conclusion:**  
-Across all 5 seeds (42–46), the NEW dynamic boundary and the OLD hardcoded slice produce essentially indistinguishable final outcomes: both maintain **zero honest hospital exclusions** in every round, and both permanently quarantine attackers 3 and 7. Mean test accuracy differs by only 0.06 percentage points ($87.79\%$ vs $87.72\%$), with individual seeds differing by at most 0.48 pp (3 test samples out of 624). In 3 of the 5 seeds (42, 43, 46), the resulting models have bit-identical weights and bit-identical per-round exclusion sets. In the other 2 seeds (44, 45), detection timing differs by only 1 warmup round, converging to identical quarantined states.
+At 128 px, the detector admits attacker updates in some early rounds (rounds 1 and 3 in most seeds: `18 of 100` attacker update opportunities across all 10 rounds and `8 of 80` in rounds 3–10 for the NEW slice; `20 of 100` across all 10 rounds and `8 of 80` in rounds 3–10 for the OLD slice) and permanently excludes both attackers from about round 4–5 (round 4 in seeds 43–46 and round 5 in seed 42 for NEW), with **0** honest clients wrongly excluded in every run. Final test accuracy was not harmed (`87.79%` defended vs `88.20%` clean). The NEW dynamic boundary and OLD hardcoded slice behave the same within `0.48 pp` (max seed difference `0.48 pp`, mean difference `+0.06 pp`, 3 of 5 seeds bit-identical); the NEW dynamic slice (`compute_head_slice_length()` covering all `401,602` FC head parameters) is strictly an architectural correctness fix, not a performance improvement.
 
-**Key Finding:** The dynamic head-slice fix is strictly an **architectural correctness fix** (restoring 100% parameter coverage across `fc1` and `fc2` rather than covering only the tail 25%), not a performance improvement. The candidate explanation (hypothesis, not isolated) for why both slices achieve identical detection is that label-flip poisoning primarily inverts weights in `fc2` and the output projection tail of `fc1`, which the 100,546-parameter tail already captures. Note that the 128 px benchmark executes with `local_epochs = 1` for protocol consistency, whereas production CLI training (`train_final.py`) defaults to `local_epochs = 2`.
+**Early-Round Admission Comparison (128 px vs. 28 px Defended):**  
+Recomputing attacker admissions from `multiseed_v2.json` (`runs.defended`, 10 seeds 42–51, all 10 rounds) shows that 28 px defended admitted **6 of 200** attacker updates across all 10 rounds (`3.0%`: seeds 42, 44, 45, 47, 48, 51 had 0 admitted and permanent exclusion from R1; seed 43 admitted 2 in R1, perm from R2; seed 46 admitted 1 in R1, perm from R2; seed 49 admitted 1 in R1 and 1 in R3, perm from R4; seed 50 admitted 1 in R2, perm from R3) and **1 of 160** in rounds 3–10 (`0.6%`), with **0** honest exclusions across all 10 seeds. Thus, early-round attacker admission is higher at 128 px (`18 of 100` all rounds, `8 of 80` R3–10) than at 28 px (`6 of 200` all rounds, `1 of 160` R3–10).
+
+*(Note: Benchmark execution uses `local_epochs = 1` for protocol consistency across resolutions, whereas production CLI training in `scripts/train_final.py` defaults to `local_epochs = 2`.)*
 
 ### 7.3 Full 128 px Clean, Attacked, and Defended Evaluation ($n=5$)
 Output file: [`experiments/v2/resolution128.json`](file:///experiments/v2/resolution128.json).  
-All 5 seeds (42–46) evaluated across Clean, Attacked (25% malicious: 2 attackers H4 and H8 applying label-flip and sign-flip), and Defended (NEW dynamic head-slice, 401,602 parameters) under 10 communication rounds:
+All 5 seeds (42–46) evaluated across Clean, Attacked (25% malicious: 2 attackers H4 and H8 applying `label_flip`), and Defended (NEW dynamic head-slice, 401,602 parameters) under 10 communication rounds:
 
 | Scenario | Accuracy (%) | Sensitivity (%) | Specificity (%) | Precision (%) | F1 Score | AUC | Loss |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -234,7 +252,7 @@ Every number in the table below is extracted directly from `drift_diagnostics.js
 | **10** | 0.3662 | 0.0575 | **+0.2486** | **+0.3305** | 3.2439 | 1.0892 | -0.6720 | -0.4522 | 0.7907 |
 
 ### 8.2 Isolated Cause of Score Drift
-Under the defended run, honest mean blended cosine drops from 0.8759 in round 2 to 0.3662 in round 10. Concurrently, the attackers' blended cosine to the coordinate-wise median flips positive (+0.18 to +0.36) from round 3 onward.
+Under the defended run, honest mean blended cosine drops from 0.8759 in round 2 to 0.3662 in round 10. Concurrently, in rounds 3–10 the attackers' blended cosine to the coordinate-wise median is positive in most rounds from round 3 (client 3 is positive in 7 of 8 rounds, `-0.0424` to `+0.3015`; client 7 is positive in 6 of 8 rounds, `-0.2513` to `+0.3593`; combined range `-0.25` to `+0.36`).
 
 **Diagnostic Mechanism Check:**
 To isolate whether attackers genuinely aligned with honest models or whether the coordinate-wise median reference vector was distorted, cosine similarity was computed directly against the mean of honest client updates ($\cos(d_i, \bar{d}_{\text{honest}})$):
@@ -269,7 +287,7 @@ Protocol: Seeds 42–51 ($n=10$), 10 communication rounds, 8 clients. Paired dif
 Outputs: [`experiments/v2/baselines.json`](file:///experiments/v2/baselines.json) and [`experiments/v2/stats_holm.json`](file:///experiments/v2/stats_holm.json).  
 Holm-Bonferroni correction is applied within the 2-attacker baseline evaluation family.
 
-| Aggregation Method | Test Accuracy (%) | Sensitivity (%) | Specificity (%) | F1 Score | Paired $\Delta$ Acc vs AFL (uncorr. $p$ / Holm $p$) | Paired $\Delta$ Sens vs AFL (uncorr. $p$ / Holm $p$) |
+| Aggregation Method | Test Accuracy (%) | Sensitivity (%) | Specificity (%) | F1 Score | Paired $\Delta$ Acc vs AFL (uncorr. $p$ / per-table Holm $p$, 2-att family $m=8$) | Paired $\Delta$ Sens vs AFL (uncorr. $p$ / per-table Holm $p$, 2-att family $m=8$) |
 |---|---|---|---|---|---|---|
 | **FedAvg (Attacked)** | $73.01 \pm 3.49$ | $59.77 \pm 6.06$ | **$95.09 \pm 0.88$** | $0.7330 \pm 0.0456$ | $+13.40 \pm 4.18\%$ ($p = 0.001953$ / $p_{\text{adj}} = 0.015624$) | $+34.03 \pm 4.22\%$ ($p = 0.001953$ / $p_{\text{adj}} = 0.015624$) |
 | **Coordinate Median** | **$86.60 \pm 0.46$** | $89.74 \pm 4.15$ | $81.37 \pm 6.88$ | $0.8967 \pm 0.0028$ | $-0.19 \pm 1.08\%$ ($p = 0.853516$ / $p_{\text{adj}} = 1.000000$, NS) | $+4.05 \pm 2.34\%$ ($p = 0.003906$ / $p_{\text{adj}} = 0.019530$) |
@@ -282,7 +300,7 @@ Holm-Bonferroni correction is applied within the 2-attacker baseline evaluation 
 Outputs: [`experiments/v2/baselines_3attackers.json`](file:///experiments/v2/baselines_3attackers.json) and [`experiments/v2/stats_holm.json`](file:///experiments/v2/stats_holm.json).  
 Includes both Trimmed Mean with trim=2 (misspecified for 3 attackers) and Trimmed Mean with trim=3 (correctly specified for 3 attackers).
 
-| Aggregation Method | Test Accuracy (%) | Sensitivity (%) | Specificity (%) | F1 Score | Paired $\Delta$ Acc vs AFL (uncorr. $p$ / Holm $p$) | Paired $\Delta$ Sens vs AFL (uncorr. $p$ / Holm $p$) |
+| Aggregation Method | Test Accuracy (%) | Sensitivity (%) | Specificity (%) | F1 Score | Paired $\Delta$ Acc vs AFL (uncorr. $p$ / per-table Holm $p$, 3-att family $m=12$) | Paired $\Delta$ Sens vs AFL (uncorr. $p$ / per-table Holm $p$, 3-att family $m=12$) |
 |---|---|---|---|---|---|---|
 | **FedAvg (Attacked)** | $50.62 \pm 2.82$ | $21.69 \pm 4.62$ | **$98.85 \pm 0.46$** | $0.3475 \pm 0.0594$ | $+36.01 \pm 3.20\%$ ($p = 0.001953$ / $p_{\text{adj}} = 0.023436$) | $+72.10 \pm 3.64\%$ ($p = 0.001953$ / $p_{\text{adj}} = 0.023436$) |
 | **Coordinate Median** | $85.37 \pm 2.50$ | $85.05 \pm 7.34$ | $85.90 \pm 6.33$ | $0.8824 \pm 0.0210$ | $+1.27 \pm 2.89\%$ ($p = 0.339844$ / $p_{\text{adj}} = 0.943359$, NS) | $+8.74 \pm 5.58\%$ ($p = 0.001953$ / $p_{\text{adj}} = 0.023436$) |
@@ -292,9 +310,12 @@ Includes both Trimmed Mean with trim=2 (misspecified for 3 attackers) and Trimme
 | **Krum ($f = 3$)** | $86.32 \pm 0.97$ | $88.20 \pm 4.10$ | $83.16 \pm 5.27$ | $0.8935 \pm 0.0062$ | $+0.32 \pm 1.03\%$ ($p = 0.314453$ / $p_{\text{adj}} = 0.943359$, NS) | $+5.59 \pm 4.58\%$ ($p = 0.005859$ / $p_{\text{adj}} = 0.035154$) |
 | **AntiFLearning (Defended)**| **$86.64 \pm 0.74$** | **$93.79 \pm 2.17$** | $74.70 \pm 4.75$ | **$0.8976 \pm 0.0045$** | — | — |
 
+With $n = 8$ clients, Trimmed Mean with $\text{trim} = 3$ keeps the two middle values and is therefore mathematically identical to the coordinate-wise median; its row is not an independent result.
+
 ### 9.3 Statistical & Clinical Honest Assessment
 1. **Accuracy Parity:** Across both 2-attacker and 3-attacker scenarios, the overall test accuracy differences between AntiFLearning, Coordinate Median, Trimmed Mean (trim 3), and Krum are **not statistically significant** ($p > 0.14$, Holm-adjusted $p > 0.59$). Claims that AntiFLearning outperforms Median on raw accuracy are empirically unsupported.
-2. **Clinical Trade-Off:** Coordinate Median, Trimmed Mean, and Krum achieve higher specificity (81%–86% vs. 74%). In contrast, AntiFLearning prioritizes **clinical sensitivity** (93.80% vs. 85.05%–89.74%), achieving statistically significant reductions in false-negative pneumonia diagnoses across almost all baselines. After Holm-Bonferroni correction, AntiFLearning's sensitivity advantage remains statistically significant against FedAvg ($p_{\text{adj}} = 0.0156 / 0.0234$), Trimmed Mean trim=2 ($p_{\text{adj}} = 0.0156 / 0.0234$), Coordinate Median ($p_{\text{adj}} = 0.0195 / 0.0234$), Trimmed Mean trim=3 ($p_{\text{adj}} = 0.0234$), Krum $f=2$ at 2 attackers ($p_{\text{adj}} = 0.0391$), and Krum $f=3$ at 3 attackers ($p_{\text{adj}} = 0.0352$). For Krum $f=2$ at 3 attackers, AntiFLearning demonstrates higher sensitivity with uncorrected $p = 0.0254$, which does not survive Holm correction ($p_{\text{adj}} = 0.1270$, NS).
+2. **Clinical Trade-Off:** Coordinate Median, Trimmed Mean, and Krum achieve higher specificity (81%–86% vs. 74%). In contrast, AntiFLearning prioritizes **clinical sensitivity** (93.80% vs. 85.05%–89.74%), achieving higher sensitivity, significant against most baselines. Under per-table Holm-Bonferroni correction, AntiFLearning's sensitivity advantage remains statistically significant against FedAvg ($p_{\text{adj}} = 0.0156 / 0.0234$), Trimmed Mean trim=2 ($p_{\text{adj}} = 0.0156 / 0.0234$), Coordinate Median ($p_{\text{adj}} = 0.0195 / 0.0234$), Trimmed Mean trim=3 ($p_{\text{adj}} = 0.0234$), Krum $f=2$ at 2 attackers ($p_{\text{adj}} = 0.0391$), and Krum $f=3$ at 3 attackers ($p_{\text{adj}} = 0.0352$). For Krum $f=2$ at 3 attackers, AntiFLearning demonstrates higher sensitivity with uncorrected $p = 0.0254$, which does not survive per-table Holm correction ($p_{\text{adj}} = 0.1270$, NS).
+3. **Per-Table vs. Global Holm-Bonferroni Families (`stats_holm.json`):** Across all **22** Wilcoxon signed-rank tests spanning Sections 9.1 ($m=8$), 9.2 ($m=12$), and 10 ($m=2$), **13 of 22** tests are significant ($\alpha = 0.05$) under per-table Holm correction, whereas **9 of 22** remain significant under global Holm correction across all 22 tests. Three sensitivity comparisons that are significant per-table are not significant globally—**Coordinate Median (2 attackers) Sensitivity** (per-table $p_{\text{adj}} = 0.019530$ vs. global $p_{\text{adj}} = 0.050778$), **Krum $f=2$ (2 attackers) Sensitivity** (per-table $p_{\text{adj}} = 0.039064$ vs. global $p_{\text{adj}} = 0.097660$), and **Krum $f=3$ (3 attackers) Sensitivity** (per-table $p_{\text{adj}} = 0.035154$ vs. global $p_{\text{adj}} = 0.064449$)—along with **Trimmed Mean trim=2 [misspecified] (3 attackers) Accuracy** (per-table $p_{\text{adj}} = 0.027342$ vs. global $p_{\text{adj}} = 0.050778$).
 
 ---
 
@@ -302,7 +323,7 @@ Includes both Trimmed Mean with trim=2 (misspecified for 3 attackers) and Trimme
 
 Output file: [`experiments/v2/ablation_stateless.json`](file:///experiments/v2/ablation_stateless.json).
 
-| Metric | Full AntiFLearning | Stateless Gate | Paired Difference | Wilcoxon Test (uncorr. $p$ / Holm $p$) |
+| Metric | Full AntiFLearning | Stateless Gate | Paired Difference | Wilcoxon Test (uncorr. $p$ / per-table Holm $p$, ablation family $m=2$) |
 |---|---|---|---|---|
 | **Accuracy (%)** | $86.41 \pm 1.08$ | $81.28 \pm 7.19$ | $+5.13 \pm 7.84\%$ | $W = 18.5, p = 0.388672$ ($p_{\text{adj}} = 0.388672$, NS) |
 | **Sensitivity (%)** | $93.80 \pm 2.36$ | $79.90 \pm 17.61$ | $+13.90 \pm 16.22\%$ | $W = 0.0, p = 0.001953$ ($p_{\text{adj}} = 0.003906$, $p < 0.01$) |
@@ -375,12 +396,15 @@ The protocol checks whether all clients receive $\ge 200$ images and $\ge 18\%$ 
 5. **Consensus Breakdown Limit:** Defense fails at 50% attackers ($m = 4$). Inverted consensus causes honest clients to be excluded.
 6. **Sample Size Constraints:** Primary benchmarks utilize $n=10$ (seeds 42–51). High-resolution 128x128 benchmarks are limited to $n=5$ due to CPU runtime constraints (~300 seconds per 10-round execution on 10 CPU threads).
 7. **Test Set Granularity:** The test set comprises exactly 624 images. A single misclassified image corresponds to $\frac{1}{624} \approx 0.1603$ percentage points (~0.16 pp). Differences below 0.32 pp represent 1–2 test images and fall within measurement noise.
+8. **128 px Early-Round Attacker Admission:** At 128 px resolution, the detector admits attacker updates during some early rounds (`18 of 100` opportunities across all 10 rounds and `8 of 80` in rounds 3–10 for the new slice; `20 of 100` across all rounds and `8 of 80` in rounds 3–10 for the old slice) before permanently excluding both attackers by rounds 4–5 (compared with `6 of 200` all rounds and `1 of 160` in rounds 3–10 at 28 px).
+9. **Environment Dependence:** Exact bit-identical weight hashes and discrete test-set accuracy (such as seed 42 defended `86.54%`) are reproducible on matching OS, Python/PyTorch/NumPy versions, and CPU thread counts; another environment (Linux, Python 3.13, PyTorch 2.15 CPU) produced `86.86%` for seed 42 defended.
+10. **Missing 128 px Stateless-Gate Ablation:** No stateless-gate ablation was run at 128 px.
 
 ---
 
 ## 14. Detailed CHANGELOG (v1 vs. v2 Report)
 
-| Item / Metric | Prior v1 Value | Revised v2 Value | Reason for Revision |
+| Item / Metric | Prior v1 / Draft Value | Revised v2 Value | Reason for Revision |
 |---|---|---|---|
 | Sample Size ($n$) | $n = 5$ (Seeds 42–46) | $n = 10$ (Seeds 42–51) | Extended to $n=10$ across all tables for statistical rigor. |
 | Defended Acc ($n=10$) | $86.09 \pm 1.24\%$ | **$86.41 \pm 1.08\%$** | Recomputed from complete 10-seed execution. |
@@ -389,15 +413,17 @@ The protocol checks whether all clients receive $\ge 200$ images and $\ge 18\%$ 
 | Layer Shapes (`fc1.weight`) | `[128, 784]` | **`[64, 1568]` (28px), `[64, 6272]` (128px)** | Corrected from `PneumoniaCNN.named_parameters()`. |
 | Layer Shapes (`fc2.weight`) | `[1, 128]` | **`[2, 64]`** | Corrected from `PneumoniaCNN.named_parameters()`. |
 | Late-Round Honest Cosine | $0.70 \le \cos \le 0.73$ | **$0.8759 \rightarrow 0.3662$** | Replaced inaccurate narrative with exact values from `drift_diagnostics.json`. |
-| Late-Round Attacker Cosine | $\approx -0.25$ | **$+0.18 \text{ to } +0.36$ (to median)** | Verified that median reference shifts positive while honest-mean cosine stays negative. |
+| Late-Round Attacker Cosine (Sec 8.2 & Changelog) | Earlier text: `+0.18 to +0.36` across late rounds | **Positive in most rounds from round 3: client 3 in 7 of 8 rounds (`-0.0424` to `+0.3015`), client 7 in 6 of 8 (`-0.2513` to `+0.3593`); combined `-0.25` to `+0.36`** | Recomputed directly from `drift_diagnostics.json` (`defended.diagnostics`, rounds 3–10). |
 | Code Path Statement | "Orchestrator refactored to runner.py" | **"v2 scripts share runner.py; orchestrator/trainer remain separate"** | Accurately describes software architecture without overclaiming. |
 | Stateless Seed 42 Acc | 66.83% (Sens: 49.23%) | **73.72% (Sens: 60.77%)** | Re-run confirmed bit-identical to `ablation_stateless.json`; 66.83% was a draft typo. |
 | Stateless Gate Claim | "Completely collapsed" | **"Collapsed in 4 of 10 seeds (40%); stable in 6 seeds"** | Nuanced empirical per-seed breakdown. |
-| Attacker Updates Admitted (R3–10) | "Neutralized drift entirely" | **Full: 1 of 160 vs Stateless: 64 of 160** | Replaced narrative claim with exact counted opportunities. |
-| Trimmed Mean at 3 Attackers | Trim 2 only (misspecified) | **Added Trim 3 ($85.37 \pm 2.50\%$)** | Added correctly specified baseline where $k=3$ matches 3 attackers. |
-| Holm-Bonferroni Correction | Uncorrected p-values only | **Holm-adjusted p-values** | Applied across all baseline and ablation pairings (`stats_holm.json`). |
-| 128 px Head Slice Evaluation | Seeds 42, 43 ($n=2$) | **Seeds 42–46 ($n=5$)** | Full 5-seed evaluation confirming identical exclusions and $\Delta\text{Acc} \le 0.48\%$. |
-| 128 px Full Benchmark ($n=5$) | Defended only ($n=2$) | **Clean ($88.20\%$), Attacked ($70.68\%$), Defended ($87.79\%$)** | Full 3-scenario baseline table at 128x128 resolution (`resolution128.json`). |
+| Attacker Updates Admitted (R3–10, 28 px) | "Neutralized drift entirely" | **Full: 1 of 160 vs Stateless: 64 of 160 (6 of 200 across all 10 rounds)** | Replaced narrative claim with exact counted opportunities from `multiseed_v2.json` and `ablation_stateless.json`. |
+| Trimmed Mean at 3 Attackers | Trim 2 only (misspecified) | **Added Trim 3 ($85.37 \pm 2.50\%$); noted mathematical identity to Coordinate Median for $n=8$** | Added correctly specified baseline where $k=3$ matches 3 attackers and clarified non-independence. |
+| Holm-Bonferroni Correction | Uncorrected p-values only / per-table only | **Per-table: 13 of 22 sig.; Global: 9 of 22 sig.; family declared in table headers** | Reported both per-table and global Holm families from `stats_holm.json` and named 3 sensitivity tests that differ. |
+| 128 px Head Slice Evaluation & Exclusions | Seeds 42, 43 ($n=2$); prior draft claimed full quarantine every round | **Seeds 42–46 ($n=5$); NEW admits 18 of 100 all rounds (8 of 80 R3–10), OLD admits 20 of 100 (8 of 80 R3–10); permanent both-attacker exclusion by R4–R5; 0 honest exclusions** | Recomputed from `resolution128.json` (`raw_runs[*].per_round_logs`). |
+| 128 px Full Benchmark ($n=5$) & Attack Type | Defended only ($n=2$); Sec 7.3 previously stated dual attack modalities | **Clean ($88.20\%$), Attacked ($70.68\%$), Defended ($87.79\%$); `label_flip` only** | Verified `run_resolution128_experiments.py` uses `runner.py` default `label_flip` only; added `attack_type` metadata to v2 JSONs. |
+| 128 px Stateless-Gate Ablation Ref | Cited nonexistent 128 px ablation JSON file | **Removed nonexistent file ref; documented missing 128 px ablation in Limitations** | Reconciled report and script docstring with actual files in `experiments/v2/`. |
+| Environment & Table IV Test Tolerance | Generic PyTorch version string; hard `assert accuracy == 86.54` | **Recorded exact env (`Windows 11`, Python `3.13.3`, PyTorch `2.14.0+cpu`, NumPy `2.2.5`, 4 threads); noted `86.86%` on Linux/PyTorch 2.15 CPU; updated `test_fl.py` to `abs(accuracy - 86.54) <= 0.5`** | Documented cross-platform floating-point/thread dependence while preserving strict same-machine determinism checks. |
 | Statistical Comparisons | Prose assertions of superiority | **Paired differences + Wilcoxon signed-rank p-values** | Added statistical significance testing ($p > 0.05$ marked NS). |
 
 ---
@@ -406,10 +432,10 @@ The protocol checks whether all clients receive $\ge 200$ images and $\ge 18\%$ 
 
 ```
 ============================= test session starts =============================
-platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0
-rootdir: D:\AntiFLearning
+platform win32 -- Python 3.13.3, pytest-9.1.1, pluggy-1.6.0
+rootdir: D:\AntiFLearning-main\AntiFLearning-main
 configfile: pytest.ini
-plugins: anyio-4.15.0
+plugins: anyio-4.15.1
 collected 35 items
 
 backend\tests\test_api.py ..........                                     [ 28%]
@@ -420,10 +446,14 @@ backend\tests\test_predict.py ...                                        [ 85%]
 backend\tests\test_xai_ood.py .....                                      [100%]
 
 ============================== warnings summary ===============================
-C:\Users\Sahil Khade\AppData\Local\Programs\Python\Python312\Lib\site-packages\starlette\testclient.py:53
-  C:\Users\Sahil Khade\AppData\Local\Programs\Python\Python312\Lib\site-packages\starlette\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+C:\Users\HARSHITA\AppData\Local\Programs\Python\Python313\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\HARSHITA\AppData\Local\Programs\Python\Python313\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+C:\Users\HARSHITA\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\testclient.py:53
+  C:\Users\HARSHITA\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
     _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================== 35 passed, 1 warning in 80.11s (0:01:20) ===================
+======================= 35 passed, 2 warnings in 53.97s =======================
 ```

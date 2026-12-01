@@ -1,5 +1,6 @@
 {
-  "description": "Holm-Bonferroni adjusted p-values for all Wilcoxon signed-rank tests in Section 9 and Section 10",
+  "description": "Holm-Bonferroni adjusted p-values for all Wilcoxon signed-rank tests in Section 9 and Section 10 (attack_type: label_flip)",
+  "attack_type": "label_flip",
   "total_tests": 22,
   "tests": [
     {

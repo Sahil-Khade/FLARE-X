@@ -1,4 +1,6 @@
 {
+  "description": "Multi-seed benchmark v2 across clean, attacked, and defended scenarios for seeds 42-51 (n=10, 10 rounds, attack_type: label_flip)",
+  "attack_type": "label_flip",
   "seeds": [
     42,
     43,

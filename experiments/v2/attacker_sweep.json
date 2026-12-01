@@ -1,5 +1,6 @@
 {
-  "description": "Attacker-ratio sweep: defended performance with 1, 2, 3, 4 malicious clients out of 8 across seeds 42-51 (n=10)",
+  "description": "Attacker-ratio sweep: defended performance with 1, 2, 3, 4 malicious clients out of 8 across seeds 42-51 (n=10) (attack_type: label_flip)",
+  "attack_type": "label_flip",
   "seeds": [
     42,
     43,

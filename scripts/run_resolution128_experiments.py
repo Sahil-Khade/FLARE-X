@@ -10,9 +10,8 @@ Runs:
 
 2. Clean and Attacked scenarios at 128 px across seeds 42-46 (10 rounds).
    Saves complete benchmark to experiments/v2/resolution128.json.
-
-3. Stateless-gate ablation at 128 px (Full AntiFLearning vs Stateless Gate, seeds 42-46).
-   Saves to experiments/v2/resolution128_ablation.json.
+   (Note: the optional step-3 stateless-gate ablation helper was not executed in v2;
+   no 128 px ablation JSON exists.)
 
 Hyperparameters:
 - Uses batch_size=32, local_epochs=1, lr=0.001 (matching the 10-round benchmark standard in runner.py;
