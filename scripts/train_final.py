@@ -61,7 +61,7 @@ def main():
     malicious_ids = [3, 7] if attack_enabled else []
 
     print(f"================================================================")
-    print(f"AntiFLearning: Final Model Training (Resolution {args.size}x{args.size})")
+    print(f"FLARE-X: Final Model Training (Resolution {args.size}x{args.size})")
     print(f"Rounds: {args.rounds} | Patience: {args.patience} | Local Epochs: {args.local_epochs}")
     print(f"Attack: {'ON (Clients 3, 7 -> H4, H8)' if attack_enabled else 'OFF'} | Protection: {'ON' if protection_enabled else 'OFF'}")
     print(f"================================================================")

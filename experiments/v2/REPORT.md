@@ -1,6 +1,6 @@
-# AntiFLearning Reproducibility & Empirical Validation Report (v2)
+# FLARE-X Reproducibility & Empirical Validation Report (v2)
 
-**Repository:** `AntiFLearning` (`D:\AntiFLearning`)  
+**Repository:** `FLARE-X` (`D:\FLARE-X`)  
 **Date:** December 1, 2026  
 **Execution Environment:** Windows 11 (`Windows-11-10.0.26200-SP0`), Python `3.13.3`, PyTorch `2.14.0+cpu`, NumPy `2.2.5`, CPU Only (`torch.get_num_threads() = 4`) *(original v2 JSON benchmark artifacts generated on Windows 11 AMD64, Python 3.12.10, 10 CPU threads)*  
 **Status:** All P0 and P1 experimental requirements empirically verified and defensible.
@@ -25,11 +25,11 @@ Every metric, standard deviation, weights hash, parameter count, and p-value rep
 | Median Baseline Accuracy ($n=10$) | `experiments/v2/baselines.json` | `summary.median.accuracy.mean` | 86.60% $\pm$ 0.46% |
 | Trimmed Mean Baseline Accuracy ($n=10$) | `experiments/v2/baselines.json` | `summary.trimmed_mean.accuracy.mean` | 86.49% $\pm$ 0.49% |
 | Krum ($f=2$) Baseline Accuracy ($n=10$) | `experiments/v2/baselines.json` | `summary.krum.accuracy.mean` | 86.33% $\pm$ 1.34% |
-| AntiFLearning vs Median Acc Wilcoxon p-value | `experiments/v2/baselines.json` | `paired_differences_vs_antiflearning.antiflearning_minus_median.accuracy_wilcoxon.p_value` | 0.853516 (Holm $p_{\text{adj}} = 1.000$, NS) |
-| AntiFLearning vs Median Sens Wilcoxon p-value | `experiments/v2/baselines.json` | `paired_differences_vs_antiflearning.antiflearning_minus_median.sensitivity_wilcoxon.p_value` | 0.003906 (Holm $p_{\text{adj}} = 0.019530$, $p < 0.05$) |
+| FLARE-X vs Median Acc Wilcoxon p-value | `experiments/v2/baselines.json` | `paired_differences_vs_antiflearning.antiflearning_minus_median.accuracy_wilcoxon.p_value` | 0.853516 (Holm $p_{\text{adj}} = 1.000$, NS) |
+| FLARE-X vs Median Sens Wilcoxon p-value | `experiments/v2/baselines.json` | `paired_differences_vs_antiflearning.antiflearning_minus_median.sensitivity_wilcoxon.p_value` | 0.003906 (Holm $p_{\text{adj}} = 0.019530$, $p < 0.05$) |
 | Baselines at 3 Attackers: FedAvg Acc ($n=10$) | `experiments/v2/baselines_3attackers.json` | `summary.fedavg.accuracy.mean` | 50.62% $\pm$ 2.82% |
 | Baselines at 3 Attackers: Trimmed Mean (trim 3) Acc ($n=10$) | `experiments/v2/baselines_3attackers.json` | `summary.trimmed_mean_trim3.accuracy.mean` | 85.37% $\pm$ 2.50% |
-| Baselines at 3 Attackers: AntiFLearning Acc ($n=10$) | `experiments/v2/baselines_3attackers.json` | `summary.antiflearning.accuracy.mean` | 86.64% $\pm$ 0.74% |
+| Baselines at 3 Attackers: FLARE-X Acc ($n=10$) | `experiments/v2/baselines_3attackers.json` | `summary.antiflearning.accuracy.mean` | 86.64% $\pm$ 0.74% |
 | Baselines at 3 Attackers: AFL Sens ($n=10$) | `experiments/v2/baselines_3attackers.json` | `summary.antiflearning.sensitivity.mean` | 93.79% $\pm$ 2.17% |
 | Baselines at 3 Attackers: AFL vs Krum f=2 Sens | `experiments/v2/stats_holm.json` | `tests[17]` | uncorr. $p = 0.025391$, Holm $p_{\text{adj}} = 0.126955$ (NS) |
 | Stateless Gate Mean Acc ($n=10$) | `experiments/v2/ablation_stateless.json` | `summary.stateless_gate.accuracy.mean` | 81.28% $\pm$ 7.19% |
@@ -216,7 +216,7 @@ All 5 seeds (42–46) evaluated across Clean, Attacked (25% malicious: 2 attacke
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **Clean Baseline** | $88.20 \pm 1.48$ | $95.18 \pm 1.98$ | $76.58 \pm 6.72$ | $87.26 \pm 2.89$ | $0.9100 \pm 0.0089$ | $0.9288 \pm 0.0025$ | $0.5310 \pm 0.0555$ |
 | **Attacked (No Defense)** | $70.68 \pm 3.99$ | $55.85 \pm 6.80$ | $95.38 \pm 0.92$ | $95.29 \pm 0.56$ | $0.7022 \pm 0.0546$ | $0.9114 \pm 0.0072$ | $0.4399 \pm 0.0221$ |
-| **AntiFLearning Defended** | $87.79 \pm 0.68$ | $94.61 \pm 1.43$ | $76.41 \pm 4.05$ | $87.04 \pm 1.76$ | $0.9065 \pm 0.0037$ | $0.9243 \pm 0.0028$ | $0.5451 \pm 0.0745$ |
+| **FLARE-X Defended** | $87.79 \pm 0.68$ | $94.61 \pm 1.43$ | $76.41 \pm 4.05$ | $87.04 \pm 1.76$ | $0.9065 \pm 0.0037$ | $0.9243 \pm 0.0028$ | $0.5451 \pm 0.0745$ |
 
 **Per-Seed Breakdown at 128 px:**
 - **Seed 42:** Clean Acc 88.46% (Sens 93.85%) | Attacked Acc 66.03% (Sens 47.95%) | Defended Acc 88.78% (Sens 93.33%)
@@ -226,7 +226,7 @@ All 5 seeds (42–46) evaluated across Clean, Attacked (25% malicious: 2 attacke
 - **Seed 46:** Clean Acc 89.42% (Sens 93.08%) | Attacked Acc 72.92% (Sens 60.26%) | Defended Acc 87.66% (Sens 95.38%)
 
 **Analysis:**
-Under data poisoning at 128x128 resolution, unmitigated FedAvg suffers severe clinical performance degradation: clinical sensitivity collapses by $-39.33\%$ (from $95.18\%$ to $55.85\%$, missing over 44% of pneumonia cases). AntiFLearning recovers sensitivity to $94.61 \pm 1.43\%$ (within $0.57\%$ of the unpoisoned clean model) and test accuracy to $87.79 \pm 0.68\%$ (within $0.41\%$ of clean), while maintaining zero false exclusions of honest hospitals across all seeds.
+Under data poisoning at 128x128 resolution, unmitigated FedAvg suffers severe clinical performance degradation: clinical sensitivity collapses by $-39.33\%$ (from $95.18\%$ to $55.85\%$, missing over 44% of pneumonia cases). FLARE-X recovers sensitivity to $94.61 \pm 1.43\%$ (within $0.57\%$ of the unpoisoned clean model) and test accuracy to $87.79 \pm 0.68\%$ (within $0.41\%$ of clean), while maintaining zero false exclusions of honest hospitals across all seeds.
 
 ---
 
@@ -273,14 +273,14 @@ The measured fact remains that the attackers' cosine to the *honest mean* is str
 2. **Honest Gradient Shrinkage (Hypothesis, not isolated):** As the global model converges, honest gradient norms contract (from 1.8974 down to 0.86–1.08), while attacker update norms expand (from 2.17 to 3.24), increasing the relative angular influence of the poisoned updates on the median.
 
 ### 8.3 Reconciling Drift with Stateless-Gate Ablation
-This empirical finding explains why a stateless per-round threshold gate readmits poisoned models: after rounds 2–3, attackers' positive cosine to the coordinate-wise median falls inside the benign screening window. In the stateless ablation across 10 seeds, the stateless gate admitted **64 attacker updates in rounds 3–10 out of 160 opportunities** (10 seeds $\times$ 2 attackers $\times$ 8 rounds, 40.0%), resulting in severe accuracy drops in 4 of 10 seeds. By contrast, Full AntiFLearning's stateful trust decay and 2-strike quarantine admitted only **1 attacker update out of 160 opportunities** (0.6%, in seed 49 round 3), effectively maintaining robust performance across seeds.
+This empirical finding explains why a stateless per-round threshold gate readmits poisoned models: after rounds 2–3, attackers' positive cosine to the coordinate-wise median falls inside the benign screening window. In the stateless ablation across 10 seeds, the stateless gate admitted **64 attacker updates in rounds 3–10 out of 160 opportunities** (10 seeds $\times$ 2 attackers $\times$ 8 rounds, 40.0%), resulting in severe accuracy drops in 4 of 10 seeds. By contrast, Full FLARE-X's stateful trust decay and 2-strike quarantine admitted only **1 attacker update out of 160 opportunities** (0.6%, in seed 49 round 3), effectively maintaining robust performance across seeds.
 
 ---
 
 ## 9. Byzantine Robust Baselines Benchmarking ($n = 10$, Seeds 42–51)
 
 Outputs: [`experiments/v2/baselines.json`](file:///experiments/v2/baselines.json) (2 attackers) and [`experiments/v2/baselines_3attackers.json`](file:///experiments/v2/baselines_3attackers.json) (3 attackers).  
-Protocol: Seeds 42–51 ($n=10$), 10 communication rounds, 8 clients. Paired differences are calculated as $\Delta = \text{AntiFLearning} - \text{Baseline}$ per seed, evaluated via Wilcoxon signed-rank test.
+Protocol: Seeds 42–51 ($n=10$), 10 communication rounds, 8 clients. Paired differences are calculated as $\Delta = \text{FLARE-X} - \text{Baseline}$ per seed, evaluated via Wilcoxon signed-rank test.
 
 ### 9.1 Baselines at 2 Attackers (25.0% Poisoned Clients)
 
@@ -293,7 +293,7 @@ Holm-Bonferroni correction is applied within the 2-attacker baseline evaluation 
 | **Coordinate Median** | **$86.60 \pm 0.46$** | $89.74 \pm 4.15$ | $81.37 \pm 6.88$ | $0.8967 \pm 0.0028$ | $-0.19 \pm 1.08\%$ ($p = 0.853516$ / $p_{\text{adj}} = 1.000000$, NS) | $+4.05 \pm 2.34\%$ ($p = 0.003906$ / $p_{\text{adj}} = 0.019530$) |
 | **Trimmed Mean (trim 2)** | $86.49 \pm 0.49$ | $89.05 \pm 4.71$ | $82.22 \pm 7.00$ | $0.8954 \pm 0.0028$ | $-0.08 \pm 1.26\%$ ($p = 0.929688$ / $p_{\text{adj}} = 1.000000$, NS) | $+4.75 \pm 2.90\%$ ($p = 0.001953$ / $p_{\text{adj}} = 0.015624$) |
 | **Krum ($f = 2$)** | $86.33 \pm 1.34$ | $87.92 \pm 3.97$ | $83.67 \pm 6.72$ | $0.8936 \pm 0.0084$ | $+0.08 \pm 0.85\%$ ($p = 0.925781$ / $p_{\text{adj}} = 1.000000$, NS) | $+5.87 \pm 5.31\%$ ($p = 0.009766$ / $p_{\text{adj}} = 0.039064$) |
-| **AntiFLearning (Defended)**| $86.41 \pm 1.08$ | **$93.80 \pm 2.36$** | $74.10 \pm 5.98$ | $0.8962 \pm 0.0064$ | — | — |
+| **FLARE-X (Defended)**| $86.41 \pm 1.08$ | **$93.80 \pm 2.36$** | $74.10 \pm 5.98$ | $0.8962 \pm 0.0064$ | — | — |
 
 ### 9.2 Baselines at 3 Attackers (37.5% Poisoned Clients)
 
@@ -308,13 +308,13 @@ Includes both Trimmed Mean with trim=2 (misspecified for 3 attackers) and Trimme
 | **Trimmed Mean (trim 3)** *(fairness baseline)* | $85.37 \pm 2.50$ | $85.05 \pm 7.34$ | $85.90 \pm 6.33$ | $0.8824 \pm 0.0210$ | $+1.27 \pm 2.89\%$ ($p = 0.339844$ / $p_{\text{adj}} = 0.943359$, NS) | $+8.74 \pm 5.58\%$ ($p = 0.001953$ / $p_{\text{adj}} = 0.023436$) |
 | **Krum ($f = 2$)** | $85.42 \pm 2.64$ | $88.97 \pm 5.65$ | $79.49 \pm 13.20$ | $0.8845 \pm 0.0163$ | $+1.22 \pm 2.91\%$ ($p = 0.148438$ / $p_{\text{adj}} = 0.593752$, NS) | $+4.82 \pm 5.46\%$ ($p = 0.025391$ / $p_{\text{adj}} = 0.126955$, NS) |
 | **Krum ($f = 3$)** | $86.32 \pm 0.97$ | $88.20 \pm 4.10$ | $83.16 \pm 5.27$ | $0.8935 \pm 0.0062$ | $+0.32 \pm 1.03\%$ ($p = 0.314453$ / $p_{\text{adj}} = 0.943359$, NS) | $+5.59 \pm 4.58\%$ ($p = 0.005859$ / $p_{\text{adj}} = 0.035154$) |
-| **AntiFLearning (Defended)**| **$86.64 \pm 0.74$** | **$93.79 \pm 2.17$** | $74.70 \pm 4.75$ | **$0.8976 \pm 0.0045$** | — | — |
+| **FLARE-X (Defended)**| **$86.64 \pm 0.74$** | **$93.79 \pm 2.17$** | $74.70 \pm 4.75$ | **$0.8976 \pm 0.0045$** | — | — |
 
 With $n = 8$ clients, Trimmed Mean with $\text{trim} = 3$ keeps the two middle values and is therefore mathematically identical to the coordinate-wise median; its row is not an independent result.
 
 ### 9.3 Statistical & Clinical Honest Assessment
-1. **Accuracy Parity:** Across both 2-attacker and 3-attacker scenarios, the overall test accuracy differences between AntiFLearning, Coordinate Median, Trimmed Mean (trim 3), and Krum are **not statistically significant** ($p > 0.14$, Holm-adjusted $p > 0.59$). Claims that AntiFLearning outperforms Median on raw accuracy are empirically unsupported.
-2. **Clinical Trade-Off:** Coordinate Median, Trimmed Mean, and Krum achieve higher specificity (81%–86% vs. 74%). In contrast, AntiFLearning prioritizes **clinical sensitivity** (93.80% vs. 85.05%–89.74%), achieving higher sensitivity, significant against most baselines. Under per-table Holm-Bonferroni correction, AntiFLearning's sensitivity advantage remains statistically significant against FedAvg ($p_{\text{adj}} = 0.0156 / 0.0234$), Trimmed Mean trim=2 ($p_{\text{adj}} = 0.0156 / 0.0234$), Coordinate Median ($p_{\text{adj}} = 0.0195 / 0.0234$), Trimmed Mean trim=3 ($p_{\text{adj}} = 0.0234$), Krum $f=2$ at 2 attackers ($p_{\text{adj}} = 0.0391$), and Krum $f=3$ at 3 attackers ($p_{\text{adj}} = 0.0352$). For Krum $f=2$ at 3 attackers, AntiFLearning demonstrates higher sensitivity with uncorrected $p = 0.0254$, which does not survive per-table Holm correction ($p_{\text{adj}} = 0.1270$, NS).
+1. **Accuracy Parity:** Across both 2-attacker and 3-attacker scenarios, the overall test accuracy differences between FLARE-X, Coordinate Median, Trimmed Mean (trim 3), and Krum are **not statistically significant** ($p > 0.14$, Holm-adjusted $p > 0.59$). Claims that FLARE-X outperforms Median on raw accuracy are empirically unsupported.
+2. **Clinical Trade-Off:** Coordinate Median, Trimmed Mean, and Krum achieve higher specificity (81%–86% vs. 74%). In contrast, FLARE-X prioritizes **clinical sensitivity** (93.80% vs. 85.05%–89.74%), achieving higher sensitivity, significant against most baselines. Under per-table Holm-Bonferroni correction, FLARE-X's sensitivity advantage remains statistically significant against FedAvg ($p_{\text{adj}} = 0.0156 / 0.0234$), Trimmed Mean trim=2 ($p_{\text{adj}} = 0.0156 / 0.0234$), Coordinate Median ($p_{\text{adj}} = 0.0195 / 0.0234$), Trimmed Mean trim=3 ($p_{\text{adj}} = 0.0234$), Krum $f=2$ at 2 attackers ($p_{\text{adj}} = 0.0391$), and Krum $f=3$ at 3 attackers ($p_{\text{adj}} = 0.0352$). For Krum $f=2$ at 3 attackers, FLARE-X demonstrates higher sensitivity with uncorrected $p = 0.0254$, which does not survive per-table Holm correction ($p_{\text{adj}} = 0.1270$, NS).
 3. **Per-Table vs. Global Holm-Bonferroni Families (`stats_holm.json`):** Across all **22** Wilcoxon signed-rank tests spanning Sections 9.1 ($m=8$), 9.2 ($m=12$), and 10 ($m=2$), **13 of 22** tests are significant ($\alpha = 0.05$) under per-table Holm correction, whereas **9 of 22** remain significant under global Holm correction across all 22 tests. Three sensitivity comparisons that are significant per-table are not significant globally—**Coordinate Median (2 attackers) Sensitivity** (per-table $p_{\text{adj}} = 0.019530$ vs. global $p_{\text{adj}} = 0.050778$), **Krum $f=2$ (2 attackers) Sensitivity** (per-table $p_{\text{adj}} = 0.039064$ vs. global $p_{\text{adj}} = 0.097660$), and **Krum $f=3$ (3 attackers) Sensitivity** (per-table $p_{\text{adj}} = 0.035154$ vs. global $p_{\text{adj}} = 0.064449$)—along with **Trimmed Mean trim=2 [misspecified] (3 attackers) Accuracy** (per-table $p_{\text{adj}} = 0.027342$ vs. global $p_{\text{adj}} = 0.050778$).
 
 ---
@@ -323,7 +323,7 @@ With $n = 8$ clients, Trimmed Mean with $\text{trim} = 3$ keeps the two middle v
 
 Output file: [`experiments/v2/ablation_stateless.json`](file:///experiments/v2/ablation_stateless.json).
 
-| Metric | Full AntiFLearning | Stateless Gate | Paired Difference | Wilcoxon Test (uncorr. $p$ / per-table Holm $p$, ablation family $m=2$) |
+| Metric | Full FLARE-X | Stateless Gate | Paired Difference | Wilcoxon Test (uncorr. $p$ / per-table Holm $p$, ablation family $m=2$) |
 |---|---|---|---|---|
 | **Accuracy (%)** | $86.41 \pm 1.08$ | $81.28 \pm 7.19$ | $+5.13 \pm 7.84\%$ | $W = 18.5, p = 0.388672$ ($p_{\text{adj}} = 0.388672$, NS) |
 | **Sensitivity (%)** | $93.80 \pm 2.36$ | $79.90 \pm 17.61$ | $+13.90 \pm 16.22\%$ | $W = 0.0, p = 0.001953$ ($p_{\text{adj}} = 0.003906$, $p < 0.01$) |
@@ -338,7 +338,7 @@ The claim that stateless gating "completely collapsed" is an overclaim. Empirica
   - Seed 50: Acc dropped from 87.18% to **75.80%** (Sens from 94.62% to **64.10%**, 7 attacker updates admitted)
   - Seed 51: Acc dropped from 87.66% to **74.04%** (Sens from 93.08% to **61.28%**, 7 attacker updates admitted)
 - **Robust Performance (6 of 10 seeds, 60%):**
-  In seeds 43, 44, 46, 47, 48, and 49, the stateless gate performed comparably to Full AntiFLearning (Acc: 86.38%–86.86%). The candidate explanation (hypothesis, not isolated) is that benign non-IID client gradient dynamics in these seeds happened to keep attacker update angles outside the admission gate.
+  In seeds 43, 44, 46, 47, 48, and 49, the stateless gate performed comparably to Full FLARE-X (Acc: 86.38%–86.86%). The candidate explanation (hypothesis, not isolated) is that benign non-IID client gradient dynamics in these seeds happened to keep attacker update angles outside the admission gate.
 - **Conclusion:** Persistent quarantine eliminates the 40% catastrophic failure mode, admitting only 1 attacker update in rounds 3–10 out of 160 opportunities (0.6%), compared to 64 of 160 opportunities (40.0%) for the stateless gate.
 
 ---
@@ -383,7 +383,7 @@ In this benchmark, the Dirichlet partition seed varies with the run seed (`parti
 The protocol checks whether all clients receive $\ge 200$ images and $\ge 18\%$ of both Normal and Pneumonia samples:
 - **Floor Met:** Only seeds 42, 50, and 51 (3 of 10 seeds, 30%).
 - **Floor Violated:** Seeds 43, 44, 45, 46, 47, 48, and 49 (7 of 10 seeds, 70%).
-- **Observation:** Even when 70% of partition seeds breach the 18% class floor (where attacked accuracy degrades to **$66.55\% \pm 9.56\%$** and sensitivity to **$48.74\% \pm 16.37\%$**), AntiFLearning maintains **86.31% $\pm$ 1.21%** defended accuracy and **93.23% $\pm$ 3.00%** sensitivity, demonstrating that the defense remains effective under severe real-world non-IID label skew.
+- **Observation:** Even when 70% of partition seeds breach the 18% class floor (where attacked accuracy degrades to **$66.55\% \pm 9.56\%$** and sensitivity to **$48.74\% \pm 16.37\%$**), FLARE-X maintains **86.31% $\pm$ 1.21%** defended accuracy and **93.23% $\pm$ 3.00%** sensitivity, demonstrating that the defense remains effective under severe real-world non-IID label skew.
 
 ---
 

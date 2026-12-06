@@ -245,7 +245,7 @@ def compare_with_mock_run(ganache_records_path: Path) -> Dict:
 # ------------------------------------------------------------------ #
 async def main():
     log.info("=" * 60)
-    log.info("AntiFLearning Ganache Experiment")
+    log.info("FLARE-X Ganache Experiment")
     log.info("=" * 60)
 
     if not check_ganache():

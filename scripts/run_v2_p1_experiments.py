@@ -1,6 +1,6 @@
-"""Script to execute P1 empirical experiments for AntiFLearning:
+"""Script to execute P1 empirical experiments for FLARE-X:
 1. Stateless-gate ablation (Task 5):
-   Defended scenario, seeds 42-46, comparing full AntiFLearning vs stateless gate.
+   Defended scenario, seeds 42-46, comparing full FLARE-X vs stateless gate.
    Records per-round admissions, attacker updates admitted in rounds 3-10, acc/sens diff.
    Saves to experiments/v2/ablation_stateless.json.
 
@@ -56,12 +56,12 @@ def run_stateless_ablation(seeds: List[int], output_path: Path) -> Dict[str, Any
     print(" Running Task 5: Stateless-Gate Ablation (Seeds 42-46)")
     print("=" * 70)
 
-    # We run (a) Full AntiFLearning (persistent quarantine) and (b) Stateless gate (per-round threshold only)
+    # We run (a) Full FLARE-X (persistent quarantine) and (b) Stateless gate (per-round threshold only)
     full_runs = []
     stateless_runs = []
 
     for s in seeds:
-        print(f"--- Seed {s}: Full AntiFLearning ---")
+        print(f"--- Seed {s}: Full FLARE-X ---")
         res_full = run_fl_experiment(
             seed=s,
             scenario="defended",
@@ -190,7 +190,7 @@ def run_drift_diagnostics(output_json: Path, output_plot: Path):
         rounds = [d["round"] for d in defended_res["diagnostics"]]
 
         fig, axes = plt.subplots(2, 2, figsize=(14, 10), sharex=True)
-        fig.suptitle("AntiFLearning Drift Diagnostics (Seed 42: Defended vs Screening-Off)", fontsize=14, fontweight="bold")
+        fig.suptitle("FLARE-X Drift Diagnostics (Seed 42: Defended vs Screening-Off)", fontsize=14, fontweight="bold")
 
         # Function to extract series
         def extract_series(diag_list):

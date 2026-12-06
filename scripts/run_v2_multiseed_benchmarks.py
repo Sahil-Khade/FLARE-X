@@ -1,4 +1,4 @@
-"""Multi-seed benchmark v2 runner for AntiFLearning.
+"""Multi-seed benchmark v2 runner for FLARE-X.
 
 Runs:
 1. Standard Multi-Seed Benchmark across seeds 42-51 (n=10) for Clean, Attacked, Defended:
@@ -46,7 +46,7 @@ def run_benchmark_v2(seeds, rounds=10):
     all_runs = {sc: [] for sc in scenarios}
 
     print("==========================================================================")
-    print(f" AntiFLearning Multi-Seed Benchmark v2 (Seeds: {seeds}, Rounds: {rounds})")
+    print(f" FLARE-X Multi-Seed Benchmark v2 (Seeds: {seeds}, Rounds: {rounds})")
     print("==========================================================================\n")
 
     for sc in scenarios:
@@ -97,7 +97,7 @@ def run_partition_variant(seeds, rounds=10):
     partition_compliance = {}
 
     print("==========================================================================")
-    print(f" AntiFLearning Partition-Varying Benchmark (Seeds: {seeds})")
+    print(f" FLARE-X Partition-Varying Benchmark (Seeds: {seeds})")
     print("==========================================================================\n")
 
     for sc in scenarios:

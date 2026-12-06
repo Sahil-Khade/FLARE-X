@@ -493,9 +493,9 @@ export const App: React.FC = () => {
         color: 'var(--text-muted)',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <strong style={{ color: 'var(--text-secondary)' }}>AntiFLearning Architecture</strong>
+          <strong style={{ color: 'var(--text-secondary)' }}>FLARE-X Architecture</strong>
           <span>•</span>
-          <span>Zero-Trust Poisoning Defense & Blockchain Audit Logger for Healthcare</span>
+          <span>Poisoning Defense &amp; Blockchain Audit Logger for Healthcare</span>
         </div>
         <div>
           <span>MedMNIST Pneumonia (4,708 Train / 624 Test) · {blockchainMode === 'ganache' ? 'Ganache Local EVM' : 'Simulated SHA-256 Hash-Chain'} · PyTorch Grad-CAM</span>

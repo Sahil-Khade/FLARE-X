@@ -1,5 +1,5 @@
 {
-  "description": "Stateless gate ablation: Full AntiFLearning (persistent quarantine) vs Stateless Gate (per-round threshold only) across seeds 42-51 (n=10) (attack_type: label_flip)",
+  "description": "Stateless gate ablation: Full FLARE-X (persistent quarantine) vs Stateless Gate (per-round threshold only) across seeds 42-51 (n=10) (attack_type: label_flip)",
   "attack_type": "label_flip",
   "seeds": [
     42,

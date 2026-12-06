@@ -1,4 +1,4 @@
-# AntiFLearning: Project Assumptions & Design Decisions
+# FLARE-X: Project Assumptions & Design Decisions
 
 This document records the architectural assumptions, implementation interpretations, and design parameters established per the specification prompt.
 

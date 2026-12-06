@@ -1,4 +1,4 @@
-"""Task 4: 128 px experiments for AntiFLearning.
+"""Task 4: 128 px experiments for FLARE-X.
 
 Runs:
 1. Defended scenario at 128 px with:
@@ -145,7 +145,7 @@ def run_128px_experiments(seeds: List[int], output_json: Path, output_ablation_j
         summary_128["defended_old_head_slice_100546"][m] = compute_sample_stats([r[m] for r in defended_old_runs])
 
     output_data = {
-        "description": "AntiFLearning 128x128 resolution experiments across Clean, Attacked, Defended (New vs Old head slice) for seeds 42-46 (n=5, 10 rounds)",
+        "description": "FLARE-X 128x128 resolution experiments across Clean, Attacked, Defended (New vs Old head slice) for seeds 42-46 (n=5, 10 rounds)",
         "resolution": 128,
         "seeds": seeds,
         "rounds": 10,

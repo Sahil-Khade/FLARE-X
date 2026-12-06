@@ -57,7 +57,7 @@ s_def = extract_series(data["defended"]["diagnostics"])
 s_off = extract_series(data["screening_off"]["diagnostics"])
 
 fig, axes = plt.subplots(2, 2, figsize=(14, 10), sharex=True)
-fig.suptitle("AntiFLearning Drift Diagnostics (Seed 42: Defended vs Screening-Off)", fontsize=14, fontweight="bold")
+fig.suptitle("FLARE-X Drift Diagnostics (Seed 42: Defended vs Screening-Off)", fontsize=14, fontweight="bold")
 
 # Plot 1: Defended - Blended Cosine
 ax = axes[0, 0]

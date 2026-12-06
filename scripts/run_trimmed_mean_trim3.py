@@ -82,7 +82,7 @@ def main():
     for m in metrics_list:
         trim3_summary[m] = compute_sample_stats([r[m] for r in trim3_runs])
 
-    # Paired differences vs AntiFLearning
+    # Paired differences vs FLARE-X
     afl_runs = data["raw_runs"]["antiflearning"]
     acc_diffs = [round(afl["accuracy"] - tm["accuracy"], 2) for afl, tm in zip(afl_runs, trim3_runs)]
     sens_diffs = [round(afl["sensitivity"] - tm["sensitivity"], 2) for afl, tm in zip(afl_runs, trim3_runs)]

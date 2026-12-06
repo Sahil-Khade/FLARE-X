@@ -2,21 +2,21 @@
 
 Executes:
 1. baselines_3attackers.json:
-   - FedAvg, Coordinate-wise Median, Trimmed Mean (trim 2), Krum (f=2), Krum (f=3), AntiFLearning.
+   - FedAvg, Coordinate-wise Median, Trimmed Mean (trim 2), Krum (f=2), Krum (f=3), FLARE-X.
    - 3 attackers (CIDs [3, 6, 7]), Seeds 42-51 (n=10), 10 communication rounds.
-   - Paired per-seed differences (AntiFLearning minus each baseline) for accuracy and sensitivity.
+   - Paired per-seed differences (FLARE-X minus each baseline) for accuracy and sensitivity.
    - Wilcoxon signed-rank test p-values and statistics.
    - honest_clients_wrongly_excluded tracking.
 
 2. baselines.json (re-run at n=10, seeds 42-51):
-   - FedAvg (attacked), Coordinate-wise Median, Trimmed Mean (trim 2), Krum (f=2), AntiFLearning.
+   - FedAvg (attacked), Coordinate-wise Median, Trimmed Mean (trim 2), Krum (f=2), FLARE-X.
    - 2 attackers (CIDs [3, 7]), Seeds 42-51 (n=10), 10 communication rounds.
-   - Paired per-seed differences (AntiFLearning minus each baseline) for accuracy and sensitivity.
+   - Paired per-seed differences (FLARE-X minus each baseline) for accuracy and sensitivity.
    - Wilcoxon signed-rank test p-values and statistics.
    - honest_clients_wrongly_excluded tracking.
 
 3. ablation_stateless.json (re-run at n=10, seeds 42-51):
-   - Full AntiFLearning vs Stateless Gate.
+   - Full FLARE-X vs Stateless Gate.
    - 2 attackers (CIDs [3, 7]), Seeds 42-51 (n=10), 10 communication rounds.
    - Paired per-seed differences (Full minus Stateless) for accuracy and sensitivity with Wilcoxon p-value.
    - Attacker updates admitted in rounds 3-10.
@@ -152,7 +152,7 @@ def run_baselines_3attackers(seeds: List[int], output_path: Path) -> Dict[str, A
         runs_by_method["krum_f3"].append(res_kf3)
         print(f"  Krum (f=3)     -> Acc: {res_kf3['accuracy']:5.2f}% | Sens: {res_kf3['sensitivity']:5.2f}%")
 
-        # 6. AntiFLearning Defended
+        # 6. FLARE-X Defended
         res_afl = run_fl_experiment(
             seed=s,
             scenario="defended",
@@ -160,7 +160,7 @@ def run_baselines_3attackers(seeds: List[int], output_path: Path) -> Dict[str, A
             rounds=10,
         )
         runs_by_method["antiflearning"].append(res_afl)
-        print(f"  AntiFLearning  -> Acc: {res_afl['accuracy']:5.2f}% | Sens: {res_afl['sensitivity']:5.2f}% | Excl Honest: {res_afl['honest_clients_wrongly_excluded']}")
+        print(f"  FLARE-X        -> Acc: {res_afl['accuracy']:5.2f}% | Sens: {res_afl['sensitivity']:5.2f}% | Excl Honest: {res_afl['honest_clients_wrongly_excluded']}")
 
     # Compute summary stats
     metrics_list = ["accuracy", "sensitivity", "specificity", "precision", "f1", "auc", "loss"]
@@ -169,7 +169,7 @@ def run_baselines_3attackers(seeds: List[int], output_path: Path) -> Dict[str, A
         for metric in metrics_list:
             summary_stats[m][metric] = compute_sample_stats([r[metric] for r in runs_by_method[m]])
 
-    # Compute paired differences: AntiFLearning minus each baseline
+    # Compute paired differences: FLARE-X minus each baseline
     baseline_names = ["fedavg", "median", "trimmed_mean", "krum_f2", "krum_f3"]
     paired_differences = {}
     afl_runs = runs_by_method["antiflearning"]
@@ -204,7 +204,7 @@ def run_baselines_3attackers(seeds: List[int], output_path: Path) -> Dict[str, A
         }
 
     output_data = {
-        "description": "Byzantine robust baselines and AntiFLearning under 3 malicious clients (37.5%) across seeds 42-51 (n=10)",
+        "description": "Byzantine robust baselines and FLARE-X under 3 malicious clients (37.5%) across seeds 42-51 (n=10)",
         "seeds": seeds,
         "rounds": 10,
         "malicious_ids": malicious_ids,
@@ -276,7 +276,7 @@ def run_baselines_10seeds(seeds: List[int], output_path: Path) -> Dict[str, Any]
         runs_by_method["krum"].append(res_kru)
         print(f"  Krum (f=2)     -> Acc: {res_kru['accuracy']:5.2f}% | Sens: {res_kru['sensitivity']:5.2f}%")
 
-        # 5. AntiFLearning (defended)
+        # 5. FLARE-X (defended)
         res_afl = run_fl_experiment(
             seed=s,
             scenario="defended",
@@ -284,7 +284,7 @@ def run_baselines_10seeds(seeds: List[int], output_path: Path) -> Dict[str, Any]
             rounds=10,
         )
         runs_by_method["antiflearning"].append(res_afl)
-        print(f"  AntiFLearning  -> Acc: {res_afl['accuracy']:5.2f}% | Sens: {res_afl['sensitivity']:5.2f}% | Excl Honest: {res_afl['honest_clients_wrongly_excluded']}")
+        print(f"  FLARE-X        -> Acc: {res_afl['accuracy']:5.2f}% | Sens: {res_afl['sensitivity']:5.2f}% | Excl Honest: {res_afl['honest_clients_wrongly_excluded']}")
 
     # Compute summary stats
     metrics_list = ["accuracy", "sensitivity", "specificity", "precision", "f1", "auc", "loss"]
@@ -293,7 +293,7 @@ def run_baselines_10seeds(seeds: List[int], output_path: Path) -> Dict[str, Any]
         for metric in metrics_list:
             summary_stats[m][metric] = compute_sample_stats([r[metric] for r in runs_by_method[m]])
 
-    # Compute paired differences: AntiFLearning minus each baseline
+    # Compute paired differences: FLARE-X minus each baseline
     baseline_names = ["fedavg", "median", "trimmed_mean", "krum"]
     paired_differences = {}
     afl_runs = runs_by_method["antiflearning"]
@@ -328,7 +328,7 @@ def run_baselines_10seeds(seeds: List[int], output_path: Path) -> Dict[str, Any]
         }
 
     output_data = {
-        "description": "Byzantine robust baselines and AntiFLearning under 2 malicious clients (25%) across seeds 42-51 (n=10)",
+        "description": "Byzantine robust baselines and FLARE-X under 2 malicious clients (25%) across seeds 42-51 (n=10)",
         "seeds": seeds,
         "rounds": 10,
         "malicious_ids": malicious_ids,
@@ -434,7 +434,7 @@ def run_ablation_stateless_10seeds(seeds: List[int], output_path: Path) -> Dict[
     }
 
     output_data = {
-        "description": "Stateless gate ablation: Full AntiFLearning (persistent quarantine) vs Stateless Gate (per-round threshold only) across seeds 42-51 (n=10)",
+        "description": "Stateless gate ablation: Full FLARE-X (persistent quarantine) vs Stateless Gate (per-round threshold only) across seeds 42-51 (n=10)",
         "seeds": seeds,
         "rounds": 10,
         "summary": summary_stats,

@@ -1,4 +1,4 @@
-"""Determinism verification check for AntiFLearning.
+"""Determinism verification check for FLARE-X.
 
 Runs seed 42 twice for each scenario (clean, attacked, defended) and verifies:
 - Bit-identical final test metrics (Accuracy, Sensitivity, Specificity, Precision, F1, Loss, AUC)

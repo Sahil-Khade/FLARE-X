@@ -52,8 +52,8 @@ logging.basicConfig(
 logger = logging.getLogger("api")
 
 app = FastAPI(
-    title="Federated Healthcare Security API",
-    description="Zero-Trust Poisoning Defense & Blockchain Audit Logger for Healthcare Federated Learning",
+    title="FLARE-X Federated Healthcare Security API",
+    description="Poisoning Defense & Blockchain Audit Logger for Healthcare Federated Learning",
     version="2.0.0",
 )
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.19;
 
-/// @title AntiFLearning Audit Log Contract
+/// @title FLARE-X Audit Log Contract
 /// @notice Records fingerprints of federated learning contribution decisions.
 /// @dev Raw model weights and images are NEVER stored on-chain. Only hashes, round, hospitalId, and status code.
 contract AuditLog {

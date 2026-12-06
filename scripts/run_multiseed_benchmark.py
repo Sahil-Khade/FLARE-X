@@ -1,4 +1,4 @@
-"""Multi-Seed Evaluation Benchmark for AntiFLearning.
+"""Multi-Seed Evaluation Benchmark for FLARE-X.
 
 Runs 10 rounds across multiple seeds (e.g. 42, 43, 44, 45, 46) for Clean, Attacked,
 and Defended scenarios, producing Mean ± Std metrics for the IEEE research paper.
@@ -115,7 +115,7 @@ def main():
     all_results = {sc: [] for sc in scenarios}
 
     print("======================================================================")
-    print(f" AntiFLearning Multi-Seed Benchmark (Seeds: {args.seeds}, Rounds: {args.rounds})")
+    print(f" FLARE-X Multi-Seed Benchmark (Seeds: {args.seeds}, Rounds: {args.rounds})")
     print("======================================================================\n")
 
     for sc in scenarios:
@@ -169,7 +169,7 @@ def main():
     print(f" FINAL MULTI-SEED RESULTS (Mean ± Std over {len(args.seeds)} seeds: {args.seeds})")
     print("======================================================================")
     print(
-        f"{'Metric':<18} | {'Clean Baseline':<18} | {'Attacked (No Defense)':<22} | {'Defended (AntiFLearning)':<22}"
+        f"{'Metric':<18} | {'Clean Baseline':<18} | {'Attacked (No Defense)':<22} | {'Defended (FLARE-X)':<22}"
     )
     print("-" * 88)
 

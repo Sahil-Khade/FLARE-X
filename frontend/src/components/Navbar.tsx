@@ -96,11 +96,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
               }}>
-                AntiFLearning
+                FLARE-X
               </span>
             </div>
             <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)', margin: 0 }}>
-              Zero-Trust Healthcare Federated Learning
+              Federated Healthcare Security &amp; Audit Platform
             </p>
           </div>
         </div>

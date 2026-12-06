@@ -1,8 +1,8 @@
-# AntiFLearning: Zero-Trust Federated Healthcare Security Prototype
+# FLARE-X: Federated Healthcare Security Prototype
 
 **Reproducible Federated Learning with Poisoning Attack Detection, Byzantine Robust Baselines, and Tamper-Evident Audit Logging for Healthcare.**
 
-AntiFLearning demonstrates a zero-trust federated learning architecture where 8 simulated hospital nodes collaboratively train a pneumonia classification CNN on pediatric chest radiographs (PneumoniaMNIST) without centralizing sensitive patient images. Compromised hospitals attempting data poisoning (label-flipping or sign-flipping) are detected via a head-weighted blended cosine rejection gate (`< -0.10` in warmup rounds 1–2, `< 0.00` from round 3+) with Median Absolute Deviation (MAD) robust Z-score telemetry and a strict 2-strike permanent exclusion policy. Every verification verdict and canonical SHA-256 record fingerprint is sealed into an audit ledger backed by a local Ganache EVM smart contract (`AuditLog.sol`), or a locally persisted cryptographic SHA-256 hash-chain fallback when Ganache is unavailable.
+FLARE-X demonstrates a robust federated learning architecture where 8 simulated hospital nodes collaboratively train a pneumonia classification CNN on pediatric chest radiographs (PneumoniaMNIST) without centralizing sensitive patient images. Compromised hospitals attempting data poisoning (label-flipping or sign-flipping) are detected via a head-weighted blended cosine rejection gate (`< -0.10` in warmup rounds 1–2, `< 0.00` from round 3+) with Median Absolute Deviation (MAD) robust Z-score telemetry and a strict 2-strike permanent exclusion policy. Every verification verdict and canonical SHA-256 record fingerprint is sealed into an audit ledger backed by a local Ganache EVM smart contract (`AuditLog.sol`), or a locally persisted cryptographic SHA-256 hash-chain fallback when Ganache is unavailable.
 
 ---
 
@@ -13,27 +13,29 @@ AntiFLearning demonstrates a zero-trust federated learning architecture where 8 
                       |       Central Federated Server          |
                       |   (Aggregation: FedAvg / Median /       |
                       |    Trimmed Mean / Krum)                 |
-                      +--------------------+--------------------+
-                                           |
-                    Global Weights w_t     |     Client Deltas Delta_w_i
-                                           v
-                  +------------------------+------------------------+
-                  |           PoisonDetector Defense Gate           |
-                  |  - Head-weighted Blended Cosine:                |
-                  |    0.70 * Cos(FC_head) + 0.30 * Cos(Full)       |
-                  |  - Warmup Threshold: blended_cos < -0.10        |
-                  |  - Operational Threshold: blended_cos < 0.00    |
-                  |  - 2-Strike Quarantine: Trust 100->70->40 (<50) |
-                  +------------------------+------------------------+
-                                           |
-               +---------------------------+---------------------------+
-               |                           |                           |
-               v                           v                           v
-     +-------------------+       +-------------------+       +-------------------+
-     | Honest Hospitals  |       | Honest Hospitals  |       | Poisoned Node H4  |
-     | H1-H3, H5-H7      |       | (Non-IID Dir α=2) |       | (25% Label Flip)  |
-     | Accepted (T=100)  |       | Accepted (T=100)  |       | Quarantined (T=40)|
-     +-------------------+       +-------------------+       +-------------------+
+                      +----+-------------------------------+----+
+                           |                               ^
+        Distribute w_t     |                               |  Trusted Updates
+        (Global Model)     |                               |  (Delta_w_i, n_i)
+                           v                               |
+    +------------------------------------------------------+---------------------+
+    |                     PoisonDetector Defense Gate                            |
+    |  - Coordinate-wise Median Reference Delta: Delta_w_med                     |
+    |  - Head-weighted Blended Cosine: 0.70 * Cos(FC_head) + 0.30 * Cos(Full)    |
+    |  - Rejection Gates: Warmup < -0.10, Operational < 0.00                    |
+    |  - 2-Strike Quarantine: Trust 100 -> 70 -> 40 (< 50 => Excluded)           |
+    |  - Audit Trail: Record Fingerprint SHA-256 -> Blockchain Ledger            |
+    +------------------------------+---------------------------------------------+
+                                   ^
+                                   | Client Updates (Delta_w_i)
+            +----------------------+----------------------+
+            |                                             |
+  +---------+---------+                         +---------+---------+
+  | Honest Hospitals  |                         | Compromised Node  |
+  | H1-H3, H5-H7      |                         | H4 / H8           |
+  | (Non-IID Dir α=2) |                         | (Label Flip / Sign|
+  | Admitted (T=100)  |                         | Quarantined (T<50)|
+  +-------------------+                         +-------------------+
 ```
 
 - **Federated Engine**: PyTorch FedAvg (no external heavyweight FL framework dependencies), enforcing a minimum quorum of 3 accepted clients across both interactive simulations (`orchestrator.py`) and reproducible CLI benchmarks (`backend/app/fl/runner.py`).
@@ -50,7 +52,7 @@ AntiFLearning demonstrates a zero-trust federated learning architecture where 8 
 ## Directory Structure
 
 ```
-D:\AntiFLearning\
+FLARE-X/
 ├── backend/
 │   ├── app/
 │   │   ├── blockchain/          # EVM Ganache smart contract client and SHA-256 mock ledger
@@ -64,17 +66,20 @@ D:\AntiFLearning\
 │   │   └── state.py             # Live telemetry state store
 │   └── tests/                   # Pytest automated test suite (blockchain, detector, FL, OOD, API)
 ├── experiments/
+│   ├── ganache_run/             # Local Ganache EVM simulation & latency benchmark
 │   ├── results/                 # Baseline simulation runs (clean, attacked, defended Table IV)
-│   ├── multiseed_benchmark.json # Legacy multi-seed benchmark
-│   └── v2/                      # Reproducible v2 benchmarks & empirical evidence (P0 & P1)
+│   └── v2/                      # Reproducible v2 benchmarks & empirical evidence (n=10)
 │       ├── determinism_check.json       # Bit-identical verification across scenarios (P0)
 │       ├── multiseed_v2.json            # 10-seed benchmark (n=10, seeds 42-51) with sample std (P0)
-│       ├── multiseed_v2_partition.json  # Partition-varying Dirichlet benchmark (seeds 42-46) (P0)
-│       ├── ablation_stateless.json      # Stateless gate vs persistent quarantine ablation (P1)
+│       ├── multiseed_v2_partition.json  # Partition-varying Dirichlet benchmark (n=10) (P0)
+│       ├── ablation_stateless.json      # Stateless gate vs persistent quarantine ablation (n=10) (P1)
 │       ├── drift_diagnostics.json       # Late-round update L2 norm and cosine drift telemetry (P1)
 │       ├── drift_diagnostics.png        # Visualization plot of honest vs attacker drift (P1)
-│       ├── baselines.json               # Byzantine baselines: Median, Trimmed Mean, Krum (P1)
-│       ├── attacker_sweep.json          # Malicious client ratio sweep: 1, 2, 3, 4 of 8 (P1)
+│       ├── baselines.json               # Byzantine baselines: Median, Trimmed Mean, Krum (n=10) (P1)
+│       ├── baselines_3attackers.json    # Byzantine baselines at 3 attackers with Wilcoxon tests (n=10)
+│       ├── attacker_sweep.json          # Malicious client ratio sweep: 1, 2, 3, 4 of 8 (n=10) (P1)
+│       ├── resolution128.json           # 128x128 resolution benchmark (n=5)
+│       ├── stats_holm.json              # Holm-Bonferroni corrected p-values across 22 Wilcoxon tests
 │       └── REPORT.md                    # Comprehensive empirical report & reproduction log
 ├── frontend/                    # Vite + React + TypeScript interactive UI
 ├── models/                      # Production model checkpoints (final_model_64, final_model_128)
@@ -105,8 +110,8 @@ D:\AntiFLearning\
 
 ```bash
 # Clone the repository
-git clone https://github.com/sahil-khade/AntiFLearning.git
-cd AntiFLearning
+git clone https://github.com/livestack404/FLARE-X.git
+cd FLARE-X
 
 # Create and activate virtual environment
 python -m venv .venv
@@ -138,7 +143,7 @@ Open `http://localhost:5173` or `http://localhost:3000` in your browser.
 ```bash
 npx ganache --database.dbPath ./ganache-db --wallet.deterministic --server.port 8545
 ```
-If Ganache is not running, AntiFLearning automatically falls back to its internal cryptographic SHA-256 hash-chain ledger.
+If Ganache is not running, FLARE-X automatically falls back to its internal cryptographic SHA-256 hash-chain ledger.
 
 ---
 
@@ -193,9 +198,9 @@ python scripts/run_v2_p1_experiments.py
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Clean Baseline** | **86.80% ± 0.46%** | 93.26% ± 2.11% | 76.03% ± 4.22% | 0.8982 ± 0.0029 | 0.9244 |
 | **Attacked (25% LF)** | **73.01% ± 3.49%** | 59.77% ± 6.06% | 95.09% ± 0.88% | 0.7330 ± 0.0456 | 0.9203 |
-| **AntiFLearning Defended** | **86.41% ± 1.08%** | **93.80% ± 2.36%** | **74.10% ± 5.98%** | **0.8962% ± 0.0064** | **0.9226** |
+| **FLARE-X Defended** | **86.41% ± 1.08%** | **93.80% ± 2.36%** | **74.10% ± 5.98%** | **0.8962% ± 0.0064** | **0.9226** |
 
-AntiFLearning successfully restores **99.55%** of clean baseline accuracy and **100.58%** of clean sensitivity under active Byzantine label-flipping attacks.
+FLARE-X successfully restores **99.55%** of clean baseline accuracy and **100.58%** of clean sensitivity under active Byzantine label-flipping attacks.
 
 ---
 

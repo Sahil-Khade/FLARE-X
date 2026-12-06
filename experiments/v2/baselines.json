@@ -1,5 +1,5 @@
 {
-  "description": "Byzantine robust baselines and AntiFLearning under 2 malicious clients (25%) across seeds 42-51 (n=10) (attack_type: label_flip)",
+  "description": "Byzantine robust baselines and FLARE-X under 2 malicious clients (25%) across seeds 42-51 (n=10) (attack_type: label_flip)",
   "attack_type": "label_flip",
   "seeds": [
     42,
