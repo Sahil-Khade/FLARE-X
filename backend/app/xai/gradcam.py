@@ -7,12 +7,10 @@ anatomical lung segmentation or clinical lesion localization.
 
 import base64
 import io
-import matplotlib.cm as cm
 import numpy as np
 import torch
 import torch.nn.functional as F
 from PIL import Image
-from typing import Tuple
 
 class GradCAM:
     def __init__(self, model: torch.nn.Module, target_layer: torch.nn.Module):
@@ -20,6 +18,7 @@ class GradCAM:
         self.target_layer = target_layer
         self.gradients = None
         self.activations = None
+        self._handles = []
         self._register_hooks()
 
     def _register_hooks(self):
@@ -29,8 +28,20 @@ class GradCAM:
         def backward_hook(module, grad_in, grad_out):
             self.gradients = grad_out[0].detach()
 
-        self.target_layer.register_forward_hook(forward_hook)
-        self.target_layer.register_full_backward_hook(backward_hook)
+        self._handles.append(self.target_layer.register_forward_hook(forward_hook))
+        self._handles.append(self.target_layer.register_full_backward_hook(backward_hook))
+
+    def remove_hooks(self):
+        """Detaches registered forward and backward hooks to prevent hook accumulation."""
+        for handle in self._handles:
+            handle.remove()
+        self._handles.clear()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        self.remove_hooks()
 
     def generate_cam(
         self,

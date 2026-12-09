@@ -88,7 +88,10 @@ export const CheckTable: React.FC<CheckTableProps> = ({
               const sim = isChecked && v && v.cosine_similarity !== undefined
                 ? v.cosine_similarity
                 : (isChecked && v && v.similarity !== undefined ? v.similarity : (c.similarity ?? 1.0));
-              const trust = isChecked && v && v.trust_after !== undefined ? v.trust_after : 100;
+              const trust =
+                isChecked && v && v.trust_after !== undefined
+                  ? v.trust_after
+                  : (c.trustScore ?? 100);
 
               return (
                 <tr

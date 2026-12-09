@@ -26,12 +26,10 @@ from fastapi import (
     UploadFile,
     File,
     Query,
-    BackgroundTasks,
 )
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, FileResponse, Response
+from fastapi.responses import FileResponse, Response
 import zipfile
-from PIL import Image
 import torch
 import torch.nn.functional as F
 import numpy as np
@@ -57,13 +55,16 @@ app = FastAPI(
     version="2.0.0",
 )
 
-# Enable CORS for Next.js and frontend dev servers
+_default_cors = "http://127.0.0.1:3000,http://localhost:3000,http://127.0.0.1:5173,http://localhost:5173"
+_cors_origins = [
+    o.strip() for o in os.getenv("CORS_ORIGINS", _default_cors).split(",") if o.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=_cors_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 # ---------------------------------------------------------------------------
@@ -81,7 +82,7 @@ def get_inference_model() -> Tuple[PneumoniaCNN, Dict]:
     if model_path is None or not model_path.exists():
         raise HTTPException(
             status_code=503,
-            detail="Model not loaded"
+            detail="Model not loaded. Train a checkpoint locally with: python scripts/train_final.py --size 128",
         )
 
     if _inference_model is None or _inference_model_path != model_path:
@@ -91,7 +92,7 @@ def get_inference_model() -> Tuple[PneumoniaCNN, Dict]:
                 raise ValueError(
                     f"Checkpoint metadata resolution {resolution!r} is missing or unsupported; expected one of {VALID_RESOLUTIONS}"
                 )
-            state_dict = torch.load(model_path, map_location="cpu")
+            state_dict = torch.load(model_path, map_location="cpu", weights_only=True)
             has_conv3 = "conv3.weight" in state_dict
             if has_conv3 != (resolution == 128):
                 raise ValueError(
@@ -109,7 +110,7 @@ def get_inference_model() -> Tuple[PneumoniaCNN, Dict]:
             logger.error(f"Failed to load checkpoint ({e})")
             raise HTTPException(
                 status_code=503,
-                detail="Model not loaded"
+                detail="Model not loaded. Train a checkpoint locally with: python scripts/train_final.py --size 128",
             )
 
     return _inference_model, _inference_meta
@@ -131,19 +132,19 @@ def reload_inference_model():
 async def websocket_endpoint(websocket: WebSocket):
     """Streams live federated training events, node statuses, detection verdicts, and blocks."""
     await training_state.connect_ws(websocket)
-    # Send immediate initial status sync
-    await websocket.send_json({
-        "type": "init",
-        "data": {
-            "is_running": training_state.is_running,
-            "is_paused": training_state.is_paused,
-            "current_round": training_state.current_round,
-            "total_rounds": training_state.total_rounds,
-            "current_scenario": training_state.current_scenario,
-            "blockchain_mode": orchestrator.blockchain.mode,
-        },
-    })
     try:
+        # Send immediate initial status sync inside try so early disconnect cleans up socket
+        await websocket.send_json({
+            "type": "init",
+            "data": {
+                "is_running": training_state.is_running,
+                "is_paused": training_state.is_paused,
+                "current_round": training_state.current_round,
+                "total_rounds": training_state.total_rounds,
+                "current_scenario": training_state.current_scenario,
+                "blockchain_mode": orchestrator.blockchain.mode,
+            },
+        })
         while True:
             # Keep connection alive and accept incoming ping/commands
             data = await websocket.receive_text()
@@ -156,13 +157,38 @@ async def websocket_endpoint(websocket: WebSocket):
                     training_state.resume()
                 elif cmd == "stop":
                     training_state.stop()
-            except Exception:
-                pass
+            except Exception as e:
+                logger.debug(f"Ignored invalid WS command payload: {e}")
     except WebSocketDisconnect:
         training_state.disconnect_ws(websocket)
     except Exception as e:
         logger.warning(f"WebSocket error: {e}")
         training_state.disconnect_ws(websocket)
+
+
+# ---------------------------------------------------------------------------
+# Health Check
+# ---------------------------------------------------------------------------
+@app.get("/health")
+@app.get("/api/health")
+async def health_check():
+    """Lightweight health check reporting API, model availability, and ledger mode."""
+    model_path, meta = config.get_selected_final_model()
+    model_ready = bool(model_path is not None and model_path.exists())
+    return {
+        "status": "ok",
+        "model_loaded": model_ready,
+        "inference_resolution": meta.get("resolution") if meta else None,
+        "blockchain_mode": orchestrator.blockchain.mode,
+    }
+
+
+def _on_sim_task_done(task: asyncio.Task):
+    if task.cancelled():
+        return
+    exc = task.exception()
+    if exc is not None:
+        logger.error(f"Background simulation task failed: {exc}", exc_info=exc)
 
 
 # ---------------------------------------------------------------------------
@@ -175,14 +201,21 @@ async def start_training(run_cfg: RunConfig):
     Returns 409 Conflict if a simulation is already in progress (even if paused).
     Stop or reset the current run before starting a new one.
     """
-    if training_state.is_running:
-        raise HTTPException(
-            status_code=409,
-            detail="A simulation is already in progress. POST /api/stop first, then /api/reset.",
-        )
+    async with training_state.sim_lock:
+        if training_state.is_running or (
+            training_state.active_task is not None and not training_state.active_task.done()
+        ):
+            raise HTTPException(
+                status_code=409,
+                detail="A simulation is already in progress. POST /api/stop first, then /api/reset.",
+            )
 
-    # Launch background simulation task
-    asyncio.create_task(orchestrator.run_simulation(run_cfg))
+        # Launch background simulation task
+        task = asyncio.create_task(orchestrator.run_simulation(run_cfg))
+        task.add_done_callback(_on_sim_task_done)
+        training_state.active_task = task
+        training_state.is_running = True
+
     return {
         "status": "started",
         "scenario": run_cfg.scenario,
@@ -234,13 +267,14 @@ async def reset_training():
     Returns 409 Conflict when a simulation is actively running (not paused).
     Use POST /api/stop first to terminate a running simulation safely.
     """
-    if training_state.is_running and not training_state.is_paused:
-        raise HTTPException(
-            status_code=409,
-            detail="Cannot reset while a simulation is actively running. POST /api/stop first.",
-        )
-    training_state.reset()
-    orchestrator.detector.reset()
+    async with training_state.sim_lock:
+        if training_state.is_running and not training_state.is_paused:
+            raise HTTPException(
+                status_code=409,
+                detail="Cannot reset while a simulation is actively running. POST /api/stop first.",
+            )
+        training_state.reset()
+        orchestrator.detector.reset()
     return {"status": "reset"}
 
 
@@ -406,19 +440,32 @@ async def download_samples_zip():
     return Response(
         content=zip_buffer.getvalue(),
         media_type="application/zip",
-        headers={"Content-Disposition": 'attachment; filename="anti-flearning-samples.zip"'},
+        headers={"Content-Disposition": 'attachment; filename="flare-x-samples.zip"'},
     )
 
 
 @app.post("/api/predict")
-async def predict_image(file: UploadFile = File(...)):
+async def predict_image(
+    file: UploadFile = File(...),
+    alpha: float = Query(0.5, ge=0.0, le=1.0),
+):
     """Runs input guardrails, PneumoniaCNN classification, and Grad-CAM generation."""
-    contents = await file.read()
-    return _process_prediction(contents)
+    contents = await file.read(config.MAX_UPLOAD_BYTES + 1)
+    if not contents:
+        raise HTTPException(status_code=400, detail="Uploaded file is empty.")
+    if len(contents) > config.MAX_UPLOAD_BYTES:
+        raise HTTPException(
+            status_code=413,
+            detail=f"Uploaded file exceeds maximum allowed size of {config.MAX_UPLOAD_BYTES // (1024 * 1024)} MB.",
+        )
+    return await asyncio.to_thread(_process_prediction, contents, alpha)
 
 
 @app.post("/api/predict/sample/{sample_id}")
-async def predict_preset_sample(sample_id: str):
+async def predict_preset_sample(
+    sample_id: str,
+    alpha: float = Query(0.5, ge=0.0, le=1.0),
+):
     """Runs inference directly on a sample image, returning prediction and true label from manifest."""
     target_path = None
     manifest_item = None
@@ -440,7 +487,9 @@ async def predict_preset_sample(sample_id: str):
             pass
 
     if target_path is None or not target_path.exists():
-        candidate = config.SAMPLES_DIR / (sample_id if sample_id.endswith(".png") else f"{sample_id}.png")
+        candidate = (config.SAMPLES_DIR / (sample_id if sample_id.endswith(".png") else f"{sample_id}.png")).resolve()
+        if not candidate.is_relative_to(config.SAMPLES_DIR.resolve()):
+            raise HTTPException(status_code=400, detail="Invalid sample identifier.")
         if candidate.exists():
             target_path = candidate
         else:
@@ -455,10 +504,13 @@ async def predict_preset_sample(sample_id: str):
     if target_path is None or not target_path.exists():
         raise HTTPException(status_code=404, detail="Sample not found.")
 
-    with open(target_path, "rb") as f:
-        contents = f.read()
+    try:
+        with open(target_path, "rb") as f:
+            contents = f.read()
+    except OSError as e:
+        raise HTTPException(status_code=500, detail="Failed to read sample image.") from e
 
-    result = _process_prediction(contents)
+    result = await asyncio.to_thread(_process_prediction, contents, alpha)
     if manifest_item is not None:
         result["sample_id"] = manifest_item.get("id")
         result["filename"] = manifest_item.get("filename")
@@ -470,7 +522,7 @@ async def predict_preset_sample(sample_id: str):
     return result
 
 
-def _process_prediction(image_bytes: bytes) -> Dict:
+def _process_prediction(image_bytes: bytes, heatmap_alpha: float = 0.5) -> Dict:
     """Core prediction pipeline with hard reject guardrails and soft uncertainty."""
     model, meta = get_inference_model()
     resolution = meta.get("resolution", 64) if meta else 64
@@ -496,15 +548,15 @@ def _process_prediction(image_bytes: bytes) -> Dict:
     pred_class = int(np.argmax(probs))
     confidence = float(probs[pred_class])
     label = "Pneumonia" if pred_class == 1 else "Normal"
-    # Soft: max probability < 0.70 returns an uncertain: true flag; the result is still returned
-    uncertain = bool(confidence < 0.70)
+    # Soft: max probability < config.CONFIDENCE_THRESHOLD (0.70) returns uncertain: true
+    uncertain = bool(confidence < config.CONFIDENCE_THRESHOLD)
 
     heatmap_b64 = None
     if config.XAI_ENABLED:
         try:
-            gradcam = GradCAM(model, model.get_last_conv_layer())
-            cam = gradcam.generate_cam(tensor, target_class=pred_class)
-            heatmap_b64 = gradcam.overlay_heatmap(cam, gray_img, alpha=0.5)
+            with GradCAM(model, model.get_last_conv_layer()) as gradcam:
+                cam = gradcam.generate_cam(tensor, target_class=pred_class)
+                heatmap_b64 = gradcam.overlay_heatmap(cam, gray_img, alpha=heatmap_alpha)
         except Exception as e:
             logger.warning(f"Grad-CAM generation failed: {e}")
 
@@ -559,6 +611,8 @@ async def get_results_summary():
 @app.get("/api/results/{scenario}/csv")
 async def get_scenario_csv(scenario: str):
     """Downloads per-round metrics as a CSV file."""
+    if scenario not in config.ALLOWED_SCENARIOS:
+        raise HTTPException(status_code=400, detail=f"Invalid scenario. Expected one of {config.ALLOWED_SCENARIOS}.")
     csv_file = config.RESULTS_DIR / scenario / "round_metrics.csv"
     if not csv_file.exists():
         raise HTTPException(status_code=404, detail="Metrics CSV not found for this scenario.")
@@ -572,11 +626,16 @@ async def get_scenario_csv(scenario: str):
 @app.get("/api/results/{scenario}/replay")
 async def get_scenario_replay(scenario: str):
     """Fetches full event sequence for frontend replay mode."""
+    if scenario not in config.ALLOWED_SCENARIOS:
+        raise HTTPException(status_code=400, detail=f"Invalid scenario. Expected one of {config.ALLOWED_SCENARIOS}.")
     log_file = config.RESULTS_DIR / scenario / "event_log.json"
     if not log_file.exists():
         raise HTTPException(status_code=404, detail="Event log not found for this scenario.")
-    with open(log_file, "r") as f:
-        events = json.load(f)
+    try:
+        with open(log_file, "r", encoding="utf-8") as f:
+            events = json.load(f)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail="Failed to parse event log.") from e
     return {"scenario": scenario, "total_events": len(events), "events": events}
 
 

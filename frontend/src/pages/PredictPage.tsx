@@ -26,21 +26,33 @@ interface ModelInfo {
 
 export const PredictPage: React.FC = () => {
   const [samples, setSamples] = useState<SampleImage[]>([]);
+  const [samplesLoading, setSamplesLoading] = useState(true);
+  const [samplesError, setSamplesError] = useState<string | null>(null);
   const [selectedSampleId, setSelectedSampleId] = useState<string | null>(null);
   const [uploadedImagePreview, setUploadedImagePreview] = useState<string | null>(null);
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
   const [prediction, setPrediction] = useState<PredictionResult | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [heatmapAlpha, setHeatmapAlpha] = useState(0.5);
   const [apiError, setApiError] = useState<string | null>(null);
+  const [apiErrorTitle, setApiErrorTitle] = useState<string>('Prediction Error');
   const [modelInfo, setModelInfo] = useState<ModelInfo | null>(null);
 
   useEffect(() => {
-    // Load sample benchmark images
+    setSamplesLoading(true);
+    setSamplesError(null);
     fetch('/api/samples')
-      .then((res) => res.json())
-      .then((data) => setSamples(data))
-      .catch((err) => console.error('Failed to load sample images', err));
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => setSamples(Array.isArray(data) ? data : []))
+      .catch((err) => {
+        console.error('Failed to load sample images', err);
+        setSamplesError('Could not load sample radiographs from backend.');
+      })
+      .finally(() => setSamplesLoading(false));
 
     // Load active model metadata (resolution, accuracy, specificity)
     fetch('/api/model-info')
@@ -52,35 +64,37 @@ export const PredictPage: React.FC = () => {
       .catch((err) => console.warn('Could not load /api/model-info:', err));
   }, []);
 
-  const handleSelectSample = async (sample: SampleImage) => {
-    setSelectedSampleId(sample.id);
-    setUploadedFile(null);
-    setUploadedImagePreview(sample.image_url ?? sample.image_data_url ?? null);
+  const runSamplePrediction = async (sampleId: string, alphaVal: number) => {
     setPrediction(null);
     setApiError(null);
     setIsLoading(true);
 
     try {
-      const res = await fetch(`/api/predict/sample/${sample.id}`, { method: 'POST' });
-      if (res.status === 503) {
-        const body = await res.json().catch(() => ({}));
-        setApiError(body.detail ?? 'Model not yet available (503). Training run is in progress — please wait and retry.');
+      const res = await fetch(`/api/predict/sample/${encodeURIComponent(sampleId)}?alpha=${alphaVal}`, { method: 'POST' });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setApiErrorTitle(res.status === 503 ? 'Model Unavailable' : 'Prediction Error');
+        setApiError(body.detail ?? `Prediction failed (HTTP ${res.status}).`);
         return;
       }
-      const data = await res.json();
-      setPrediction(data);
+      setPrediction(body);
     } catch (err) {
       console.error('Inference error', err);
+      setApiErrorTitle('Connection Error');
       setApiError('Network error — could not reach the inference server.');
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const handleSelectSample = async (sample: SampleImage) => {
+    setSelectedSampleId(sample.id);
+    setUploadedFile(null);
+    setUploadedImagePreview(sample.image_url ?? sample.image_data_url ?? null);
+    await runSamplePrediction(sample.id, heatmapAlpha);
+  };
 
+  const loadSelectedFile = (file: File) => {
     setSelectedSampleId(null);
     setUploadedFile(file);
     setPrediction(null);
@@ -93,8 +107,15 @@ export const PredictPage: React.FC = () => {
     reader.readAsDataURL(file);
   };
 
-  const handleAnalyzeUpload = async () => {
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    loadSelectedFile(file);
+  };
+
+  const handleAnalyzeUpload = async (alphaOverride?: number) => {
     if (!uploadedFile) return;
+    const alphaVal = alphaOverride ?? heatmapAlpha;
     setIsLoading(true);
     setPrediction(null);
     setApiError(null);
@@ -103,19 +124,20 @@ export const PredictPage: React.FC = () => {
     formData.append('file', uploadedFile);
 
     try {
-      const res = await fetch('/api/predict', {
+      const res = await fetch(`/api/predict?alpha=${alphaVal}`, {
         method: 'POST',
         body: formData,
       });
-      if (res.status === 503) {
-        const body = await res.json().catch(() => ({}));
-        setApiError(body.detail ?? 'Model not yet available (503). Training is still in progress.');
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setApiErrorTitle(res.status === 503 ? 'Model Unavailable' : 'Upload Error');
+        setApiError(body.detail ?? `Prediction failed (HTTP ${res.status}).`);
         return;
       }
-      const data = await res.json();
-      setPrediction(data);
+      setPrediction(body);
     } catch (err) {
       console.error('Upload analysis failed', err);
+      setApiErrorTitle('Connection Error');
       setApiError('Network error — could not reach the inference server.');
     } finally {
       setIsLoading(false);
@@ -161,7 +183,7 @@ export const PredictPage: React.FC = () => {
         }}>
           <AlertCircle size={20} style={{ flexShrink: 0, marginTop: '0.1rem' }} />
           <div>
-            <strong style={{ display: 'block', marginBottom: '0.2rem' }}>Model Unavailable</strong>
+            <strong style={{ display: 'block', marginBottom: '0.2rem' }}>{apiErrorTitle}</strong>
             {apiError}
           </div>
         </div>
@@ -194,8 +216,19 @@ export const PredictPage: React.FC = () => {
               Upload Patient Radiograph
             </h3>
             <label
+              onDragOver={(e) => {
+                e.preventDefault();
+                setIsDragging(true);
+              }}
+              onDragLeave={() => setIsDragging(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setIsDragging(false);
+                const dropped = e.dataTransfer.files?.[0];
+                if (dropped) loadSelectedFile(dropped);
+              }}
               style={{
-                border: '2px dashed var(--border-subtle)',
+                border: isDragging ? '2px dashed var(--cyan-primary)' : '2px dashed var(--border-subtle)',
                 borderRadius: '10px',
                 padding: '1.5rem',
                 display: 'flex',
@@ -204,8 +237,8 @@ export const PredictPage: React.FC = () => {
                 justifyContent: 'center',
                 gap: '0.5rem',
                 cursor: 'pointer',
-                background: 'rgba(11, 18, 32, 0.5)',
-                transition: 'border-color 0.2s ease',
+                background: isDragging ? 'rgba(6, 182, 212, 0.08)' : 'rgba(11, 18, 32, 0.5)',
+                transition: 'border-color 0.2s ease, background-color 0.2s ease',
               }}
             >
               <Upload size={24} color="var(--cyan-bright)" />
@@ -213,7 +246,7 @@ export const PredictPage: React.FC = () => {
                 Drag &amp; drop or click to browse
               </span>
               <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                Supports PNG, JPEG, DICOM-exported Grayscale
+                Supports PNG, JPEG, DICOM-exported Grayscale (max 10 MB)
               </span>
               <input type="file" accept="image/*" onChange={handleFileUpload} style={{ display: 'none' }} />
             </label>
@@ -223,7 +256,7 @@ export const PredictPage: React.FC = () => {
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                   Selected: <strong>{uploadedFile.name}</strong>
                 </span>
-                <button className="btn-primary" onClick={handleAnalyzeUpload} disabled={isLoading}>
+                <button className="btn-primary" onClick={() => handleAnalyzeUpload()} disabled={isLoading}>
                   {isLoading ? 'Analyzing...' : 'Run Analysis'}
                 </button>
               </div>
@@ -241,6 +274,19 @@ export const PredictPage: React.FC = () => {
               </span>
             </div>
 
+            {samplesLoading ? (
+              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', padding: '0.5rem 0' }}>
+                Loading benchmark samples...
+              </div>
+            ) : samplesError ? (
+              <div style={{ fontSize: '0.78rem', color: '#fbbf24', padding: '0.5rem 0' }}>
+                {samplesError}
+              </div>
+            ) : samples.length === 0 ? (
+              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', padding: '0.5rem 0' }}>
+                No sample images found on the backend.
+              </div>
+            ) : (
             <div
               style={{
                 display: 'flex',
@@ -303,6 +349,7 @@ export const PredictPage: React.FC = () => {
                 );
               })}
             </div>
+            )}
           </div>
 
           {/* Heatmap Alpha Slider */}
@@ -324,6 +371,18 @@ export const PredictPage: React.FC = () => {
               step={0.05}
               value={heatmapAlpha}
               onChange={(e) => setHeatmapAlpha(parseFloat(e.target.value))}
+              onPointerUp={() => {
+                if (prediction?.status === 'accepted') {
+                  if (selectedSampleId) runSamplePrediction(selectedSampleId, heatmapAlpha);
+                  else if (uploadedFile) handleAnalyzeUpload(heatmapAlpha);
+                }
+              }}
+              onKeyUp={() => {
+                if (prediction?.status === 'accepted') {
+                  if (selectedSampleId) runSamplePrediction(selectedSampleId, heatmapAlpha);
+                  else if (uploadedFile) handleAnalyzeUpload(heatmapAlpha);
+                }
+              }}
               style={{ width: '100%', accentColor: 'var(--cyan-primary)', cursor: 'pointer' }}
             />
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>

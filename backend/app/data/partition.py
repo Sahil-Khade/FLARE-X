@@ -4,12 +4,14 @@ Produces roughly IID splits with mild variation in dataset size and class mix,
 reflecting realistic multi-center hospital variations while remaining reproducible.
 """
 
+import logging
 import numpy as np
-import torch
 from torch.utils.data import DataLoader, Subset
-from typing import Dict, List, Tuple
+from typing import Dict, Tuple
 from app import config
 from app.data.loader import load_medmnist_raw, MedMNISTDataset
+
+logger = logging.getLogger(__name__)
 
 def partition_data(
     num_clients: int = config.NUM_CLIENTS,
@@ -19,6 +21,8 @@ def partition_data(
     alpha: float = config.DIRICHLET_ALPHA,
     min_samples: int = config.MIN_CLIENT_SAMPLES,
     min_class_ratio: float = config.MIN_CLASS_RATIO,
+    enforce_floor: bool = False,
+    max_attempts: int = 100,
 ) -> Tuple[Dict[int, DataLoader], Dict[int, Dict[str, int]]]:
     """Partitions PneumoniaMNIST training data across `num_clients` hospitals.
 
@@ -42,9 +46,12 @@ def partition_data(
     rng.shuffle(class_0_indices)
     rng.shuffle(class_1_indices)
 
-    # Sample Dirichlet distributions with rejection/adjustment if any client has < min_samples or < min_class_ratio
-    max_attempts = 100
-    for attempt in range(max_attempts):
+    # Sample Dirichlet distributions with rejection sampling for min_samples & min_class_ratio.
+    # Default max_attempts=100 is preserved for exact v2 reproducibility; enforce_floor=True
+    # expands the search budget (default 5000) and raises if no compliant split is found.
+    effective_attempts = max(max_attempts, 5000) if (enforce_floor and max_attempts == 100) else max_attempts
+    floor_satisfied = False
+    for attempt in range(effective_attempts):
         dirichlet_0 = rng.dirichlet(np.full(num_clients, alpha))
         dirichlet_1 = rng.dirichlet(np.full(num_clients, alpha))
 
@@ -64,8 +71,20 @@ def partition_data(
         r1 = c1_counts / np.maximum(total_per_client, 1)
         valid_samples = np.all(total_per_client >= min_samples)
         valid_ratios = np.all(r0 >= min_class_ratio) and np.all(r1 >= min_class_ratio)
-        if (valid_samples and valid_ratios) or attempt == max_attempts - 1:
+        if valid_samples and valid_ratios:
+            floor_satisfied = True
             break
+
+    if not floor_satisfied:
+        msg = (
+            f"partition_data(seed={seed}, alpha={alpha}) did not satisfy min_samples>={min_samples} "
+            f"and min_class_ratio>={min_class_ratio} within {effective_attempts} attempts; "
+            f"falling back to last draw (min_n={int(total_per_client.min())}, "
+            f"min_r0={float(r0.min()):.4f}, min_r1={float(r1.min()):.4f})."
+        )
+        if enforce_floor:
+            raise RuntimeError(msg)
+        logger.warning(msg)
 
     client_loaders = {}
     client_stats = {}

@@ -25,8 +25,8 @@ const DEFAULT_CONFIG: RunConfig = {
 
 // Initialize neutral hospital node state without hardcoding attacker ground truth.
 // Simulation ground truth (config.malicious_ids) is synced separately and never sent to the detector.
-const createInitialClients = (maliciousIds: number[] = []): ClientNodeState[] =>
-  Array.from({ length: 8 }, (_, idx) => ({
+const createInitialClients = (maliciousIds: number[] = [], numClients: number = 8): ClientNodeState[] =>
+  Array.from({ length: numClients }, (_, idx) => ({
     id: idx,
     name: `H${idx + 1}`,
     isMalicious: maliciousIds.includes(idx),
@@ -34,6 +34,8 @@ const createInitialClients = (maliciousIds: number[] = []): ClientNodeState[] =>
     similarity: 1.0,
     robustZ: 0.0,
     kFlags: 0,
+    flagWindow: [],
+    trustScore: 100,
   }));
 
 export const App: React.FC = () => {
@@ -53,6 +55,7 @@ export const App: React.FC = () => {
   const [roundLogs, setRoundLogs] = useState<RoundLogData[]>([]);
   const [runReport, setRunReport] = useState<any | null>(null);
   const [events, setEvents] = useState<any[]>([]);
+  const [apiError, setApiError] = useState<string | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
 
@@ -192,7 +195,15 @@ export const App: React.FC = () => {
         const r = event.data.round;
         setCurrentStep(2);
         setClients((prev) =>
-          prev.map((c) => (c.id === cid ? { ...c, status: 'Training' } : c))
+          prev.map((c) =>
+            c.id === cid
+              ? {
+                  ...c,
+                  status: c.status === 'EXCLUDED' ? 'EXCLUDED' : 'Training',
+                  sampleCount: event.data.n_samples ?? c.sampleCount,
+                }
+              : c
+          )
         );
         const line = `H${cid + 1} trained on ${event.data.n_samples ?? 588} images, local loss ${(event.data.local_loss ?? 0).toFixed(4)}`;
         setRoundLogs((prev) =>
@@ -251,17 +262,20 @@ export const App: React.FC = () => {
             }`;
             s4Lines.push(line);
 
+            const wasExcluded = c.status === 'EXCLUDED';
+            const nextWindow = wasExcluded
+              ? (c.flagWindow ?? [])
+              : [...(c.flagWindow ?? []), verdict.status === 'Rejected' || verdict.status === 'Excluded'].slice(-3);
+            const windowCount = nextWindow.filter(Boolean).length;
+
             return {
               ...c,
               similarity: verdict.cosine_similarity ?? c.similarity,
               robustZ: verdict.robust_z ?? c.robustZ,
               status: mapped,
-              kFlags:
-                verdict.status === 'Rejected'
-                  ? c.kFlags + 1
-                  : verdict.status === 'Excluded'
-                  ? c.kFlags
-                  : c.kFlags,
+              flagWindow: nextWindow,
+              kFlags: windowCount,
+              trustScore: verdict.trust_after ?? c.trustScore ?? 100,
               reason: verdict.reason_text,
             };
           })
@@ -285,7 +299,7 @@ export const App: React.FC = () => {
           { round: r, accuracy: acc },
         ]);
 
-        setMetrics({
+        setMetrics((prev) => ({
           round: r,
           accuracy: acc,
           loss: loss,
@@ -294,10 +308,11 @@ export const App: React.FC = () => {
           f1: event.data.metrics?.f1 ?? 0,
           trusted_clients: event.data.trusted_count ?? 0,
           excluded_clients: event.data.excluded_count ?? 0,
-          blockchain_ms: 0,
-        });
+          blockchain_ms: prev?.round === r ? prev.blockchain_ms : 0,
+        }));
 
-        const s5Line = `Aggregated ${event.data.trusted_count ?? 8} of 8 updates. New model v${event.data.model_version ?? r}: validation accuracy ${(acc * 100).toFixed(1)}%, loss ${loss.toFixed(4)}`;
+        const nTotal = clients.length || 8;
+        const s5Line = `Aggregated ${event.data.trusted_count ?? nTotal} of ${nTotal} updates. New model v${event.data.model_version ?? r}: validation accuracy ${(acc * 100).toFixed(1)}%, loss ${loss.toFixed(4)}`;
         setRoundLogs((prev) =>
           prev.map((rl) => (rl.round === r ? { ...rl, step5: s5Line } : rl))
         );
@@ -311,7 +326,7 @@ export const App: React.FC = () => {
         setMetrics((prev) =>
           prev ? { ...prev, blockchain_ms: event.data.blockchain_ms ?? prev.blockchain_ms } : prev
         );
-        const s6Line = `${event.data.entries_count ?? 8} decisions written to ledger (${event.data.mode ?? blockchainMode})`;
+        const s6Line = `${event.data.entries_count ?? (clients.length || 8)} decisions written to ledger (${event.data.mode ?? blockchainMode})`;
         setRoundLogs((prev) =>
           prev.map((rl) => (rl.round === r ? { ...rl, step6: s6Line } : rl))
         );
@@ -322,7 +337,10 @@ export const App: React.FC = () => {
       case 'round_completed': {
         const rec = event.data.record;
         const r = event.data.round;
-        const sumLine = `Round ${r}: accepted ${rec?.trusted_clients ?? 8}, rejected ${rec?.excluded_clients ?? 0}, accuracy ${((rec?.accuracy ?? 0) * 100).toFixed(1)}%`;
+        if (rec?.blockchain_ms !== undefined) {
+          setMetrics((prev) => (prev ? { ...prev, blockchain_ms: rec.blockchain_ms } : prev));
+        }
+        const sumLine = `Round ${r}: accepted ${rec?.trusted_clients ?? (clients.length || 8)}, rejected ${rec?.excluded_clients ?? 0}, accuracy ${((rec?.accuracy ?? 0) * 100).toFixed(1)}%`;
         setRoundLogs((prev) =>
           prev.map((rl) => (rl.round === r ? { ...rl, summary: sumLine } : rl))
         );
@@ -341,60 +359,92 @@ export const App: React.FC = () => {
   };
 
   const handleStart = async () => {
+    setApiError(null);
     try {
-      setAccuracyHistory([]);
-      setRoundLogs([]);
-      setVerdicts(null);
-      setRunReport(null);
-      setCurrentStep(1);
-
-      await fetch('/api/start', {
+      const res = await fetch('/api/start', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(config),
       });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        setApiError(body.detail ?? `Could not start simulation (HTTP ${res.status}).`);
+        return;
+      }
+      setMetrics(null);
+      setAccuracyHistory([]);
+      setRoundLogs([]);
+      setVerdicts(null);
+      setRunReport(null);
+      setEvents([]);
+      setCurrentRound(0);
+      setCurrentStep(1);
+      setClients(createInitialClients(config.malicious_ids, config.num_clients));
       setIsRunning(true);
       setIsPaused(false);
     } catch (e) {
       console.error('Failed to start simulation', e);
+      setApiError('Network error — could not reach the simulation backend.');
     }
   };
 
   const handleTogglePause = async () => {
+    setApiError(null);
     try {
-      if (isPaused) {
-        await fetch('/api/resume', { method: 'POST' });
-        setIsPaused(false);
-      } else {
-        await fetch('/api/pause', { method: 'POST' });
-        setIsPaused(true);
+      const endpoint = isPaused ? '/api/resume' : '/api/pause';
+      const res = await fetch(endpoint, { method: 'POST' });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        setApiError(body.detail ?? `Failed to ${isPaused ? 'resume' : 'pause'} (HTTP ${res.status}).`);
+        return;
       }
+      setIsPaused(!isPaused);
     } catch (e) {
       console.error('Failed to toggle pause', e);
+      setApiError('Network error while toggling simulation pause.');
     }
   };
 
   const handleStep = async () => {
+    setApiError(null);
     try {
-      await fetch('/api/step', { method: 'POST' });
+      const res = await fetch('/api/step', { method: 'POST' });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        setApiError(body.detail ?? `Step failed (HTTP ${res.status}).`);
+      }
     } catch (e) {
       console.error('Failed to step simulation', e);
+      setApiError('Network error while stepping simulation.');
     }
   };
 
   const handleStop = async () => {
+    setApiError(null);
     try {
-      await fetch('/api/stop', { method: 'POST' });
+      const res = await fetch('/api/stop', { method: 'POST' });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        setApiError(body.detail ?? `Stop failed (HTTP ${res.status}).`);
+        return;
+      }
       setIsRunning(false);
       setIsPaused(false);
     } catch (e) {
       console.error('Failed to stop simulation', e);
+      setApiError('Network error while stopping simulation.');
     }
   };
 
   const handleReset = async () => {
+    setApiError(null);
     try {
-      await fetch('/api/reset', { method: 'POST' });
+      const res = await fetch('/api/reset', { method: 'POST' });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        setApiError(body.detail ?? `Reset failed (HTTP ${res.status}).`);
+        return;
+      }
       setIsRunning(false);
       setIsPaused(false);
       setCurrentRound(0);
@@ -405,9 +455,10 @@ export const App: React.FC = () => {
       setRoundLogs([]);
       setRunReport(null);
       setEvents([]);
-      setClients(createInitialClients(config.malicious_ids));
+      setClients(createInitialClients(config.malicious_ids, config.num_clients));
     } catch (e) {
       console.error('Failed to reset simulation', e);
+      setApiError('Network error while resetting simulation.');
     }
   };
 
@@ -435,6 +486,33 @@ export const App: React.FC = () => {
 
         {activeTab === 'dashboard' && (
           <ErrorBoundary label="Simulation">
+            {apiError && (
+              <div
+                role="alert"
+                style={{
+                  maxWidth: '1440px',
+                  margin: '1rem auto 0',
+                  padding: '0.75rem 1.25rem',
+                  borderRadius: '10px',
+                  background: 'rgba(239, 68, 68, 0.12)',
+                  border: '1px solid #ef4444',
+                  color: '#fca5a5',
+                  fontSize: '0.85rem',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                }}
+              >
+                <span>{apiError}</span>
+                <button
+                  type="button"
+                  onClick={() => setApiError(null)}
+                  style={{ background: 'transparent', border: 'none', color: '#fca5a5', cursor: 'pointer', fontWeight: 700 }}
+                >
+                  ✕
+                </button>
+              </div>
+            )}
             <Dashboard
               clients={clients}
               metrics={metrics}

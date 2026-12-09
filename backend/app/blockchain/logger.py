@@ -42,7 +42,12 @@ class BlockchainLogger:
         self._init_connection()
 
     def _init_connection(self):
-        """Attempt to connect to Ganache; fallback to mock chain if unavailable."""
+        """Attempt to connect to Ganache if enabled; fallback to mock chain if unavailable."""
+        if config.BLOCKCHAIN_MODE != "ganache":
+            logger.info(f"BLOCKCHAIN_MODE={config.BLOCKCHAIN_MODE!r}; using Local ledger (simulated chain).")
+            self.mode = "mock"
+            return
+
         try:
             from web3 import Web3
             self.web3 = Web3(Web3.HTTPProvider(self.ganache_url, request_kwargs={"timeout": 1.0}))

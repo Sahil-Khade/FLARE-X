@@ -4,7 +4,7 @@
 import asyncio
 import json
 import logging
-from typing import Any, Callable, Dict, List, Optional, Set
+from typing import Any, Dict, List, Optional, Set
 from fastapi import WebSocket
 
 logger = logging.getLogger(__name__)
@@ -22,6 +22,8 @@ class TrainingState:
         self.run_history: List[Dict] = []
         self.current_run_events: List[Dict] = []
         self.active_websockets: Set[WebSocket] = set()
+        self.sim_lock: asyncio.Lock = asyncio.Lock()
+        self.active_task: Optional[asyncio.Task] = None
 
     async def connect_ws(self, websocket: WebSocket):
         await websocket.accept()
@@ -65,9 +67,12 @@ class TrainingState:
 
     def stop(self):
         self.should_stop = True
-        self.is_running = False
         self.is_paused = False
         self.step_requested = False
+        # Only clear is_running immediately if no background simulation task is active;
+        # otherwise run_simulation's finally block clears is_running after cleanup.
+        if self.active_task is None or self.active_task.done():
+            self.is_running = False
 
     def reset(self):
         self.is_running = False

@@ -5,7 +5,6 @@ import { ClientNodeState } from '../types';
 interface SimilarityChartProps {
   clients: ClientNodeState[];
   currentRound?: number;
-  threshold?: number;
   showGroundTruth?: boolean;
 }
 

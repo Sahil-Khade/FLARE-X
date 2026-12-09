@@ -101,3 +101,75 @@ def test_runner_determinism_and_table_iv_reproduction():
     )
 
 
+def test_fedavg_unequal_sample_weights():
+    """Verifies FedAvg weights updates proportionally to client sample counts."""
+    server = FLServer()
+    initial_weights = server.get_global_weights()
+    flat_init = flatten_weights(initial_weights)
+
+    delta1 = np.ones_like(flat_init) * 0.1
+    delta2 = np.ones_like(flat_init) * 0.5
+    new_weights = server.aggregate([(delta1, 100), (delta2, 300)])
+    flat_new = flatten_weights(new_weights)
+
+    expected = (100 * 0.1 + 300 * 0.5) / 400.0  # 0.4
+    assert np.allclose(flat_new - flat_init, expected, atol=1e-5)
+
+
+def test_partition_completeness_and_enforced_floor():
+    """Verifies zero missing/duplicate indices and opt-in strict floor enforcement."""
+    from app.data.partition import partition_data
+
+    loaders_default, _ = partition_data(seed=44)
+    all_indices = [idx for ld in loaders_default.values() for idx in ld.dataset.indices]
+    assert len(all_indices) == 4708
+    assert len(set(all_indices)) == 4708
+
+    loaders_strict, stats_strict = partition_data(seed=44, enforce_floor=True)
+    strict_indices = [idx for ld in loaders_strict.values() for idx in ld.dataset.indices]
+    assert len(strict_indices) == 4708
+    assert len(set(strict_indices)) == 4708
+    for s in stats_strict.values():
+        assert s["total"] >= 200
+        assert (s["normal"] / s["total"]) >= 0.18
+        assert (s["pneumonia"] / s["total"]) >= 0.18
+
+
+def test_run_partition_corrected_imports_and_summary():
+    """Regression test: ensures run_partition_corrected.py imports cleanly and summarizes runs."""
+    from scripts.run_partition_corrected import check_enforced_partitions, summarize_runs
+
+    compliance = check_enforced_partitions(seeds=[42, 44])
+    assert compliance["seed_42"]["all_clients_met_floor"] is True
+    assert compliance["seed_44"]["all_clients_met_floor"] is True
+
+    dummy_runs = [
+        {
+            "seed": 42,
+            "accuracy": 86.5,
+            "sensitivity": 93.0,
+            "specificity": 75.0,
+            "precision": 86.0,
+            "f1": 0.895,
+            "auc": 0.92,
+            "loss": 0.41,
+            "honest_clients_wrongly_excluded_count": 0,
+        },
+        {
+            "seed": 43,
+            "accuracy": 87.5,
+            "sensitivity": 94.0,
+            "specificity": 77.0,
+            "precision": 87.0,
+            "f1": 0.905,
+            "auc": 0.93,
+            "loss": 0.39,
+            "honest_clients_wrongly_excluded_count": 0,
+        },
+    ]
+    summary = summarize_runs(dummy_runs)
+    assert summary["accuracy"]["mean"] == 87.0
+    assert summary["honest_exclusions_total"] == 0
+    assert summary["seeds_with_honest_exclusions"] == []
+
+

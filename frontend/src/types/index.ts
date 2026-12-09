@@ -24,6 +24,8 @@ export interface ClientNodeState {
   similarity: number;
   robustZ: number;
   kFlags: number;
+  flagWindow?: boolean[];
+  trustScore?: number;
   reason?: string;
   sampleCount?: number;
 }

@@ -13,13 +13,13 @@ import json
 import logging
 import time
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 import numpy as np
 import torch
 
 from app import config
 from app.state import training_state
-from app.data.loader import get_val_loader, get_test_loader, load_medmnist_raw, MedMNISTDataset
+from app.data.loader import get_val_loader, get_test_loader
 from app.data.partition import partition_data
 from app.fl import (
     HospitalClient,
@@ -63,7 +63,6 @@ class FLOrchestrator:
     async def run_simulation(
         self,
         run_config: config.RunConfig,
-        progress_callback: Optional[Callable[[str, Dict], None]] = None,
     ) -> Dict:
         """Executes one end-to-end federated learning simulation run."""
         torch.manual_seed(run_config.seed)
@@ -104,15 +103,8 @@ class FLOrchestrator:
         start_time = time.time()
         best_accuracy = 0.0
 
-        # Read existing best accuracy if available
-        best_model_meta_file = config.CHECKPOINTS_DIR / "best_model_meta.json"
-        if best_model_meta_file.exists():
-            try:
-                with open(best_model_meta_file, "r") as f:
-                    meta = json.load(f)
-                    best_accuracy = meta.get("accuracy", 0.0)
-            except Exception:
-                best_accuracy = 0.0
+        # Track best accuracy within this scenario's own directory (never read/overwrite across scenarios)
+        best_model_meta_file = scenario_dir / "best_model_meta.json"
 
         all_decision_records = []
         caught_attackers = {}  # attacker_id -> round caught
@@ -141,7 +133,7 @@ class FLOrchestrator:
                 await training_state.emit_event("global_model_broadcast", {
                     "round": round_no,
                     "model_version": round_no - 1,
-                    "message": f"Server sends global model v{round_no - 1} to H1 ... H8",
+                    "message": f"Server sends global model v{round_no - 1} to H1 ... H{run_config.num_clients}",
                 })
 
                 # Step 2: client_training (per hospital)
@@ -262,6 +254,7 @@ class FLOrchestrator:
                     "round": round_no,
                     "entries_count": len(logged_entries),
                     "mode": self.blockchain.mode,
+                    "blockchain_ms": round(chain_ms, 2),
                 })
 
                 # Assemble round record (per-round accuracy is validation accuracy)
@@ -284,11 +277,11 @@ class FLOrchestrator:
                     "record": rec,
                 })
 
-                # Checkpoint saving rule (Clean / Defended based on validation accuracy)
+                # Checkpoint saving rule (Clean / Defended based on validation accuracy, isolated per scenario)
                 if run_config.scenario in [config.SCENARIO_CLEAN, config.SCENARIO_DEFENDED]:
                     if val_metrics["accuracy"] >= best_accuracy:
                         best_accuracy = val_metrics["accuracy"]
-                        best_path = config.CHECKPOINTS_DIR / "best_model.pth"
+                        best_path = scenario_dir / "best_model.pth"
                         torch.save(server.global_model.state_dict(), best_path)
                         with open(best_model_meta_file, "w") as f:
                             json.dump({

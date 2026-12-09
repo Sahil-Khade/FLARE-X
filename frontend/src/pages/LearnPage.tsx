@@ -645,7 +645,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({
                 <text x="20" y="92" fill="var(--text-secondary)" fontSize="13">Round: 1 • Hospital: H4</text>
                 <text x="20" y="116" fill="#f87171" fontSize="13" fontWeight="600">Status: Excluded</text>
                 <text x="20" y="138" fill="var(--text-muted)" fontSize="12">Cosine Sim: -0.4281</text>
-                <text x="20" y="160" fill="var(--text-muted)" fontSize="12">Trust Score: 60 / 100</text>
+                <text x="20" y="160" fill="var(--text-muted)" fontSize="12">Trust Score: 40 / 100</text>
                 <text x="20" y="190" fill="#a78bfa" fontSize="11" fontFamily="var(--font-mono)">
                   Hash: {currentStep.step === 3 ? '0xTAMPERED_ERR...' : '0x7f8a92bc31...'}
                 </text>

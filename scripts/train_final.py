@@ -13,7 +13,6 @@ import argparse
 import copy
 import datetime
 import json
-import logging
 import sys
 from pathlib import Path
 
@@ -24,10 +23,11 @@ sys.path.insert(0, str(BACKEND_DIR))
 
 import numpy as np
 import torch
+from torch.utils.data import DataLoader, Dataset
 import torchvision.transforms as T
 
 from backend.app import config
-from backend.app.data.loader import get_test_loader, get_val_loader, load_medmnist_raw, MedMNISTDataset
+from backend.app.data.loader import get_test_loader, get_val_loader
 from backend.app.data.partition import partition_data
 from backend.app.detection.detector import PoisonDetector
 from backend.app.fl.client import HospitalClient
@@ -49,6 +49,23 @@ def parse_args():
     parser.add_argument("--lr", type=float, default=0.001, help="Client learning rate")
     parser.add_argument("--seed", type=int, default=42, help="Random seed for reproducibility")
     return parser.parse_args()
+
+
+class _TransformedSubset(Dataset):
+    """Applies a training transform on top of a Subset without mutating the shared base dataset."""
+
+    def __init__(self, subset, transform):
+        self.subset = subset
+        self.transform = transform
+
+    def __len__(self):
+        return len(self.subset)
+
+    def __getitem__(self, idx):
+        img, label = self.subset[idx]
+        if self.transform is not None:
+            img = self.transform(img)
+        return img, label
 
 
 def main():
@@ -78,15 +95,15 @@ def main():
         alpha=2.0,
     )
 
-    # Apply mild augmentation to each client dataset
+    # Apply mild augmentation via a per-client wrapper (Subset ignores .transform directly)
     clients = []
     for cid in range(8):
-        loader = client_loaders[cid]
-        # Attach augmentation transform
-        loader.dataset.transform = mild_aug
+        base_loader = client_loaders[cid]
+        aug_dataset = _TransformedSubset(base_loader.dataset, mild_aug)
+        aug_loader = DataLoader(aug_dataset, batch_size=args.batch_size, shuffle=True)
         client = HospitalClient(
             client_id=cid,
-            data_loader=loader,
+            data_loader=aug_loader,
             resolution=args.size,
         )
         clients.append(client)

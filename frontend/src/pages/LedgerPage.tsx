@@ -61,9 +61,12 @@ export const LedgerPage: React.FC = () => {
   const [mode, setMode] = useState<string>('mock');
   const [tamperMessage, setTamperMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [confirmRestore, setConfirmRestore] = useState(false);
 
   const fetchLedger = useCallback(async () => {
     setError(null);
+    setConfirmRestore(false);
+    setIsLoading(true);
     try {
       const res = await fetch('/api/ledger');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -74,6 +77,8 @@ export const LedgerPage: React.FC = () => {
       setMode(data.mode ?? 'mock');
     } catch (err: any) {
       setError(`Failed to load ledger: ${err.message}`);
+    } finally {
+      setIsLoading(false);
     }
   }, []);
 
@@ -83,13 +88,16 @@ export const LedgerPage: React.FC = () => {
 
   const handleVerifyIntegrity = async () => {
     setIsLoading(true);
+    setError(null);
+    setConfirmRestore(false);
     setTamperMessage(null);
     try {
       const res = await fetch('/api/ledger/verify');
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail ?? `HTTP ${res.status}`);
       setVerification(data);
-    } catch (err) {
-      console.error('Verification failed', err);
+    } catch (err: any) {
+      setError(`Verification failed: ${err.message}`);
     } finally {
       setIsLoading(false);
     }
@@ -98,35 +106,43 @@ export const LedgerPage: React.FC = () => {
   const handleTamperDemonstration = async () => {
     if (entries.length === 0) return;
     setIsLoading(true);
+    setError(null);
+    setConfirmRestore(false);
     try {
       const targetIndex = Math.max(0, Math.floor(entries.length / 2));
       const res = await fetch(`/api/ledger/tamper?index=${targetIndex}`, { method: 'POST' });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail ?? `HTTP ${res.status}`);
       setTamperMessage(data.message);
       await fetchLedger();
       setVerification(null);
-    } catch (err) {
-      console.error('Tamper attempt failed', err);
+    } catch (err: any) {
+      setError(`Tamper attempt failed: ${err.message}`);
     } finally {
       setIsLoading(false);
     }
   };
 
   const handleRestore = async () => {
-    if (!confirm('Restore the ledger from its last clean backup?')) return;
+    if (!confirmRestore) {
+      setConfirmRestore(true);
+      return;
+    }
+    setConfirmRestore(false);
     setIsLoading(true);
+    setError(null);
     try {
       const res = await fetch('/api/ledger/restore', { method: 'POST' });
+      const d = await res.json().catch(() => ({}));
       if (res.ok) {
         await fetchLedger();
         setVerification(null);
-        setTamperMessage(null);
+        setTamperMessage(d.message ?? 'Ledger restored from backup.');
       } else {
-        const d = await res.json();
-        alert(d.detail ?? 'Restore failed');
+        setError(d.detail ?? 'Restore failed.');
       }
-    } catch (err) {
-      console.error('Restore failed', err);
+    } catch (err: any) {
+      setError(`Restore failed: ${err.message}`);
     } finally {
       setIsLoading(false);
     }
@@ -224,9 +240,10 @@ export const LedgerPage: React.FC = () => {
             onClick={handleRestore}
             disabled={isLoading}
             title="Restore ledger from last clean backup"
+            style={confirmRestore ? { borderColor: '#f59e0b', color: '#fbbf24' } : undefined}
           >
             <ArchiveRestore size={15} />
-            <span>Restore</span>
+            <span>{confirmRestore ? 'Confirm Restore?' : 'Restore'}</span>
           </button>
 
           <button className="btn-secondary" onClick={fetchLedger} disabled={isLoading}>
@@ -473,7 +490,6 @@ export const LedgerPage: React.FC = () => {
                   const col = statusColor(e.status);
                   const trustDelta = (e.trust_after ?? 0) - (e.trust_before ?? 0);
                   const fp = e.fingerprint ?? '';
-                  const hash = e.update_hash ?? '';
                   return (
                     <tr
                       key={`${e.round}-${e.hospital_id}-${i}`}

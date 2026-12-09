@@ -45,7 +45,7 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
 
     if (sc === 'clean') {
       malicious = [];
-      detection = false;
+      detection = true;
     } else if (sc === 'attacked') {
       malicious = [3, 7];
       detection = false;

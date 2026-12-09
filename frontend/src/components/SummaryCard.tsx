@@ -23,16 +23,24 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({
   runReport,
 }) => {
   const [savedResults, setSavedResults] = useState<Record<string, ScenarioResult | null>>({});
+  const [resultsError, setResultsError] = useState<string | null>(null);
 
   useEffect(() => {
+    setResultsError(null);
     fetch('/api/results')
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
         if (data.scenarios) {
           setSavedResults(data.scenarios);
         }
       })
-      .catch((err) => console.error('Failed to load saved results', err));
+      .catch((err) => {
+        console.error('Failed to load saved results', err);
+        setResultsError('Could not load saved scenario comparisons.');
+      });
   }, [runReport]);
 
   const scenariosList = [
@@ -64,6 +72,12 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({
           <h4 style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             Comparative Final Test Accuracy
           </h4>
+          {resultsError && (
+            <div style={{ fontSize: '0.78rem', color: '#fbbf24', marginBottom: '0.6rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <AlertCircle size={14} />
+              <span>{resultsError}</span>
+            </div>
+          )}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {scenariosList.map((sc) => {
               const res = savedResults[sc.id];

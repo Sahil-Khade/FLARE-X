@@ -1,0 +1,4 @@
+# Research & Statistical Experiment Dependencies
+-r requirements.txt
+
+scipy>=1.12.0

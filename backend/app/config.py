@@ -6,7 +6,7 @@ are defined here. No magic numbers elsewhere.
 
 import os
 from pathlib import Path
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from typing import List, Literal, Optional
 
 # Root Directories
@@ -21,6 +21,8 @@ SAMPLE_IMAGES_DIR = BASE_DIR / "sample_images"
 BLOCKCHAIN_DIR = APP_DIR / "blockchain"
 CONTRACT_PATH = BLOCKCHAIN_DIR / "contracts" / "AuditLog.sol"
 MOCK_LEDGER_PATH = BLOCKCHAIN_DIR / "mock_ledger.json"
+LOCAL_RECORDS_PATH = BLOCKCHAIN_DIR / "local_records.json"
+LOCAL_RECORDS_BACKUP_PATH = BLOCKCHAIN_DIR / "local_records_backup.json"
 
 MODELS_DIR = BASE_DIR / "models"
 SAMPLES_DIR = BASE_DIR / "samples"
@@ -130,14 +132,16 @@ WARMUP_ROUNDS: int = 2              # Warmup rounds using relaxed -0.10 cosine t
 # ---------------------------------------------------------------------------
 # Inference & OOD Settings
 # ---------------------------------------------------------------------------
-CONFIDENCE_THRESHOLD: float = 0.70  # Min softmax probability required to accept diagnosis
-MAX_COLOR_DIFF: float = 0.15        # Rejects color photos with high channel variance
-XAI_ENABLED: bool = True            # Enable PyTorch Grad-CAM explainability overlay
+CONFIDENCE_THRESHOLD: float = 0.70        # Soft uncertainty threshold for prediction warnings
+OOD_COLOR_DIFF_THRESHOLD: float = 20.0    # Max mean channel diff (0..255 scale) for grayscale radiographs
+MAX_COLOR_DIFF: float = 0.15              # Legacy normalized equivalent kept for config compatibility
+MAX_UPLOAD_BYTES: int = 10 * 1024 * 1024  # 10 MB upload cap for /api/predict
+XAI_ENABLED: bool = True                  # Enable PyTorch Grad-CAM explainability overlay
 
 # ---------------------------------------------------------------------------
 # Blockchain Settings
 # ---------------------------------------------------------------------------
-BLOCKCHAIN_MODE: Literal["ganache", "mock", "disabled"] = "ganache"
+BLOCKCHAIN_MODE: Literal["ganache", "mock", "disabled"] = os.getenv("BLOCKCHAIN_MODE", "ganache")  # type: ignore[assignment]
 GANACHE_URL: str = os.getenv("GANACHE_URL", "http://127.0.0.1:8545")
 DEPLOY_ACCOUNT_INDEX: int = 0
 CONTRACT_ADDRESS_FILE = BLOCKCHAIN_DIR / "contract_address.json"
@@ -148,6 +152,7 @@ CONTRACT_ADDRESS_FILE = BLOCKCHAIN_DIR / "contract_address.json"
 SCENARIO_CLEAN = "clean"
 SCENARIO_ATTACKED = "attacked"
 SCENARIO_DEFENDED = "defended"
+ALLOWED_SCENARIOS = (SCENARIO_CLEAN, SCENARIO_ATTACKED, SCENARIO_DEFENDED)
 
 SCENARIOS = {
     SCENARIO_CLEAN: {
@@ -189,5 +194,14 @@ class RunConfig(BaseModel):
     speed_ms: int = Field(default=100, ge=0, le=2000)  # Delay between rounds for animation
     seed: int = SEED
     partition_seed: int = PARTITION_SEED
+
+    @model_validator(mode="after")
+    def validate_malicious_ids(self) -> "RunConfig":
+        for cid in self.malicious_ids:
+            if cid < 0 or cid >= self.num_clients:
+                raise ValueError(f"malicious_ids entry {cid} out of range [0, {self.num_clients - 1}]")
+        if len(set(self.malicious_ids)) != len(self.malicious_ids):
+            raise ValueError("malicious_ids must not contain duplicates")
+        return self
 
 

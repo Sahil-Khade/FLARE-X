@@ -4,12 +4,11 @@ Runs local PyTorch training iterations on client partition data and computes
 the update delta (local_weights - global_weights).
 """
 
-import copy
 import numpy as np
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
-from typing import Dict, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
 from app import config
 from app.fl.model import PneumoniaCNN
@@ -109,5 +108,6 @@ class HospitalClient:
         if is_malicious and attack_type == "sign_flip":
             update_delta = apply_sign_flip(update_delta, scale=config.SIGN_FLIP_SCALE)
 
-        return update_delta, total_samples, avg_loss
+        dataset_samples = len(self.data_loader.dataset) if hasattr(self.data_loader, "dataset") else (total_samples // max(epochs, 1))
+        return update_delta, dataset_samples, avg_loss
 

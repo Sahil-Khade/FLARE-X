@@ -53,8 +53,35 @@ def test_predict_503_without_model_file(monkeypatch):
     assert "Model not loaded" in detail, (
         f"Expected 'Model not loaded' in detail, got: {detail!r}"
     )
+    assert "train_final.py" in detail
 
     # Restore the real model for subsequent tests
+    monkeypatch.undo()
+    try:
+        reload_inference_model()
+    except Exception:
+        pass
+
+
+def test_clean_clone_empty_models_dir_returns_503(monkeypatch, tmp_path):
+    """Simulates a fresh GitHub clone where models/*.pth are absent (only *_meta.json present)."""
+    import shutil
+    empty_models = tmp_path / "models"
+    empty_models.mkdir()
+    for meta_file in config.MODELS_DIR.glob("final_model_*_meta.json"):
+        shutil.copy(meta_file, empty_models / meta_file.name)
+
+    monkeypatch.setattr(config, "MODELS_DIR", empty_models)
+    try:
+        reload_inference_model()
+    except Exception:
+        pass
+
+    res_info = client.get("/api/model-info")
+    assert res_info.status_code == 503
+    assert "Model not loaded" in res_info.json().get("detail", "")
+    assert "train_final.py" in res_info.json().get("detail", "")
+
     monkeypatch.undo()
     try:
         reload_inference_model()
@@ -66,7 +93,7 @@ def test_predict_503_without_model_file(monkeypatch):
 # Test D-2: Two different sample images give different softmax probabilities
 # ---------------------------------------------------------------------------
 
-def test_two_different_samples_give_different_probabilities():
+def test_two_different_samples_give_different_probabilities(ensure_inference_checkpoint):
     """
     POST /api/predict/sample/sample_03  (Normal ground-truth)
     POST /api/predict/sample/sample_02  (Pneumonia ground-truth)
@@ -115,6 +142,32 @@ def test_predict_503_on_resolution_architecture_mismatch(monkeypatch, tmp_path):
     with pytest.raises(Exception) as exc_info:
         reload_inference_model()
     assert getattr(exc_info.value, "status_code", None) == 503
+
+    monkeypatch.undo()
+    try:
+        reload_inference_model()
+    except Exception:
+        pass
+
+
+def test_clean_clone_empty_models_dir_returns_503(monkeypatch, tmp_path):
+    """Simulates a fresh GitHub clone where models/*.pth are absent (only *_meta.json present)."""
+    import shutil
+    empty_models = tmp_path / "models"
+    empty_models.mkdir()
+    for meta_file in config.MODELS_DIR.glob("final_model_*_meta.json"):
+        shutil.copy(meta_file, empty_models / meta_file.name)
+
+    monkeypatch.setattr(config, "MODELS_DIR", empty_models)
+    try:
+        reload_inference_model()
+    except Exception:
+        pass
+
+    res_info = client.get("/api/model-info")
+    assert res_info.status_code == 503
+    assert "Model not loaded" in res_info.json().get("detail", "")
+    assert "train_final.py" in res_info.json().get("detail", "")
 
     monkeypatch.undo()
     try:

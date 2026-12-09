@@ -104,9 +104,9 @@ class MockLedger:
 class LocalRecordStore:
     """Manages the local full decision records with tamper and restore capabilities."""
 
-    def __init__(self, storage_path: Optional[Path] = None):
-        self.storage_path = storage_path or (config.APP_DIR / "blockchain" / "local_records.json")
-        self.backup_path = config.APP_DIR / "blockchain" / "local_records_backup.json"
+    def __init__(self, storage_path: Optional[Path] = None, backup_path: Optional[Path] = None):
+        self.storage_path = storage_path or config.LOCAL_RECORDS_PATH
+        self.backup_path = backup_path or config.LOCAL_RECORDS_BACKUP_PATH
         self.records: List[Dict] = []
         self._load()
 

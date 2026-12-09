@@ -28,7 +28,6 @@ The detector never receives ground-truth labels about which clients are maliciou
 
 import collections
 import hashlib
-import math
 import numpy as np
 from typing import Dict, List, Optional, Tuple
 

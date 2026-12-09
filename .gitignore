@@ -1,18 +1,41 @@
+# Python environments & caches
 venv/
 .venv/
-node_modules/
 __pycache__/
 *.pyc
-dist/
-build/
+*.pyo
+*.pyd
 *.egg-info/
 .pytest_cache/
-experiments/production/
+.coverage
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+
+# Environment & Secrets
+.env
+.env.*
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+temp_folder/
+
+# Large binaries, datasets & Ganache DB
 *.pth
 *.npz
 *.zip
 ganache-db/
-temp_folder/
-.coverage
-*.log
+experiments/production/
 
+# Runtime-generated ledger & demo simulation outputs
+backend/app/blockchain/local_records.json
+backend/app/blockchain/local_records_backup.json
+backend/app/blockchain/mock_ledger.json
+backend/app/blockchain/contract_address.json
+experiments/results/

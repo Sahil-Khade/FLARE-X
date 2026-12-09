@@ -25,7 +25,7 @@ This document records the architectural assumptions, implementation interpretati
 - **Attack Vector**: Label-flipping is the primary active attack mode; sign-flipping updates are supported in configuration.
 - **Detector Consensus**:
   - Distance metric: Coordinate-wise median delta vector across all clients as the honest consensus reference.
-  - Anomaly scoring: Head-Weighted Cosine Similarity combining the FC classification subnet and full parameter vector (`blended_cos = 0.70 * head_cos + 0.30 * full_cos`). The FC head slice is computed via absolute parameter count (`FC_HEAD_PARAM_COUNT = 100,546`), ensuring the slice strictly isolates `fc1+fc2` across all resolutions ($28\times 28$, $64\times 64$, and $128\times 128$) without bleeding into convolutional layers.
+  - Anomaly scoring: Head-Weighted Cosine Similarity combining the FC classification subnet and full parameter vector (`blended_cos = 0.70 * head_cos + 0.30 * full_cos`). The FC head slice is computed dynamically from exact `fc1 + fc2` layer boundaries (`compute_head_slice_length`: `100,546` params for `28x28`/`64x64` out of `105,346` total, and `401,602` params for `128x128` out of `494,274` total), ensuring the slice isolates `fc1+fc2` across all resolutions without bleeding into convolutional layers.
   - Robust Z-score: MAD-scaled Z-score computed on blended cosine for telemetry and UI visualization.
   - Rejection gating:
     - Warm-up (rounds 1 and 2): updates rejected if `blended_cos < -0.10`.

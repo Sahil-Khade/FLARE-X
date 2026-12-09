@@ -116,7 +116,7 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({
             Hospital Network Simulation
           </h3>
           <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: '0.2rem 0 0 0' }}>
-            Live model updates between the central server and 8 simulated hospital nodes
+            Live model updates between the central server and {clients.length} simulated hospital nodes
           </p>
         </div>
 
@@ -541,7 +541,7 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({
                       )}
                     </div>
                     <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                      Local Dataset: ~588 PneumoniaMNIST Chest X-rays
+                      Local Dataset: {sc.sampleCount ? `${sc.sampleCount} PneumoniaMNIST Chest X-rays` : 'PneumoniaMNIST Chest X-rays (~588 avg)'}
                     </span>
                   </div>
                 </div>

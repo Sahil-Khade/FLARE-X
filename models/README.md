@@ -1,50 +1,43 @@
 # Model Checkpoints
 
-> **Important:** `.pth` checkpoint files are excluded from this repository via `.gitignore`
-> because they are large binary files. You must generate them locally before running inference.
+> **Important:** `.pth` checkpoint files are excluded from this repository via `.gitignore` because they are large binary files. Generate them locally via `scripts/train_final.py` before running X-ray inference.
 
-## Why checkpoints are excluded
+## Why Checkpoints Are Excluded
 
-Each `PneumoniaCNN` checkpoint ranges from ~0.4 MB (28×28) to ~1.9 MB (128×128) in `float32`.
-Storing many experiment seeds in Git would bloat the repository unnecessarily.
+Each `PneumoniaCNN` checkpoint ranges from ~0.41 MB (`28×28` / `64×64`) to ~1.89 MB (`128×128`) in `float32`. Keeping binary weights out of Git history prevents repository bloat.
 
-## Generating checkpoints
+## Generating Checkpoints
 
-Run either of the following commands from the project root to produce a trained model:
+Run from the repository root:
 
-```bash
-# Default resolution (28×28) — fast, ~5 min on CPU
-python scripts/train_final.py --seed 42 --rounds 10 --scenario defended
+```powershell
+# Medium-resolution model (64x64, 2 conv blocks)
+python scripts/train_final.py --size 64 --rounds 50 --patience 8 --seed 42
 
-# 128×128 resolution — higher capacity, ~20 min on CPU
-python scripts/train_final.py --seed 42 --rounds 10 --scenario defended --resolution 128
+# High-resolution 128x128 inference model (3 conv blocks)
+python scripts/train_final.py --size 128 --rounds 50 --patience 8 --seed 42
 ```
 
-The training script saves:
-- `models/best_model.pth` — best validation-accuracy checkpoint
-- `models/best_model_meta.json` — architecture metadata (resolution, accuracy, detector config)
-- `models/final_model.pth` — last-round checkpoint
-- `experiments/results/<scenario>/` — per-round metrics CSV and event log
+Useful flags: `--no-attack` (disable simulated attackers), `--no-protection` (disable `PoisonDetector`), `--local-epochs 2`, `--batch-size 32`, `--lr 0.001`.
 
-## Which checkpoint the API uses
+`scripts/train_final.py` saves:
+- `models/final_model_<size>.pth` — best validation-accuracy checkpoint (selected via early stopping on the validation split; test split is evaluated once at the end)
+- `models/final_model_<size>_meta.json` — architecture metadata (`resolution`, `validation_accuracy`, `test_accuracy`, `sensitivity`, `specificity`, `detection_stats`)
 
-`backend/app/config.py → get_selected_final_model()` selects `best_model.pth` over `final_model.pth`
-when both exist. The API reads `best_model_meta.json` to know the resolution and validates that the
-checkpoint architecture (presence of `conv3.weight`) matches the recorded resolution; a mismatch
-returns HTTP 503 instead of silently producing wrong predictions.
+## Which Checkpoint the API Uses
 
-## Architecture summary
+`backend/app/config.py → get_selected_final_model()` scans `models/final_model_*_meta.json`, picks the valid checkpoint with the highest `validation_accuracy`, and verifies before loading that the `state_dict` matches the recorded resolution (`conv3.weight` present iff `resolution == 128`). If missing or mismatched, `/api/predict` fails closed with HTTP `503`.
 
-| Resolution | Conv blocks | Total params | FC head params |
-|-----------|-------------|-------------|----------------|
-| 28 × 28   | 2 (conv1, conv2) | 105,346 | 100,546 |
-| 64 × 64   | 2 (conv1, conv2) | 105,346 | 100,546 |
-| 128 × 128 | 3 (conv1, conv2, conv3) | 494,274 | 100,546 |
+## Architecture Summary
 
-The poisoning detector's FC head slice always uses the last **100,546 parameters** regardless
-of resolution, ensuring the blended-cosine signal targets fc1+fc2 layers only.
+| Resolution | Conv Blocks | Total Params | FC Head Params (`fc1 + fc2`) |
+|---|---|---:|---:|
+| `28 × 28` | 2 (`conv1`, `conv2`) | 105,346 | 100,546 |
+| `64 × 64` | 2 (`conv1`, `conv2`) | 105,346 | 100,546 |
+| `128 × 128` | 3 (`conv1`, `conv2`, `conv3`) | 494,274 | 401,602 |
 
-## Experiment checkpoints
+`PoisonDetector.compute_head_slice_length()` computes exact `fc1 + fc2` parameter boundaries for each resolution so the head slice never bleeds into `conv3` on `128 × 128` models.
 
-The committed `experiments/ganache_run/best_model_meta.json` records the metadata for
-seed 42, defended scenario, 10 rounds, 28×28 resolution (accuracy 86.54%).
+## Experiment Metadata
+
+`experiments/ganache_run/best_model_meta.json` records metadata from the Ganache EVM simulation run (seed 42, defended scenario, 10 rounds, `28 × 28` resolution).

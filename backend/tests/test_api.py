@@ -44,7 +44,7 @@ def test_api_samples_download():
     assert len(response.content) > 0
 
 
-def test_api_model_info():
+def test_api_model_info(ensure_inference_checkpoint):
     response = client.get("/api/model-info")
     assert response.status_code == 200
     meta = response.json()
@@ -53,7 +53,7 @@ def test_api_model_info():
     assert "sensitivity" in meta
 
 
-def test_api_predict_sample_invalid():
+def test_api_predict_sample_invalid(ensure_inference_checkpoint):
     # Calling predict on invalid sample should return rejected status
     response = client.post("/api/predict/sample/invalid")
     assert response.status_code == 200
@@ -62,7 +62,7 @@ def test_api_predict_sample_invalid():
     assert res["is_ood"] is True
 
 
-def test_smoke_trained_model_different_probabilities():
+def test_smoke_trained_model_different_probabilities(ensure_inference_checkpoint):
     """Verify smoke-trained model loads and two different sample images give different probabilities."""
     res1 = client.post("/api/predict/sample/sample_03")
     res2 = client.post("/api/predict/sample/sample_02")
@@ -98,7 +98,10 @@ def test_predict_returns_503_when_model_removed(monkeypatch):
 
     # Restore cache for subsequent tests
     monkeypatch.undo()
-    reload_inference_model()
+    try:
+        reload_inference_model()
+    except Exception:
+        pass
 
 
 def test_api_ledger_flow():
@@ -139,4 +142,41 @@ def test_api_start_and_reset_guards():
         assert reset_paused_res.json()["status"] == "reset"
     finally:
         training_state.reset()
+
+
+def test_api_health():
+    for path in ("/health", "/api/health"):
+        res = client.get(path)
+        assert res.status_code == 200
+        data = res.json()
+        assert data["status"] == "ok"
+        assert "model_loaded" in data
+        assert "blockchain_mode" in data
+
+
+def test_api_results_invalid_scenario_rejected():
+    res = client.get("/api/results/invalid_scenario/csv")
+    assert res.status_code == 400
+    res_replay = client.get("/api/results/invalid_scenario/replay")
+    assert res_replay.status_code == 400
+
+
+def test_api_predict_empty_and_oversized_rejected():
+    res_empty = client.post("/api/predict", files={"file": ("empty.png", b"", "image/png")})
+    assert res_empty.status_code == 400
+
+    oversized = b"\x00" * (config.MAX_UPLOAD_BYTES + 1)
+    res_big = client.post("/api/predict", files={"file": ("big.png", oversized, "image/png")})
+    assert res_big.status_code == 413
+
+
+def test_run_config_malicious_ids_validation():
+    from pydantic import ValidationError
+    from app.config import RunConfig, ALLOWED_SCENARIOS
+
+    assert ALLOWED_SCENARIOS == ("clean", "attacked", "defended")
+    with pytest.raises(ValidationError):
+        RunConfig(num_clients=8, malicious_ids=[8])
+    with pytest.raises(ValidationError):
+        RunConfig(num_clients=8, malicious_ids=[3, 3])
 
